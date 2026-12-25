@@ -157,7 +157,7 @@ h1#ttl{overflow:visible}
 .lb{white-space:normal;line-height:1.1}
 #dd .ddi b,#catPn .ci small,.row b{overflow-wrap:anywhere}
 </style>
-<style>.page .hsn{font-size:13px;text-size-adjust:100%;-webkit-text-size-adjust:100%}</style><style>.page .ph span{vertical-align:middle}.page .ph span+span{line-height:17px;font-size:12px;white-space:normal;box-sizing:border-box}</style><style>.page .mid{margin-top:0;text-align:center}.page .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.page .top>div:last-child{text-align:right}</style><style id="gap">.page th,.page td{padding-left:6px!important;padding-right:6px!important;box-sizing:border-box}.page th,.page tfoot td,.page table table td{padding-top:2px!important;padding-bottom:3px!important}.page td input,.page td textarea{box-sizing:border-box;padding:2px 2px 3px!important;line-height:1.35}.page .row input,.page .row textarea{padding:0 4px 3px!important;line-height:1.35}</style><style>.page #inv{font-family:"Courier Prime","Courier New",Courier,monospace;font-size:25px;font-weight:700;letter-spacing:4px;color:#000;-webkit-text-stroke:1.2px #000;max-width:45mm}</style></head>
+<style>.page .hsn{font-size:13px;text-size-adjust:100%;-webkit-text-size-adjust:100%}</style><style>.page .ph span{vertical-align:middle}.page .ph span+span{line-height:17px;font-size:12px;white-space:normal;box-sizing:border-box}</style><style>.page .mid{margin-top:0;text-align:center}.page .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.page .top>div:last-child{text-align:right}</style><style id="gap">.page th,.page td{padding-left:6px!important;padding-right:6px!important;box-sizing:border-box}.page th,.page tfoot td,.page table table td{padding-top:2px!important;padding-bottom:3px!important}.page td input,.page td textarea{box-sizing:border-box;padding:2px 2px 3px!important;line-height:1.35}.page .row input,.page .row textarea{padding:0 4px 3px!important;line-height:1.35}</style><style>.page #inv{font-family:"Courier Prime","Courier New",Courier,monospace;font-size:25px;font-weight:700;letter-spacing:4px;color:#000;-webkit-text-stroke:1.2px #000;max-width:45mm}</style><style>.page .bottom .for,.page .bottom .for .fr{text-align:center!important;align-items:center!important}.page .bottom .for .fr{display:block;align-self:stretch;margin-left:0!important;margin-right:0!important}</style></head>
 <body>
 <img id="pimg" alt="">
 <div class="bar">
@@ -749,7 +749,7 @@ async function svgCap(){
  document.body.appendChild(fr);
  let xml;
  try{
-  const d=fr.contentDocument;d.open();d.write('<!DOCTYPE html><html><head></head><body style="margin:0"></body></html>');d.close();
+  const d=fr.contentDocument;d.open();d.write('<!DOCTYPE html><html><head><style>.page .bottom .for,.page .bottom .for .fr{text-align:center!important;align-items:center!important}.page .bottom .for .fr{display:block;align-self:stretch;margin-left:0!important;margin-right:0!important}</style></head><body style="margin:0"></body></html>');d.close();
   const b=d.importNode(box,true);d.body.appendChild(b);
   if(d.fonts)await d.fonts.ready;
   const p=b.querySelector('.page'),rows=[...p.querySelector('#tb').rows],fb=p.querySelector('tbody.fill'),sig=p.querySelector('.sig');
