@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S.K TRADERS – Tax Invoice</title>
+<style>
+:root{--ink:#000;--paper:#f3dd8f;--bar:#fff;--text:#111;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bar:#222;--text:#eee}}
+*{box-sizing:border-box}
+body{margin:0;background:#888;font-family:Kokila,"Noto Serif Devanagari","Nirmala UI",serif;color:var(--text)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bar);padding:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.bar button{font:inherit;font-size:16px;padding:6px 14px;border:1px solid #555;border-radius:6px;background:#0b3a4a;color:#fff}
+.wrap{overflow-x:auto;padding:10px}
+.page{box-sizing:border-box;width:210mm;min-height:297mm;margin:0 auto;background:var(--paper);border:2px solid var(--ink);padding:6mm 5mm;position:relative;font-family:Kokila,"Noto Serif Devanagari","Nirmala UI",serif;color:#000;font-size:15px;line-height:1.25}
+.page *{color:#000}
+.top{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.top i{font-weight:700}
+.mid{text-align:center;margin-top:-2px}
+.bos{text-decoration:underline;font-weight:700;font-size:16px}
+h1{white-space:nowrap;overflow:hidden;margin:2px 0;font-size:62px;letter-spacing:2px;font-family:Kokila,"Noto Serif Devanagari","Nirmala UI",serif;font-weight:700;line-height:1}
+.addr{font-weight:700;font-size:18px}
+.row{display:flex;gap:10px;align-items:flex-end;margin-top:4px}
+.row b{white-space:nowrap}
+.row input{flex:1;border:0;border-bottom:1.5px dotted #000;background:transparent;font:inherit;font-size:16px;min-width:0;outline:0}
+table{width:100%;border-collapse:collapse;margin-top:6px;table-layout:fixed}
+th,td{border:1.5px solid var(--ink);padding:0;vertical-align:top}
+th{font-size:14px;padding:2px;text-align:center}
+th small{display:flex;justify-content:space-around;font-weight:400;font-size:11px}
+td input{width:100%;border:0;background:transparent;font:inherit;font-size:17px;padding:2px 3px;height:32px;line-height:normal;outline:0;display:block}
+td textarea{width:100%;border:0;background:transparent;font:inherit;font-size:15px;line-height:1.3;padding:3px;height:26px;min-height:26px;resize:none;overflow:hidden;outline:0;display:block;text-align:center}
+td input.r{text-align:center}
+td input{text-align:center}
+tbody td{border-top:0;border-bottom:0}
+.split{display:flex}
+.split input{width:68%;padding:2px 1px}
+.split input:last-child{width:32%}
+.split.one input:first-child{width:100%}.split.one input:last-child{display:none}
+.split.nil input:first-child{display:none}.split.nil input:last-child{width:100%}
+.sp2 input{width:28%}
+.sp2 input:last-child{width:72%}
+.foot{display:flex;border:1.5px solid var(--ink);border-top:0}
+.bank{flex:0 0 61%;padding:3px 6px;font-weight:700;font-size:16px;border-right:1.5px solid var(--ink)}
+.bank .h{text-decoration:underline}
+.tot{flex:0 0 39%;display:grid;grid-template-columns:66.667% 1fr}
+.tot div{display:contents}
+.tot span{display:flex;align-items:center;justify-content:center;gap:2px;padding:1px 4px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);font-weight:700;font-size:13px;min-height:24px}
+.tot input{border:0;border-bottom:1.5px solid var(--ink);background:transparent;font:inherit;font-weight:700;text-align:right;min-height:24px;padding:0 4px;min-width:0;width:100%;outline:0}
+.tot div:last-child span,.tot div:last-child input{border-bottom:0}
+.tot span input{width:50px;display:inline;border-bottom:1px dotted #000;text-align:center;min-height:18px;padding:0}
+.bottom{display:flex;justify-content:space-between;align-items:flex-start;border:1.5px solid var(--ink);border-top:0;margin-top:-1px;padding:4px 6px;font-size:15px}
+.for{font-weight:800;font-style:italic;font-size:17px;text-align:right}
+.sig{display:flex;justify-content:space-between;margin-top:14px;padding:0 20px;font-weight:700;font-size:16px}
+.sig i{font-weight:700}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:none}.bar{display:none}.wrap{padding:0;overflow:visible}
+ .page{box-sizing:border-box;margin:0}
+ input{-webkit-print-color-adjust:exact}
+ html,body{height:auto;margin:0;padding:0}
+ :root{padding-top:0;padding-bottom:0}
+ .page{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:var(--paper)!important}
+ html{background:var(--paper)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:var(--paper)!important}
+ html,body{width:210mm!important;max-width:210mm!important;height:296mm!important;overflow:hidden!important}
+ .wrap{width:210mm!important;max-width:210mm!important;overflow:hidden!important;padding:0!important;margin:0!important}
+ .page{zoom:1!important;transform:none!important;width:210mm!important;max-width:210mm!important;min-width:0!important;height:296mm!important;min-height:0!important;margin:0!important;overflow:hidden;break-after:avoid;page-break-after:avoid;padding:4mm 5mm}
+ .top{margin-top:0}
+ td input{height:24px;font-size:14px;padding-top:0;padding-bottom:0}
+ td textarea{height:24px;min-height:24px;font-size:14px;padding-top:2px;padding-bottom:0}
+ .sig{margin-top:10px}
+ .page{border:0}
+}
+.page::after{content:"";position:absolute;left:2mm;right:2mm;top:2mm;bottom:2mm;border:2px solid #000;pointer-events:none;z-index:1}
+.bank{padding:3px 6px;font-weight:700;font-size:16px;vertical-align:top}
+.bank .h{text-decoration:underline}
+.lb{text-align:center;vertical-align:middle;font-weight:700;font-size:13px;height:24px;padding:0 2px;white-space:nowrap}
+.ti{width:100%;border:0;background:transparent;font:inherit;font-weight:700;text-align:center;height:24px;padding:0 4px;outline:0;display:block}
+.pc{display:inline-block;vertical-align:middle;margin:0 2px;width:50px;border:0;border-bottom:1px dotted #000;background:transparent;font:inherit;text-align:center;height:18px;padding:0;outline:0}
+.page #inv{font-family:"Courier New",Courier,monospace;font-weight:700;font-size:21px;letter-spacing:3px;color:#000;max-width:55mm;padding-left:6px}
+#dd{position:absolute;z-index:50;display:none;max-height:260px;overflow-y:auto;background:#fffbe6;border:2px solid #000;box-shadow:0 4px 12px rgba(0,0,0,.35);-webkit-overflow-scrolling:touch}
+#dd .ddi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid #bbb;font-size:16px;line-height:1.25;cursor:pointer}
+#dd .ddi b{white-space:nowrap;font-size:13px}
+@media print{#dd{display:none!important}}
+#dd{max-height:320px}
+#ud{position:absolute;z-index:50;display:none;width:200px;max-height:230px;overflow-y:auto;background:#fffbe6;border:2px solid #000;box-shadow:0 4px 12px rgba(0,0,0,.35);-webkit-overflow-scrolling:touch}
+#ud .udi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid #bbb;font-size:16px;line-height:1.25;cursor:pointer;color:#000}
+#ud .udi small{font-size:12px;font-weight:700}
+tbody tr.sel td{background:rgba(190,40,40,.30)}
+@media print{tbody tr.sel td{background:none!important}}
+@media print{#ud{display:none!important}}
+#ddh{position:sticky;top:0;z-index:1;background:#fffbe6;padding:6px;border-bottom:2px solid #000}
+#dd #dds{display:block;width:100%;font:inherit;font-size:16px;padding:7px 8px;border:1.5px solid #000;background:#fff;margin-bottom:6px;outline:0}
+#dd #ddadd,#dd #ddsv{font:inherit;font-size:16px;font-weight:700;padding:8px;background:#000;color:#fff;border:0;border-radius:4px}
+#dd #ddadd{display:block;width:100%}
+#ddf{display:none;gap:6px;margin-top:6px}
+#dd #ddn{flex:1;min-width:0;font:inherit;font-size:16px;padding:6px;border:1.5px solid #000;background:#fff;outline:0}
+#dd #ddr{width:68px;font:inherit;font-size:16px;padding:6px;border:1.5px solid #000;background:#fff;outline:0}
+#sp{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55)}
+.spb{position:absolute;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 8px);bottom:8px;background:var(--bar);color:var(--text);border-radius:10px;display:flex;flex-direction:column;padding:10px;max-width:640px;margin:0 auto}
+.sph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:18px}
+.sph button,.spi button{font:inherit;font-size:15px;padding:6px 12px;border:1px solid #555;border-radius:6px;background:#0b3a4a;color:#fff}
+#sps{font:inherit;font-size:16px;padding:8px;border:1.5px solid #555;border-radius:6px;margin-bottom:8px;background:#fff;color:#000}
+#spl{flex:1;overflow-y:auto}
+.spi{display:flex;gap:8px;align-items:center;padding:10px 6px;border-bottom:1px solid #888}
+.spi .in{flex:1;min-width:0;cursor:pointer}
+.spi .in b{display:block;font-size:17px}
+.spi .in small{font-size:13px;opacity:.8}
+.spi.cur{background:rgba(11,58,74,.18)}
+.spi .del{background:#8b1a1a}
+@media print{#sp{display:none!important}}
+
+/* capture layout: same as print, used to make the A4 image */
+body.cap .page{zoom:1!important;width:210mm!important;max-width:210mm!important;min-width:0!important;height:297mm!important;min-height:0!important;margin:0!important;overflow:hidden;padding:4mm 5mm;border:0}
+body.cap td input{height:24px;font-size:14px;padding-top:0;padding-bottom:0}
+body.cap td textarea{height:24px;min-height:24px;font-size:14px;padding-top:2px;padding-bottom:0}
+body.cap .sig{margin-top:10px}
+#pimg{display:none}
+@media print{
+ html.imgprint,html.imgprint body{width:auto!important;max-width:none!important;height:auto!important;max-height:290mm!important;overflow:hidden!important;margin:0!important;padding:0!important;position:static!important}
+ html.imgprint .wrap,html.imgprint .bar{display:none!important}
+ html.imgprint #pimg{display:block;position:static;width:99%;height:auto;max-height:290mm;object-fit:contain;object-position:top center;margin:0 auto!important;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<style>
+html,body,.page{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.page .bottom{display:flex;flex-direction:column;align-items:stretch;box-sizing:border-box}
+.page .bottom>*{max-width:100%;min-width:0;box-sizing:border-box}
+.page .bottom>.for{order:-1;float:none;margin:0;width:100%}
+.page .bottom>div:first-child{padding-top:4px!important}
+.fr{display:block;width:100%;box-sizing:border-box;padding-right:6px;text-align:right;white-space:nowrap;font-size:15px}
+.page>.sig{min-height:0;height:0;margin:0;padding:0;border:0;overflow:hidden}
+.page>.sig{display:block;height:auto;box-sizing:border-box;width:100%;margin-top:6px;padding:4px 2px;border:1.5px solid #000;text-align:center;white-space:nowrap;font-size:12px}
+.page th.ph{padding:0;white-space:nowrap;font-size:13px}.ph span{display:inline-block;width:72%;text-align:center}.ph span+span{width:28%;font-size:11px}
+.page tbody td:nth-child(2){position:relative}
+.page tbody td:nth-child(2)>input,.page tbody td:nth-child(2)>textarea{width:72%}
+.hsn{position:absolute;right:0;top:0;bottom:0;width:28%;border-left:1.5px solid #000;text-align:center;outline:0;overflow:hidden;white-space:nowrap;font-size:13px;padding-top:4px}
+.ph span+span{border-left:1.5px solid #000;line-height:34px}
+.page .hsn{font-size:15px;font-weight:700}
+</style><style>
+.page *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page tbody td:nth-child(2){background-image:linear-gradient(#000,#000);background-repeat:no-repeat;background-size:1.5px 100%;background-position:72% 0}
+.page .hsn{border-left:0}
+.page .bottom{padding:0}
+.page .bottom>.for{flex:1 0 auto;align-self:flex-end;border-left:1.5px solid #000;padding:6px 0}
+.page>.sig{font-size:11px;overflow:hidden}
+</style>
+<style>
+.page .hsn{white-space:normal;word-break:break-all;overflow-wrap:anywhere;line-height:1.2;box-sizing:border-box;padding:4px 2px}
+</style>
+<style>
+tbody td{vertical-align:middle}
+td textarea.nmta{width:100%;border:0;background:transparent;font:inherit;font-size:17px;line-height:1.35;padding:4px 3px;height:32px;min-height:32px;resize:none;overflow:hidden;outline:0;display:block;text-align:center;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+</style>
+<style>
+h1#ttl{overflow:visible}
+.lb{white-space:normal;line-height:1.1}
+#dd .ddi b,#catPn .ci small,.row b{overflow-wrap:anywhere}
+</style>
+<style>.page .hsn{font-size:13px;text-size-adjust:100%;-webkit-text-size-adjust:100%}</style><style>.page .ph span{vertical-align:middle}.page .ph span+span{line-height:17px;font-size:12px;white-space:normal;box-sizing:border-box}</style><style>.page .mid{margin-top:0;text-align:center}.page .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.page .top>div:last-child{text-align:right}</style><style id="gap">.page th,.page td{padding-left:6px!important;padding-right:6px!important;box-sizing:border-box}.page th,.page tfoot td,.page table table td{padding-top:2px!important;padding-bottom:3px!important}.page td input,.page td textarea{box-sizing:border-box;padding:2px 2px 3px!important;line-height:1.35}.page .row input,.page .row textarea{padding:0 4px 3px!important;line-height:1.35}</style></head>
+<body>
+<img id="pimg" alt="">
+<div class="bar">
+ <div style="flex:1 0 100%;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;color:var(--text)"><b>💰 कुल राशि (Rs)</b><input id="tgt" inputmode="decimal" autocomplete="off" placeholder="जैसे 33000" style="width:120px;font:inherit;font-size:16px;text-align:center;padding:4px;border:1.5px solid #555;border-radius:6px" onfocus="tgtSnap()" oninput="tgtTyped()" onkeydown="if(event.key==='Enter'){tgtApply();this.blur()}"><button onclick="tgtApply()">लागू करें</button></div>
+ <div style="flex:1 0 100%;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;color:var(--text)"><b>🧾 GST से पहले कुल (Rs)</b><input id="tgp" inputmode="decimal" autocomplete="off" placeholder="जैसे 28000" style="width:120px;font:inherit;font-size:16px;text-align:center;padding:4px;border:1.5px solid #555;border-radius:6px" onfocus="tgtSnap()" oninput="tgpTyped()" onkeydown="if(event.key===\'Enter\'){tgpApply();this.blur()}"><button onclick="tgpApply()">लागू करें</button></div>
+ <label style="align-self:center;color:var(--text);font-size:14px"><input type="checkbox" id="eq" onchange="setEq()"> आखिरी Amount = Amount (बिना GST)</label>
+ <button onclick="newInvoice()">+ नया बिल</button>
+ <button onclick="addBelow()" title="इसी बिल के नीचे नया बिल जोड़ें">⤵ नीचे नया बिल जोड़ें</button>
+ <button onclick="openSp()">📂 सेव बिल</button>
+ <button onclick="openCopy()" title="किसी पुराने बिल का सारा डेटा लेकर नया बिल बनाएँ" style="background:#5a2d82">📋 बिल से कॉपी</button>
+ <button onclick="bkDownload()" title="सारे सेव बिल और सेटिंग्स की बैकअप फ़ाइल डाउनलोड करें" style="background:#1d6b2f">💾 बैकअप डाउनलोड</button>
+ <button onclick="document.getElementById('bkf').click()" title="बैकअप फ़ाइल से सारा डेटा वापस लाएँ" style="background:#6b4a1d">♻ बैकअप रिस्टोर</button><input type="file" id="bkf" style="display:none" onchange="bkRestore(this)">
+ <span id="sv" style="align-self:center;color:var(--text);font-size:14px"></span>
+ <span style="display:inline-flex;gap:6px;align-items:center;align-self:center;color:var(--text)"><b>टेबल अक्षर</b><button onclick="chFs(-1)">A−</button><b id="fsv">18</b><button onclick="chFs(1)">A+</button></span>
+ <button onclick="addRow()">+ पंक्ति जोड़ें</button>
+ <button onclick="document.getElementById('ph').click()">📷 फोटो से भरें</button><input type="file" id="ph" accept="image/*" style="display:none" onchange="photoFill(this)">
+ <button id="delb" onclick="delSel()" style="background:#8b1a1a">🗑 हटाएँ</button>
+ <button id="clrb" onclick="clearBill()" style="background:#8b1a1a">🧹 क्लियर</button>
+ <button onclick="calc()">गणना</button>
+ <button id="pdfb" onclick="makePdf()">⬇ PDF डाउनलोड</button>
+ <select id="pcol" onchange="setPaper(this.value)" style="font:inherit;font-size:16px;padding:6px 8px;border:1px solid #555;border-radius:6px"><option value="y">🟨 पीला प्रिंट</option><option value="w">⬜ सफेद प्रिंट</option></select>
+ <select id="lng" onchange="setLng(this.value)" title="टाइपिंग की भाषा" style="font:inherit;font-size:16px;padding:6px 8px;border:1px solid #555;border-radius:6px"><option value="en">🔤 English टाइपिंग</option><option value="g">🔤 Google हिंदी टाइपिंग (ऑनलाइन)</option><option value="hi">🔤 English → हिंदी (ऑफलाइन ऑटो)</option></select>
+ <button data-hpbtn="1" onmousedown="event.preventDefault()" onclick="hiFixOpen()" title="गलत हिंदी शब्द पर कर्सर रखकर दबाएँ">✏️ शब्द सुधारें</button>
+ <button data-hpbtn="1" onclick="hdOpen()" title="सीखे हुए सुधार देखें / हटाएँ">📖 मेरे सुधार</button>
+ <button onclick="doPrint()">🖨 प्रिंट</button>
+ <span id="msg" style="align-self:center;color:var(--text);font-size:14px;max-width:90%;text-align:center"></span>
+ <label style="align-self:center;color:var(--text)">अन्य वस्तु GST % <input id="gst" inputmode="decimal" style="width:52px;font:inherit;font-size:16px;text-align:center" oninput="setGst()"></label>
+</div>
+<div class="wrap">
+<div id="stkT"></div><div id="actcap" style="display:none"></div>
+<div class="page" id="page">
+ <div class="mid">
+  <h1 id="ttl">S.K TRADERS</h1>
+  <div class="addr">Add.- Shahar Telpa, Karpi, Arwal, Bihar</div>
+ </div>
+ <div class="top">
+  <div>GSTIN-10EIJPK3750E2ZM</div>
+  <div><span class="bos">Tax Invoice</span></div>
+  <div>Mobile : 9852052993</div>
+ </div>
+ <div class="row"><b>Invoice No.</b><input id="inv"><b style="margin-left:auto">Date</b><input id="dt" style="flex:0 0 55mm" type="text" placeholder=".........................."></div>
+ <div class="row"><b>Name:-</b><input id="nm"></div>
+ <div class="row"><b>Address:-</b><input id="ad"></div>
+
+ <table>
+  <colgroup><col style="width:7%"><col style="width:14%"><col style="width:9%"><col style="width:10%"><col style="width:13%"><col style="width:14%"><col style="width:14%"><col style="width:19%"></colgroup>
+  <thead><tr>
+   <th style="white-space:nowrap;font-size:12.5px;padding:2px 0;vertical-align:middle">Sr.No.</th><th class="ph"><span>Name of Product</span><span>HSN<br>CODE</span></th><th>Qty.</th><th>Rate</th>
+   <th>Amount</th>
+   <th>CGST<small><span>Rate</span><span>Amount</span></small></th>
+   <th>SGST<small><span>Rate</span><span>Amount</span></small></th>
+   <th>Amount</th>
+  </tr></thead>
+  <tbody id="tb"></tbody>
+  <tfoot><tr><td colspan="4" class="lb" style="font-size:16px">TOTAL</td><td><input class="ti" id="f1" readonly></td><td><input class="ti" id="f2" readonly></td><td><input class="ti" id="f3" readonly></td><td><input class="ti" id="f4" readonly></td></tr><tr><td colspan="5" rowspan="5" class="bank"><div class="h">Bank Details</div><div>A/c Holder Name :- S.K TRADERS</div><div>A/c No.- 71242100000321</div><div>IFSC CODE- PUNB0MBGB06</div></td><td colspan="2" class="lb">Total Amount Before Tax</td><td><input class="ti" id="t1" readonly></td></tr>
+<tr><td colspan="2" class="lb">CGST@<input class="pc" id="cr" oninput="calc()">%</td><td><input class="ti" id="t2" readonly></td></tr>
+<tr><td colspan="2" class="lb">SGST@<input class="pc" id="sr" oninput="calc()">%</td><td><input class="ti" id="t3" readonly></td></tr>
+<tr><td colspan="2" class="lb">Total Tax Amount</td><td><input class="ti" id="t4" readonly></td></tr>
+<tr><td colspan="2" class="lb">Total Amount after Tax</td><td><input class="ti" id="t5" readonly></td></tr>
+</tfoot>
+ </table>
+
+ <div class="bottom">
+  
+  <div class="for"><span class="fr">For- S.K TRADERS</span><span class="fr" style="margin-top:42px"><i><b>Authorised Signature</b></i></span></div>
+ </div>
+ <div class="sig"><span>Declaration- We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.</span></div>
+</div>
+<div id="stkB"></div>
+</div>
+
+<div id="sp"><div class="spb"><div class="sph"><b id="spt">सेव किए हुए बिल</b><button onclick="closeSp()">✕ बंद</button></div><input id="sps" placeholder="🔍 नाम / बिल नंबर से खोजें" autocomplete="off" oninput="renderSp()"><div id="spl"></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const PL=[["कॉपी / नोटबुक",0],["अभ्यास पुस्तिका (एक्सरसाइज बुक)",0],["ग्राफ बुक",0],["प्रयोगशाला कॉपी",0],["पाठ्यपुस्तक / किताब",0],["पेंसिल",0],["रबर (इरेज़र)",0],["शार्पनर",0],["क्रेयॉन / रंगीन पेंसिल",0],["चॉक (खड़िया)",0],["स्लेट",0],["नक्शा (मैप)",0],["चार्ट",0],["ग्लोब",0],["ज्यामिति बॉक्स",5],["कलर बॉक्स",5],["पेन",18],["स्केच पेन",18],["मार्कर पेन",18],["स्याही (इंक)",18],["स्केल / पटरी",18],["A4 कागज़ (प्रिंटिंग पेपर)",18],["चार्ट पेपर",18],["रजिस्टर",5],["फाइल / फोल्डर (कागज़)",5],["स्टैपलर / पिन",18],["गोंद / टेप",18],["स्टांप पैड / मोहर",18],["कैलकुलेटर",18],["कंप्यूटर / लैपटॉप",18],["प्रिंटर",18],["प्रिंटर कार्ट्रिज / टोनर",18],["प्रोजेक्टर / टीवी",18],["इन्वर्टर / बैटरी",18],["पंखा",18],["बल्ब / ट्यूबलाइट (LED)",18],["कुर्सी",18],["मेज़ / टेबल",18],["डेस्क-बेंच",18],["आलमारी (स्टील)",18],["ब्लैकबोर्ड / ग्रीनबोर्ड / व्हाइटबोर्ड",18],["दरी / चटाई",5],["झाड़ू (प्लास्टिक)",18],["झाड़ू (घास / सींक)",0],["फिनाइल / हैंडवाश",18],["साबुन",5],["बाल्टी / मग (प्लास्टिक)",18],["डस्टबिन",18],["सीमेंट",18],["बालू",5],["गिट्टी",5],["ईंट",5],["सरिया (TMT)",18],["पेंट / रंग-रोगन",18],["डिस्टेंपर",18],["पुट्टी / प्राइमर",18],["ब्रश / रोलर",18],["टाइल्स",18],["पाइप (PVC)",18],["नल / टोंटी",18],["बिजली तार / वायर",18],["स्विच / बोर्ड",18],["ताला",18],["कील / स्क्रू / हार्डवेयर",18],["मरम्मत कार्य (सेवा)",18],["खेल सामग्री",5],["स्कूल ड्रेस (कपड़ा)",5],["जूता",5],["स्कूल बैग",18],["चावल",0],["गेहूँ / आटा",0],["दाल",0],["सब्जी",0],["नमक",0],["खाद्य तेल",5],["मसाला (पैक्ड)",5],["बर्तन (स्टील)",5],["गैस सिलेंडर (LPG)",5],["फोटोकॉपी / प्रिंटिंग (सेवा)",18],["फ्लेक्स / बैनर",18]];
+const PR={};const dl=document.createElement('datalist');dl.id='prods';
+PL.forEach(([n,r])=>{PR[n.toLowerCase()]=r;const o=document.createElement('option');o.value=n;o.label='GST '+r+'%';dl.appendChild(o)});document.body.appendChild(dl);
+try{JSON.parse(localStorage.getItem('sk_customprods')||'[]').forEach(([n,r])=>{if(!(n.toLowerCase() in PR)){PL.push([n,r]);PR[n.toLowerCase()]=r}})}catch(e){}
+const dd=document.createElement('div');dd.id='dd';
+dd.innerHTML='<div id="ddh"><input id="dds" placeholder="\ud83d\udd0d खोजें..." autocomplete="off"><button type="button" id="ddadd">+ नया जोड़ें</button><div id="ddf"><input id="ddn" placeholder="सामान का नाम" autocomplete="off"><input id="ddr" placeholder="GST %" inputmode="decimal" autocomplete="off"><button type="button" id="ddsv">सेव</button></div></div><div id="ddl"></div>';
+document.getElementById('page').appendChild(dd);
+const dds=dd.querySelector('#dds'),ddl=dd.querySelector('#ddl'),ddf=dd.querySelector('#ddf'),ddn=dd.querySelector('#ddn'),ddr=dd.querySelector('#ddr');
+let ddIn=null;
+function ddClose(){dd.style.display='none';ddIn=null;ddf.style.display='none'}
+function ddList(){
+ const q=dds.value.trim().toLowerCase();ddl.innerHTML='';
+ PL.filter(([n])=>!q||n.toLowerCase().includes(q)||hiHit(n,q)).forEach(([n,r])=>{
+  const d=document.createElement('div');d.className='ddi';
+  const a=document.createElement('span');a.textContent=n;
+  const b=document.createElement('b');b.textContent='GST '+r+'%';
+  d.append(a,b);
+  d.onclick=()=>{if(!ddIn)return;const inp=ddIn;inp.value=n;ddClose();autoUnit(inp.closest('tr').querySelectorAll('input')[1]);calc()};
+  ddl.appendChild(d);
+ });
+ if(!ddl.children.length){const e=document.createElement('div');e.className='ddi';e.textContent='कोई नाम नहीं मिला — "+ नया जोड़ें" दबाएँ';ddl.appendChild(e)}
+}
+function ddOpen(inp,typed){
+ if(typeof udClose==='function')udClose();
+ if(ddIn!==inp){dds.value='';ddf.style.display='none'}
+ ddIn=inp;
+ if(typed)dds.value=inp.value;
+ ddList();
+ const pr=document.getElementById('page').getBoundingClientRect(),ir=inp.getBoundingClientRect();
+ dd.style.left=Math.max(0,(ir.left-pr.left)/ZF)+'px';
+ dd.style.top=((ir.bottom-pr.top)/ZF+1)+'px';
+ dd.style.width=Math.max(ir.width/ZF,290)+'px';
+ dd.style.display='block';
+}
+dds.oninput=ddList;
+dd.querySelector('#ddadd').onclick=()=>{ddf.style.display=ddf.style.display==='flex'?'none':'flex';if(ddf.style.display==='flex'){ddn.value=dds.value;ddn.focus()}};
+dd.querySelector('#ddsv').onclick=()=>{
+ const n=ddn.value.trim(),r=parseFloat(ddr.value);
+ if(!n){ddn.focus();return}
+ if(isNaN(r)||r<0){ddr.focus();return}
+ const k=n.toLowerCase(),ex=PL.find(x=>x[0].toLowerCase()===k);
+ if(ex)ex[1]=r;else PL.push([n,r]);
+ PR[k]=r;
+ let c=[];try{c=JSON.parse(localStorage.getItem('sk_customprods')||'[]')}catch(e){}
+ c=c.filter(x=>x[0].toLowerCase()!==k);c.push([n,r]);
+ try{localStorage.setItem('sk_customprods',JSON.stringify(c))}catch(e){}
+ const inp=ddIn;ddn.value='';ddr.value='';
+ if(inp)inp.value=n;
+ ddClose();calc();
+};
+document.addEventListener('pointerdown',e=>{if(!ddIn)return;if(dd.contains(e.target)||e.target===ddIn)return;ddClose()});
+let MAP={};try{MAP=JSON.parse(localStorage.getItem('sk_gstmap')||'{}')}catch(e){}
+function saveMap(){try{localStorage.setItem('sk_gstmap',JSON.stringify(MAP))}catch(e){}}
+const tb=document.getElementById('tb');
+const cell='<td><div class="split one"><input class="r" inputmode="decimal" autocomplete="off" onfocus="if(this.value)this.value=this.value.replace(/[^0-9.]/g,\'\');this.select()" oninput="amEdit(this)" onchange="calc()"><input class="r" readonly></div></td>';
+const tcell='<td><div class="split one"><input class="r" inputmode="decimal" autocomplete="off" onfocus="if(this.value)this.value=this.value.replace(/[^0-9.]/g,\'\');this.select()" oninput="totEdit(this)" onchange="calc()"><input class="r" readonly></div></td>';
+const rcell='<td><div class="split sp2"><input class="r" inputmode="decimal" onfocus="rdOpen(this)" onclick="rdOpen(this)" oninput="rateEdit(this)" onchange="fmtRate(this)"><input class="r" readonly onclick="nilOpen(this)"></div></td>';
+function addRow(){
+ const n=tb.rows.length+1,tr=tb.insertRow();
+ tr.innerHTML='<td class="sn" onclick="selRow(this)" style="text-align:center;vertical-align:middle;cursor:pointer;user-select:none">'+n+'</td><td><input autocomplete="off" onfocus="ddOpen(this)" onclick="ddOpen(this)" oninput="calc();ddOpen(this,true)"></td><td><input class="r" autocomplete="off" onfocus="udOpen(this)" onclick="udOpen(this)" oninput="calc()" onchange="autoUnit(this)" inputmode="decimal"></td><td><input class="r" onfocus="rateFocus(this)" oninput="calc()" onchange="rate2(this)" inputmode="decimal"></td>'+cell+rcell+rcell+tcell;
+}
+for(let i=0;i<22;i++)addRow();
+const f=x=>Math.round((x+Number.EPSILON)*100)/100;
+const rs=v=>'Rs:-'+f(v).toFixed(2);
+const pf=v=>parseFloat(v)||0;
+function split(v){const r=Math.floor(Math.abs(v)),p=Math.round((Math.abs(v)-r)*100);return [r,String(p).padStart(2,'0')]}
+function setGst(){calc()}
+function amEdit(el){
+ calc();
+ const i=el.closest('tr').querySelectorAll('input');
+ const T=pf(el.value.replace(/[^0-9.]/g,''));
+ if(!(T>0)){return}
+ let q=parseFloat(i[1].value);if(!(q>0))q=1;
+ const pct=pf(i[5].value)+pf(i[7].value);
+ const pre=f(T/(1+pct/100));
+ i[2].value='Rs:-'+rateStr(bestRate(q,pre));
+ calc();
+}
+function totEdit(el){
+ calc();
+ const i=el.closest('tr').querySelectorAll('input');
+ const T=pf(el.value.replace(/[^0-9.]/g,''));
+ if(!(T>0))return;
+ let q=parseFloat(i[1].value);
+ if(!(q>0))q=1;
+ const cr=pf(i[5].value),sr=pf(i[7].value);
+ const fw=r=>{const a=f(q*r),c=f(a*cr/100),s=f(a*sr/100);return EQ?a:f(a+c+s)};
+ const base=EQ?T/q:T/(1+(cr+sr)/100)/q;let best=null,bd=1e9;
+ {
+  for(const d of [0,1,2,3,4]){const st=Math.pow(10,-d),r0=Math.round(base/st);
+  for(let k=-4;k<=4;k++){const rr=+((r0+k)*st).toFixed(d);if(rr<=0)continue;const dv=Math.abs(fw(rr)-T);if(dv<bd-1e-9){bd=dv;best=rr}}
+  if(bd<0.06)break;}
+  
+ }
+ if(best===null)best=Math.max(1,Math.round(base));
+ i[2].value='Rs:-'+rateStr(best);
+ calc();
+}
+const UNITS=["Pc","Kg","Gm","Quintal","Ltr","Ml","Packet","Box","Dozen","Set","Pair","Bundle","Bag","Bottle","Carton","Ream","Roll","Meter","Ft","Sq.ft","Cft","Nos"];
+const ud=document.createElement('div');ud.id='ud';document.getElementById('page').appendChild(ud);
+let udIn=null;
+function udClose(){ud.style.display='none';udIn=null}
+const UMR={"चावल":"Kg","गेहूँ / आटा":"Kg","दाल":"Kg","सब्जी":"Kg","नमक":"Kg","खाद्य तेल":"Ltr","मसाला (पैक्ड)":"Packet","सीमेंट":"Bag","बालू":"Cft","गिट्टी":"Cft","ईंट":"Nos","सरिया (TMT)":"Kg","पेंट / रंग-रोगन":"Ltr","डिस्टेंपर":"Kg","पुट्टी / प्राइमर":"Kg","स्याही (इंक)":"Bottle","फिनाइल / हैंडवाश":"Bottle","चॉक (खड़िया)":"Box","क्रेयॉन / रंगीन पेंसिल":"Box","कलर बॉक्स":"Box","A4 कागज़ (प्रिंटिंग पेपर)":"Ream","टाइल्स":"Box","पाइप (PVC)":"Meter","बिजली तार / वायर":"Meter","कील / स्क्रू / हार्डवेयर":"Kg","जूता":"Pair","स्कूल ड्रेस (कपड़ा)":"Meter","खेल सामग्री":"Set","गैस सिलेंडर (LPG)":"Nos","फ्लेक्स / बैनर":"Sq.ft","मरम्मत कार्य (सेवा)":"Nos","बर्तन (स्टील)":"Set"};
+const UM={};Object.keys(UMR).forEach(k=>UM[k.toLowerCase()]=UMR[k]);
+const UR=[[/चावल|rice|गेहूँ|गेहूं|wheat|आटा|atta|दाल|चीनी|sugar|नमक|salt|सब्जी|आलू|प्याज|सरिया|कील|nail/,'Kg'],
+ [/स्याही|\bink\b|हैंडवाश|handwash|फिनाइल|phenyl/,'Bottle'],[/तेल|\boil\b|दूध|milk|पेंट|paint/,'Ltr'],
+ [/सीमेंट|cement/,'Bag'],[/बालू|\bsand\b|गिट्टी|gravel/,'Cft'],[/ईंट|brick/,'Nos'],[/कागज|ream/,'Ream'],
+ [/पैकेट|packet|बिस्कुट|biscuit|मसाला/,'Packet'],[/जूता|चप्पल|shoe/,'Pair'],[/तार|wire|पाइप|pipe|कपड़ा|cloth/,'Meter'],
+ [/टाइल|tile|चॉक|chalk|क्रेयॉन|crayon/,'Box'],[/बोतल|bottle/,'Bottle'],[/दर्जन|dozen|अंडा|egg/,'Dozen']];
+function unitFor(name){
+ const k=String(name||'').trim().toLowerCase();if(!k)return '';
+ if(UM[k])return UM[k];
+ for(const [re,u] of UR){if(re.test(k))return u}
+ return 'Pc';
+}
+function setUnit(inp,u){const n=parseFloat(inp.value);inp.value=(n>=0?n:1)+' '+u}
+function autoUnit(inp){
+ const v=inp.value.trim();
+ if(!v||/[^\d.\s]/.test(v))return;
+ const u=unitFor(inp.closest('tr').querySelector('input').value);
+ if(u){setUnit(inp,u);calc()}
+}
+function udOpen(inp){
+ ddClose();udIn=inp;ud.innerHTML='';
+ {const d=document.createElement('div');d.className='udi';d.textContent='— खाली (Qty नहीं) —';d.onclick=()=>{udIn.value='';udClose();calc()};ud.appendChild(d)}
+ const sug=unitFor(inp.closest('tr').querySelector('input').value);
+ const list=sug?[sug,...UNITS.filter(u=>u!==sug)]:UNITS;
+ list.forEach((u,k)=>{
+  const d=document.createElement('div');d.className='udi';
+  const a=document.createElement('span');a.textContent=u;d.appendChild(a);
+  if(sug&&k===0){const t=document.createElement('small');t.textContent='सुझाव';d.appendChild(t)}
+  d.onclick=()=>{setUnit(udIn,u);udClose();calc()};
+  ud.appendChild(d);
+ });
+ const pr=document.getElementById('page').getBoundingClientRect(),ir=inp.getBoundingClientRect();
+ ud.style.left=Math.max(0,Math.min((ir.left-pr.left)/ZF,pr.width/ZF-210))+'px';
+ ud.style.top=((ir.bottom-pr.top)/ZF+1)+'px';
+ ud.style.display='block';ud.scrollTop=0;
+}
+document.addEventListener('pointerdown',e=>{if(!udIn)return;if(ud.contains(e.target)||e.target===udIn)return;udClose()});
+function shrink(file){return new Promise((res,rej)=>{
+ const fr=new FileReader();
+ fr.onerror=()=>rej(new Error('img'));
+ fr.onload=()=>{const im=new Image();
+  im.onerror=()=>rej(new Error('img'));
+  im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');
+   c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+   c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   c.toBlob(b=>b?res(b):rej(new Error('img')),'image/jpeg',0.85)};
+  im.src=fr.result};
+ fr.readAsDataURL(file)})}
+async function photoFill(inp){
+ const file=inp.files&&inp.files[0];inp.value='';
+ if(!file)return;
+ const m=document.getElementById('msg'),say=(t,ms)=>{m.textContent=t;if(ms)setTimeout(()=>{if(m.textContent===t)m.textContent=''},ms)};
+ try{
+  const sample=(window.claude&&claude.use)?await claude.use('sample'):null;
+  if(!sample){say('फोटो पढ़ने की सुविधा यहाँ उपलब्ध नहीं है',6000);return}
+  say('फोटो पढ़ रहे हैं...');
+  const blob=await shrink(file);
+  const prompt='This photo shows a handwritten or printed list of items (Hindi or English) for a bill: product names with quantities. Read every item line.\n'+
+   'Return ONLY a JSON array, no other text and no markdown. Each element: {"name": string, "qty": number or null, "unit": string, "rate": number or null}.\n'+
+   'Rules: if the item clearly matches one of these known names, use that name exactly as spelled here; otherwise write the name as seen in the photo: '+PL.map(x=>x[0]).join(' | ')+'\n'+
+   'unit must be one of: '+UNITS.join(', ')+' (किलो=Kg, पैकेट=Packet, नग/पीस=Pc, लीटर=Ltr, दर्जन=Dozen, डिब्बा/बॉक्स=Box). If no unit is written use Pc. If no quantity is written use null. '+
+   'rate is the price per unit only if it is written on that line, else null. Do not invent items that are not in the photo.';
+  const data=await sample.json(prompt,{images:[blob],modelTier:'default',cache:false});
+  const arr=Array.isArray(data)?data:(data&&Array.isArray(data.items)?data.items:[]);
+  let n=0;
+  arr.forEach(x=>{
+   if(!x||!x.name)return;
+   let tr=[...tb.rows].find(r=>{const i=r.querySelectorAll('input');return !i[0].value.trim()&&!i[1].value.trim()&&!i[2].value.trim()});
+   if(!tr){addRow();tr=tb.rows[tb.rows.length-1]}
+   const i=tr.querySelectorAll('input');
+   i[0].value=String(x.name).slice(0,80);
+   const q=parseFloat(x.qty),u=UNITS.find(v=>v.toLowerCase()===String(x.unit||'').toLowerCase())||unitFor(x.name)||'Pc';
+   i[1].value=q>0?q+' '+u:'';
+   const r=parseFloat(x.rate);if(r>0)i[2].value='Rs:-'+rateStr(Math.round(r*100)/100);
+   n++;
+  });
+  calc();
+  say(n?(n+' आइटम भरे गए — कृपया एक बार जाँच लें'):'फोटो में कोई आइटम नहीं मिला',8000);
+ }catch(e){
+  say(e&&e.code==='not_granted'?'फोटो पढ़ने की अनुमति नहीं मिली':'फोटो पढ़ नहीं पाए, दोबारा कोशिश करें',6000);
+ }
+}
+function rate2(el){const n=pn(el.value);el.value=(el.value.trim()===''||isNaN(n))?'':'Rs:-'+rateStr(Math.round((n+Number.EPSILON)*100)/100);calc()}
+function clearBill(){
+ const b=document.getElementById('clrb');
+ if(!b.dataset.s){b.dataset.s='1';b.textContent='पक्का क्लियर?';setTimeout(()=>{b.dataset.s='';b.textContent='🧹 क्लियर'},3000);return}
+ b.dataset.s='';b.textContent='🧹 क्लियर';
+ const g=id=>document.getElementById(id).value;
+ setData({inv:g('inv'),dt:'',nm:'',ad:'',cr:g('cr'),sr:g('sr'),gst:g('gst'),rows:[]});
+ udClose();flash('बिल क्लियर हो गया');
+}
+function selRow(td){td.parentNode.classList.toggle('sel');selCount()}
+function selCount(){const n=tb.querySelectorAll('tr.sel').length;document.getElementById('delb').textContent='🗑 हटाएँ'+(n?' ('+n+')':'')}
+function clearSel(){tb.querySelectorAll('tr.sel').forEach(r=>r.classList.remove('sel'));selCount()}
+function delSel(){
+ const rows=[...tb.querySelectorAll('tr.sel')];
+ if(!rows.length){const m=document.getElementById('msg');m.textContent='पहले नीचे टेबल में पंक्ति का Sl.No. दबाकर पंक्ति चुनें, फिर यहाँ दबाएँ।';setTimeout(()=>m.textContent='',6000);return}
+ ddClose();udClose();
+ rows.forEach(r=>r.remove());
+ while(tb.rows.length<22)addRow();
+ [...tb.rows].forEach((r,k)=>{r.cells[0].textContent=k+1});
+ selCount();calc();
+}
+function rateStr(n){return Number.isInteger(n)?String(n):n.toFixed(2)}
+function pn(v){return parseFloat(String(v).replace(/[^0-9.]/g,''))}
+function rateFocus(el){if(el.value)el.value=el.value.replace(/[^0-9.]/g,'');el.select()}
+function nilOpen(el){if(el.parentNode.classList.contains('nil'))rdOpen(el)}
+function rateSet(el,v){
+ const i=el.closest('tr').querySelectorAll('input'),key=i[0].value.trim().toLowerCase(),t=v?v+'%':'';
+ i[5].value=t;i[7].value=t;i[5].dataset.m='1';i[7].dataset.m='1';
+ if(key){MAP[key]={c:t,s:t};saveMap()}
+ calc();
+}
+function rdOpen(inp){
+ ddClose();udIn=inp;ud.innerHTML='';
+ [['0% — खाली रहेगा',0],['2.5%',2.5],['6%',6],['9%',9],['14%',14]].forEach(([l,v])=>{
+  const d=document.createElement('div');d.className='udi';d.textContent=l;
+  d.onclick=()=>{rateSet(inp,v);udClose()};ud.appendChild(d);
+ });
+ const pr=document.getElementById('page').getBoundingClientRect(),ir=inp.getBoundingClientRect();
+ ud.style.left=Math.max(0,Math.min((ir.left-pr.left)/ZF,pr.width/ZF-210))+'px';
+ ud.style.top=((ir.bottom-pr.top)/ZF+1)+'px';
+ ud.style.display='block';ud.scrollTop=0;
+ if(inp.select)inp.select();
+}
+function fmtRate(el){
+ const v=el.value.trim();
+ if(v!==''&&pf(v)===0){rateSet(el,0);return}
+ if(v&&!/%$/.test(v))el.value=v+'%';
+ rateEdit(el);
+}
+function rateEdit(el){
+ const i=el.closest('tr').querySelectorAll('input,textarea:not(.nmta)'),key=i[0].value.trim().toLowerCase();
+ const isC=el===i[5],other=isC?i[7]:i[5];
+ if(el.value.trim()===''){el.dataset.m='';other.dataset.m='';other.value='';if(key){delete MAP[key];saveMap()}}
+ else{el.dataset.m='1';other.dataset.m='1';other.value=el.value;if(key){MAP[key]={c:i[5].value,s:i[7].value};saveMap()}}
+ calc();
+}
+function grow(t){t.style.height='auto';t.style.height=Math.max(26,t.scrollHeight)+'px'}
+function updSn(){
+ const rows=[...tb.rows];let last=-1;
+ rows.forEach((tr,k)=>{const i=tr.querySelectorAll('input');if(i[0].value.trim()||i[1].value.trim()||i[2].value.trim())last=k});
+ rows.forEach((tr,k)=>{const t=k<=last?String(k+1):'';if(tr.cells[0].textContent!==t)tr.cells[0].textContent=t});
+}
+function fitAll(){
+  updSn();
+  const tbl=tb.closest('table'),cols=[...tbl.querySelectorAll('col')];
+  let want=18;try{want=+localStorage.getItem('sk_tblFs')||window.TFS||18}catch(e){want=window.TFS||18}
+  const ctx=document.createElement('canvas').getContext('2d');
+  const wid=(e,z)=>{if(!e||!e.value||getComputedStyle(e).display==='none')return 0;const c=getComputedStyle(e);ctx.font=c.fontWeight+' '+z+'px '+c.fontFamily;return Math.ceil(ctx.measureText(e.value).width+parseFloat(c.paddingLeft)+parseFloat(c.paddingRight))+12};
+  if(window.FORCE)want=window.FORCE;
+  const W=tbl.offsetWidth||750,rows=[...tb.rows],foot=['f1','f2','f3','f4'].map(id=>document.getElementById(id));
+  let z=want,need;
+  for(;;z--){
+    need=[W*.07,0,W*.06,W*.08,W*.1,W*.11,W*.11,W*.12];
+    const sp={5:[0,0],6:[0,0]};
+    rows.forEach(tr=>[...tr.cells].forEach((td,k)=>{
+      if(k<2)return;const w=[...td.querySelectorAll('input')].map(e=>wid(e,z));
+      if(sp[k]&&w.length===2){sp[k]=[Math.max(sp[k][0],w[0]),Math.max(sp[k][1],w[1])]}
+      else need[k]=Math.max(need[k],w[0]||0);
+    }));
+    need[5]=Math.max(need[5],sp[5][0]+sp[5][1]);need[6]=Math.max(need[6],sp[6][0]+sp[6][1]);
+    [4,5,6,7].forEach((c,k)=>need[c]=Math.max(need[c],wid(foot[k],z)));
+    ['t1','t2','t3','t4','t5'].forEach(id=>need[7]=Math.max(need[7],wid(document.getElementById(id),z)));
+    need[1]=W*.16;
+    if(need.reduce((x,y)=>x+y,0)<=W||z<=8)break;
+  }
+  /* column ki chaudai 18 size par hi tay ho, A- dabane se na ghate-badhe */
+  if(z===want&&z<18){need=[W*.07,W*.16,W*.06,W*.08,W*.1,W*.11,W*.11,W*.12];
+    rows.forEach(tr=>[...tr.cells].forEach((td,k)=>{if(k<2)return;need[k]=Math.max(need[k],[...td.querySelectorAll('input')].reduce((a,e)=>a+wid(e,18),0))}));
+    [4,5,6,7].forEach((c,k)=>need[c]=Math.max(need[c],wid(foot[k],18)));
+    ['t1','t2','t3','t4','t5'].forEach(id=>need[7]=Math.max(need[7],wid(document.getElementById(id),18)));}
+  need[1]+=Math.max(0,W-need.reduce((x,y)=>x+y,0));
+  const sum=need.reduce((x,y)=>x+y,0);
+  cols.forEach((c,k)=>c.style.width=(need[k]*100/sum)+'%');
+  const put=e=>{e.dataset.fs=z+'px';e.style.setProperty('font-size',z+'px','important')};
+  const h=window.FORCE?Math.round(z*1.3):Math.max(24,Math.round(z*1.35));
+  tbl.querySelectorAll('tbody input').forEach(e=>{e.style.removeProperty('height');if(window.FORCE||z>18)e.style.setProperty('height',h+'px','important')});
+  tbl.querySelectorAll('tbody input,tbody textarea,.ti').forEach(put);
+  rows.forEach(tr=>put(tr.cells[0]));
+  /* total wale box: column number ke hisaab se chauda, taaki kuch na kate */
+  const tv=[...document.querySelectorAll('.tot input')],box=document.querySelector('.tot');
+  tv.forEach(put);
+  if(box){const m=Math.max(0,...tv.map(e=>wid(e,z)));box.style.gridTemplateColumns='minmax(0,1fr) '+Math.max(m+8,Math.ceil(box.offsetWidth/3))+'px'}
+  /* Name, Address, Date, Invoice: lamba ho to sirf wahi line chhoti */
+  document.querySelectorAll('.page .row input').forEach(e=>{e.style.removeProperty('font-size');let t=parseFloat(getComputedStyle(e).fontSize);while(t>8&&wid(e,t)-10>e.clientWidth){t--;e.style.setProperty('font-size',t+'px','important')}});
+  /* CGST/SGST me Rate aur Amount ko unke text ke hisaab se jagah */
+  rows.forEach(tr=>tr.querySelectorAll('.split').forEach(d=>{const i=d.querySelectorAll('input');i.forEach(e=>e.style.removeProperty('width'));if(i.length!==2)return;const x=wid(i[0],z),y=wid(i[1],z);if(x&&y){i[0].style.width=(x*100/(x+y))+'%';i[1].style.width=(y*100/(x+y))+'%'}}));
+  const lab=document.getElementById('fsv');if(lab)lab.textContent=z<want?z+' (जगह कम)':z;
+  const q=z/18,sz=(sel,px)=>document.querySelectorAll('#page '+sel).forEach(e=>e.style.setProperty('font-size',(px*q).toFixed(1)+'px','important'));
+  sz('thead th:not(:first-child)',14);sz('thead th:first-child',13);sz('th small',11);sz('.lb',13);sz('.tot span',13);sz('.bank',16);
+  if(window.growNames)window.growNames();
+}
+function chFs(d){let v=18;try{v=+localStorage.getItem('sk_tblFs')||window.TFS||18}catch(e){v=window.TFS||18}
+  v=Math.min(26,Math.max(12,v+d));window.TFS=v;try{localStorage.setItem('sk_tblFs',v)}catch(e){}calc()}
+let EQ=false;try{if(localStorage.getItem('sk_eqamt')==='1'){EQ=true;document.getElementById('eq').checked=true}}catch(e){}
+function setEq(){EQ=document.getElementById('eq').checked;try{localStorage.setItem('sk_eqamt',EQ?'1':'0')}catch(e){}calc()}
+function calc(){
+ const dc=pf(document.getElementById('gst').value)/2,ds=dc;
+ let sum=0,cg=0,sg=0,rsum=0;
+ [...tb.rows].forEach(tr=>{
+  const i=tr.querySelectorAll('input,textarea:not(.nmta)'),key=i[0].value.trim().toLowerCase(),m=MAP[key];
+  let cr,sr;
+  const pr=PR[key];
+  if(i[5].dataset.m==='1'){cr=pf(i[5].value);sr=pf(i[7].value)}
+  else if(m){cr=pf(m.c);sr=pf(m.s);i[5].value=cr?cr+'%':'';i[7].value=sr?sr+'%':''}
+  else if(pr!==undefined){cr=sr=pr/2;i[5].value=cr?cr+'%':'';i[7].value=sr?sr+'%':''}
+  else{cr=dc;sr=ds;i[5].value=cr?cr+'%':'';i[7].value=sr?sr+'%':''}
+  let q=parseFloat(i[1].value);if(isNaN(q))q=1;let r=pn(i[2].value);if(!isNaN(r)&&document.activeElement!==i[2]&&!/^Rs/.test(i[2].value)){i[2].value='Rs:-'+rateStr(r)}
+  if(isNaN(q)||isNaN(r)){[3,4,6,8,10].forEach(k=>i[k].value='');i[5].closest('.split').classList.remove('nil');i[7].closest('.split').classList.remove('nil');if(document.activeElement!==i[9])i[9].value='';return}
+  const a=f(q*r),c=f(a*cr/100),s=f(a*sr/100),t=f(a+c+s);
+  const [a1,a2]=split(a),[t1,t2]=split(t);
+  if(document.activeElement!==i[3])i[3].value=rs(a);i[4].value='';
+  i[6].value=c?rs(c):(cr?'':'NIL');i[8].value=s?rs(s):(sr?'':'NIL');i[5].closest('.split').classList.toggle('nil',!cr);i[7].closest('.split').classList.toggle('nil',!sr);if(!cr&&document.activeElement!==i[5])i[5].value='';if(!sr&&document.activeElement!==i[7])i[7].value='';
+  const lv=EQ?a:Math.round(t);if(document.activeElement!==i[9])i[9].value=EQ?rs(lv):'Rs:-'+lv;i[10].value='';
+  sum+=a;cg+=c;sg+=s;rsum+=lv;
+ });
+ const w=(id,v)=>document.getElementById(id).value=v?rs(v):'';
+ const fcv=document.getElementById('cr').value.trim(),fsv=document.getElementById('sr').value.trim(),fm=fcv!==''||fsv!=='';
+ const tcg=fm?f(sum*pf(fcv)/100):cg,tsg=fm?f(sum*pf(fsv)/100):sg,t5v=fm?Math.round(sum+tcg+tsg):Math.round(rsum);
+ w('t1',sum);w('t2',tcg);w('t3',tsg);w('t4',f(tcg+tsg));if(sum>0){['t2','t3','t4'].forEach((id,k)=>{if(!(k===0?tcg:k===1?tsg:tcg+tsg))document.getElementById(id).value='NIL'})}document.getElementById('t5').value=t5v?(EQ?rs(f(t5v)):'Rs:-'+t5v):''
+ {const g=(id,v,nil)=>document.getElementById(id).value=v?rs(v):(nil&&sum>0?'NIL':'');g('f1',sum);g('f2',cg,1);g('f3',sg,1);document.getElementById('f4').value=rsum?(EQ?rs(Math.round(rsum)):'Rs:-'+Math.round(rsum)):''}
+ fitAll();
+}
+function fit(){const h=document.getElementById('ttl');h.style.fontSize='62px';let s=62;while(h.scrollWidth>h.clientWidth&&s>20){s--;h.style.fontSize=s+'px'}}
+fit();window.addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);
+
+/* ---- कुल राशि लिखने पर सभी आइटम की राशि अपने-आप एडजस्ट ---- */
+let SNAP=null,tgtT=null;
+function tgtSnap(){calc();SNAP=[...tb.rows].map(tr=>{const i=tr.querySelectorAll('input,textarea:not(.nmta)');let r=pn(i[2].value);return isNaN(r)?null:r})}
+function tgtTyped(){clearTimeout(tgtT);tgtT=setTimeout(tgtApply,700)}
+function tgtApply(){
+ clearTimeout(tgtT);
+ if(EQ){const v=document.getElementById('tgt').value;document.getElementById('tgp').value=v;tgpApply();document.getElementById('tgt').value=v;return}
+ const T=Math.round(pf(document.getElementById('tgt').value.replace(/[^0-9.]/g,'')));
+ const msg=document.getElementById('msg');
+ if(!(T>0))return;
+ if(!SNAP)tgtSnap();
+ calc();
+ const rows=[];
+ [...tb.rows].forEach((tr,k)=>{
+  const i=tr.querySelectorAll('input,textarea:not(.nmta)'),r0=SNAP[k];
+  if(r0===null||r0===undefined||!(r0>0))return;
+  let q=parseFloat(i[1].value);if(isNaN(q))q=1;
+  rows.push({i,q,r0,cr:pf(i[5].value),sr:pf(i[7].value)});
+ });
+ if(!rows.length){msg.textContent='पहले आइटम और रेट भरें';setTimeout(()=>msg.textContent='',4000);return}
+ const fw=(o,r)=>{const a=f(o.q*r),c=f(a*o.cr/100),s=f(a*o.sr/100);return Math.round(f(a+c+s))};
+ const cur=rows.reduce((t,o)=>t+fw(o,o.r0),0);
+ if(!(cur>0))return;
+ const k=T/cur;
+ rows.forEach(o=>{o.r=Math.max(1,Math.round(o.r0*k))});
+ let D=f(T-rows.reduce((t,o)=>t+fw(o,o.r),0));
+ if(Math.abs(D)>0.004){
+  const cand=[...rows].sort((x,y)=>((y.q===1)-(x.q===1))||(fw(y,y.r)-fw(x,x.r)));
+  for(const o of cand){
+   const Rt=f(fw(o,o.r)+D);if(Rt<=0)continue;
+   const base=Rt/(o.q*(1+(o.cr+o.sr)/100));let ok=false;
+   for(const d of [0,1,2]){const st=Math.pow(10,-d),r0=Math.round(base/st);
+    for(let j=-8;j<=8&&!ok;j++){const rr=+((r0+j)*st).toFixed(d);if(rr>0&&Math.abs(fw(o,rr)-Rt)<0.004){o.r=rr;ok=true}}
+    if(ok)break}
+   if(ok){D=0;break}
+  }
+ }
+ rows.forEach(o=>{o.i[2].value='Rs:-'+rateStr(o.r)});
+ document.getElementById('tgp').value='';
+ calc();
+ const got=f(rows.reduce((t,o)=>t+fw(o,o.r),0));
+ msg.textContent=Math.abs(got-T)<0.005?'कुल राशि Rs '+T+' के हिसाब से सभी आइटम एडजस्ट हो गए':'लगभग एडजस्ट हुआ (Rs '+got+')';
+ setTimeout(()=>msg.textContent='',5000);
+}
+let tgpT=null;
+function tgpTyped(){clearTimeout(tgpT);tgpT=setTimeout(tgpApply,700)}
+function tgpApply(){
+ clearTimeout(tgpT);
+ const T=f(pf(document.getElementById('tgp').value.replace(/[^0-9.]/g,'')));
+ const msg=document.getElementById('msg');
+ if(!(T>0))return;
+ if(!SNAP)tgtSnap();
+ calc();
+ const rows=[];
+ [...tb.rows].forEach((tr,k)=>{
+  const i=tr.querySelectorAll('input,textarea:not(.nmta)'),r0=SNAP[k];
+  if(r0===null||r0===undefined||!(r0>0))return;
+  let q=parseFloat(i[1].value);if(isNaN(q))q=1;
+  rows.push({i,q,r0});
+ });
+ if(!rows.length){msg.textContent='पहले आइटम और रेट भरें';setTimeout(()=>msg.textContent='',4000);return}
+ const am=(o,r)=>f(o.q*r);
+ const cur=rows.reduce((t,o)=>t+am(o,o.r0),0);
+ if(!(cur>0))return;
+ const k=T/cur;
+ rows.forEach(o=>{o.r=Math.max(1,Math.round(o.r0*k))});
+ let D=f(T-rows.reduce((t,o)=>t+am(o,o.r),0));
+ if(Math.abs(D)>0.004){
+  const cand=[...rows].sort((x,y)=>((y.q===1)-(x.q===1))||(am(y,y.r)-am(x,x.r)));
+  for(const o of cand){
+   const Rt=f(am(o,o.r)+D);if(Rt<=0)continue;
+   let ok=false;
+   for(const d of [0,1,2]){const st=Math.pow(10,-d),b=Rt/o.q,r0=Math.round(b/st);
+    for(let j=-4;j<=4&&!ok;j++){const rr=+((r0+j)*st).toFixed(d);if(rr>0&&Math.abs(am(o,rr)-Rt)<0.004){o.r=rr;ok=true}}
+    if(ok)break}
+   if(ok){D=0;break}
+  }
+ }
+ rows.forEach(o=>{o.i[2].value='Rs:-'+rateStr(o.r)});
+ document.getElementById('tgt').value='';
+ calc();
+ const got=f(rows.reduce((t,o)=>t+am(o,o.r),0));
+ msg.textContent=Math.abs(got-T)<0.005?'GST से पहले कुल Rs '+T+' के हिसाब से सभी आइटम एडजस्ट हो गए':'लगभग एडजस्ट हुआ (Rs '+got+')';
+ setTimeout(()=>msg.textContent='',5000);
+}
+let QS='r';
+function qaItemPct(name){
+ const key=String(name||'').trim().toLowerCase(),m=MAP[key];
+ if(m)return pf(m.c)+pf(m.s);
+ if(PR[key]!==undefined)return PR[key];
+ const d=pf($('gst').value);
+ return d>0?d:null;
+}
+function qaPct(){const g=$('qg').value.trim();if(g!=='')return pf(g);const x=qaItemPct($('qn').value);return x===null?0:x}
+function qaName(){
+ const x=qaItemPct($('qn').value);
+ $('qg').value=x===null?'':String(x);
+ qaCalc();
+}
+function bestRate(q,T){
+ const base=T/q;let best=null,bd=1e9;
+ for(const d of [0,1,2]){const st=Math.pow(10,-d),r0=Math.round(base/st);
+  for(let k=-3;k<=3;k++){const rr=+((r0+k)*st).toFixed(d);if(rr<=0)continue;const dv=Math.abs(f(q*rr)-T);if(dv<bd-1e-9){bd=dv;best=rr}}
+  if(bd<0.005)break}
+ return best===null?+base.toFixed(2):best;
+}
+function qaVals(){
+ let q=pf($('qq').value);if(!(q>0))q=1;
+ const pct=qaPct();let rate=0,pre=0,wg=0;
+ if(QS==='b'){pre=f(pf($('qb').value));rate=pre>0?bestRate(q,pre):0;pre=f(q*rate);wg=f(pre+f(pre*pct/200)*2)}
+ else if(QS==='a'){wg=pf($('qw').value);pre=f(wg/(1+pct/100));rate=pre>0?bestRate(q,pre):0;pre=f(q*rate)}
+ else{rate=pf($('qr').value);pre=f(q*rate);wg=f(pre+f(pre*pct/200)*2)}
+ return {q,rate,pre,wg};
+}
+function qaCalc(src){
+ if(src)QS=src;
+ const v=qaVals();
+ if(QS==='b'){$('qr').value=v.rate?rateStr(v.rate):'';$('qw').value=v.pre?String(v.wg):''}
+ else if(QS==='a'){$('qr').value=v.rate?rateStr(v.rate):'';$('qb').value=v.pre?String(v.pre):''}
+ else{$('qw').value=v.pre?String(v.wg):'';$('qb').value=v.pre?String(v.pre):''}
+}
+function qaAdd(){
+ const m=$('msg'),say=t=>{m.textContent=t;setTimeout(()=>{if(m.textContent===t)m.textContent=''},5000)};
+ const name=$('qn').value.trim(),v=qaVals();
+ if(!name){say('पहले सामान का नाम लिखें');$('qn').focus();return}
+ if(!(v.rate>0)){say('Rate या GST सहित राशि लिखें');return}
+ let tr=[...tb.rows].find(r=>{const i=r.querySelectorAll('input');return !i[0].value.trim()&&!i[1].value.trim()&&!i[2].value.trim()});
+ if(!tr){addRow();tr=tb.rows[tb.rows.length-1]}
+ const i=tr.querySelectorAll('input');
+ i[0].value=name;
+ const u=unitFor(name)||'Pc';
+ i[1].value=v.q+' '+u;
+ i[2].value='Rs:-'+rateStr(v.rate);
+ calc();
+ {const g=$('qg').value.trim(),ip=qaItemPct(name);if(g!==''&&pf(g)!==(ip===null?0:ip))rateSet(i[2],pf(g)/2)}
+ ['qn','qq','qr','qg','qw','qb'].forEach(k=>$(k).value='');QS='r';
+ say('बिल में जोड़ दिया — बिना GST राशि '+rs(v.pre));
+}
+let ZF=1;
+function fitScreen(){const pg=document.getElementById('page'),w=document.querySelector('.wrap');if(!pg||!w)return;
+ pg.style.zoom='';const full=pg.offsetWidth,avail=document.documentElement.clientWidth-20;ZF=Math.min(1,avail/full);pg.style.zoom=ZF<1?ZF:'';}
+window.addEventListener('beforeprint',()=>{document.getElementById('page').style.zoom='';ZF=1});window.addEventListener('afterprint',fitScreen);window.addEventListener('resize',fitScreen);window.addEventListener('load',fitScreen);setTimeout(fitScreen,50);
+
+function paperHex(){return (document.getElementById('pcol')||{}).value==='w'?'#ffffff':'#f3dd8f'}
+function setPaper(v){document.documentElement.style.setProperty('--paper',v==='w'?'#ffffff':'#f3dd8f');try{localStorage.setItem('sk_paperCol',v)}catch(e){}}
+try{const v=localStorage.getItem('sk_paperCol');if(v==='w'||v==='y'){document.getElementById('pcol').value=v;setPaper(v)}}catch(e){}
+let DL=null;
+try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+function fixCanvas(cv){
+ try{
+  const W=cv.width,H=Math.round(W*297/210),ins=Math.round(W*5/210),insY=Math.round(W*7/210),c=cv.getContext('2d');
+  const dk=(d,i)=>d[i]<90&&d[i+1]<90&&d[i+2]<90;
+  let y0=-1,x0=-1;
+  const sh=Math.min(cv.height,Math.round(H*0.2));
+  const t=c.getImageData(0,0,W,sh).data;
+  for(let y=0;y<sh&&y0<0;y++){let n=0;for(let x=0;x<W;x+=2)if(dk(t,(y*W+x)*4))n++;if(n>W*0.25)y0=y}
+  const sw=Math.min(W,Math.round(W*0.2)),L=c.getImageData(0,0,sw,cv.height).data;
+  for(let x=0;x<sw&&x0<0;x++){let n=0;for(let y=0;y<cv.height;y+=2)if(dk(L,(y*sw+x)*4))n++;if(n>H*0.25)x0=x}
+  const sy=y0<0?0:y0-insY,sx=x0<0?0:x0-ins;
+  if(Math.abs(sy)<=2&&Math.abs(sx)<=2&&cv.height<=H+2)return cv;
+  const o=document.createElement('canvas');o.width=W;o.height=H;
+  const g=o.getContext('2d');g.fillStyle=paperHex();g.fillRect(0,0,W,H);
+  g.drawImage(cv,-sx,-sy);
+  return o;
+ }catch(e){console.error(e);return cv}
+}
+async function svgCap(){
+ const W=794,H=1123;
+ const pg=document.getElementById('page'),cl=pg.cloneNode(true);
+ const src=pg.querySelectorAll('input,textarea,select'),dst=cl.querySelectorAll('input,textarea,select');
+ src.forEach((e,i)=>{const d=dst[i];if(!d)return;
+  if(e.tagName==='TEXTAREA'){d.textContent=e.value}
+  else if(e.tagName==='SELECT'){[...d.options].forEach((o,k)=>{if(k===e.selectedIndex)o.setAttribute('selected','selected');else o.removeAttribute('selected')})}
+  else d.setAttribute('value',e.value)});
+ cl.style.zoom='1';
+ const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/body\.cap\s+/g,'')+'\nth,td{border-width:1px!important}.tot span{border-right-width:1px!important;border-bottom-width:1px!important}.tot input{border-bottom-width:1px!important}.foot,.bottom{border-width:1px!important}.page::after{border-width:1.5px!important}';
+ const ns='http://www.w3.org/1999/xhtml',P=paperHex();
+ const st=document.createElementNS(ns,'style');st.textContent=css;
+ const box=document.createElementNS(ns,'div');
+ box.setAttribute('style','--paper:'+P+';--ink:#000;--text:#111;width:210mm;height:297mm;background:'+P+';position:relative;overflow:hidden;margin:0;padding:0');
+ box.appendChild(st);box.appendChild(cl);
+ // A4 layout ko pehle naap lo: bhare item ke baad 5 khali line, baaki jagah table me
+ const fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:-10000px;top:0;width:794px;height:1123px;border:0;visibility:hidden';
+ document.body.appendChild(fr);
+ let xml;
+ try{
+  const d=fr.contentDocument;d.open();d.write('<!DOCTYPE html><html><head></head><body style="margin:0"></body></html>');d.close();
+  const b=d.importNode(box,true);d.body.appendChild(b);
+  if(d.fonts)await d.fonts.ready;
+  const p=b.querySelector('.page'),rows=[...p.querySelector('#tb').rows],fb=p.querySelector('tbody.fill'),sig=p.querySelector('.sig');
+  const full=r=>[...r.querySelectorAll('input,textarea')].some(e=>(e.getAttribute('value')||(e.tagName==='TEXTAREA'?e.textContent:'')).trim());
+  let last=-1;rows.forEach((r,i)=>{if(full(r))last=i});
+  rows.forEach((r,i)=>r.style.display=i<=last+5?'':'none');
+  const spare=()=>p.clientHeight-parseFloat(d.defaultView.getComputedStyle(p).paddingBottom)-(sig.offsetTop+sig.offsetHeight)-4;
+  if(fb)fb.style.display='none';
+  for(let i=Math.min(last+5,rows.length-1);i>last&&spare()<0;i--)rows[i].style.display='none';
+  if(fb){const td=fb.rows[0].cells[0];td.style.height='0px';fb.style.display='';const n=spare();if(n>0)td.style.height=Math.floor(n)+'px';else fb.style.display='none'}
+  xml=new XMLSerializer().serializeToString(b);
+ }finally{fr.remove()}
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject x="0" y="0" width="'+W+'" height="'+H+'">'+xml+'</foreignObject></svg>';
+ const im=new Image();
+ await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(new Error('svg'));im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+ const c=document.createElement('canvas');c.width=W*3;c.height=H*3;
+ const g=c.getContext('2d');g.fillStyle=P;g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+ c.toDataURL('image/jpeg',0.1);
+ return c;
+}
+async function capPage(){
+ clearSel();calc();ddClose();
+ try{return await svgCap()}catch(e){console.warn('svgCap failed',e)}
+ clearSel();calc();ddClose();
+ const sy0=window.scrollY,sx0=window.scrollX;window.scrollTo(0,0);
+ const pg=document.getElementById('page');
+ const host=document.createElement('div');
+ host.style.cssText='position:fixed;left:0;top:0;width:210mm;height:297mm;margin:0;padding:0;z-index:-9999;overflow:hidden;background:'+paperHex();
+ const cl=pg.cloneNode(true);
+ cl.removeAttribute('id');
+ const src=pg.querySelectorAll('input,textarea'),dst=cl.querySelectorAll('input,textarea');
+ src.forEach((e,i)=>{const d=dst[i];if(!d)return;if(e.tagName==='TEXTAREA')d.textContent=e.value;else d.setAttribute('value',e.value);d.value=e.value;d.style.zoom=''});
+ cl.style.zoom='1';
+ host.appendChild(cl);
+ document.body.classList.add('cap');
+ document.body.appendChild(host);
+ try{
+  await new Promise(r=>setTimeout(r,120));
+  return fixCanvas(await html2canvas(cl,{scale:2,backgroundColor:paperHex(),scrollX:0,scrollY:0,x:0,y:0,windowWidth:1200,windowHeight:1400}));
+ }finally{host.remove();document.body.classList.remove('cap');fitScreen();window.scrollTo(sx0,sy0)}
+}
+window.addEventListener('afterprint',()=>document.documentElement.classList.remove('imgprint'));
+async function doPrint(){
+ const m=document.getElementById('msg'),say=t=>{m.textContent=t;if(t)setTimeout(()=>{if(m.textContent===t)m.textContent=''},9000)};
+ if(typeof html2canvas==='function'){
+  try{
+   say('प्रिंट तैयार हो रहा है...');
+   const cv=await capPage(),img=document.getElementById('pimg');
+   img.src=cv.toDataURL('image/jpeg',0.95);
+   if(img.decode)await img.decode().catch(()=>{});
+   document.documentElement.classList.add('imgprint');
+   say('');
+   window.print();
+   return;
+  }catch(e){console.error(e);document.documentElement.classList.remove('imgprint');say('प्रिंट नहीं बन पाया: '+(e&&e.message||e))}
+ }
+ try{window.print()}catch(e){}
+ say('अगर प्रिंट न खुले तो पेज के ऊपर के मेनू में Export → PDF दबाएँ, वहाँ से A4 प्रिंट खुलेगा।');
+}
+async function makePdf(forPrint){
+ const b=document.getElementById('pdfb'),old=b.textContent;
+ b.disabled=true;b.textContent='बन रहा है...';
+ try{
+  const cv=await capPage();
+  const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+  {const w=paperHex()==='#ffffff';doc.setFillColor(w?255:243,w?255:221,w?255:143)}doc.rect(0,0,210,297,'F');
+  doc.addImage(cv.toDataURL('image/jpeg',0.95),'JPEG',0,0,210,297);
+  if(DL)await DL.save({filename:pdfName(),data:doc.output('blob')});else{const u=URL.createObjectURL(doc.output('blob')),a=document.createElement('a');a.href=u;a.download=pdfName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+  if(forPrint){const m=document.getElementById('msg');m.textContent='A4 PDF तैयार है। उसे खोलकर प्रिंट (Print) करें।';setTimeout(()=>m.textContent='',8000)}
+ }catch(e){console.error(e);const m=document.getElementById('msg');m.textContent='PDF नहीं बन पाया: '+(e&&(e.message||e.code)||e);setTimeout(()=>m.textContent='',9000)}
+ fitScreen();
+ b.disabled=false;b.textContent=old;
+}
+
+/* ---- ऑटो सेव / नए बिल ---- */
+const SK='sk_invoices',CK='sk_cur';
+let STORE={},curId=null,loading=false,svT=null,sT=null;
+try{STORE=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}
+const $=id=>document.getElementById(id);
+const rowIn=tr=>tr.querySelectorAll('input');
+function newId(){return 'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function getData(){
+ return {inv:$('inv').value,dt:$('dt').value,nm:$('nm').value,ad:$('ad').value,cr:$('cr').value,sr:$('sr').value,gst:$('gst').value,
+  rows:[...tb.rows].map(tr=>{const i=rowIn(tr);return {n:i[0].value,q:i[1].value,r:i[2].value,c:i[5].dataset.m==='1'?i[5].value:null,s:i[7].dataset.m==='1'?i[7].value:null}})};
+}
+function setData(d){
+ loading=true;
+ clearSel();while(tb.rows.length>22)tb.deleteRow(-1);
+ [...tb.rows].forEach(tr=>rowIn(tr).forEach(e=>{e.value='';e.dataset.m=''}));
+ while(tb.rows.length<d.rows.length)addRow();
+ ['inv','dt','nm','ad','cr','sr','gst'].forEach(k=>{$(k).value=d[k]||''});
+ d.rows.forEach((x,k)=>{const i=rowIn(tb.rows[k]);i[0].value=x.n||'';i[1].value=x.q||'';i[2].value=x.r||'';
+  if(x.c!=null){i[5].value=x.c;i[5].dataset.m='1'}if(x.s!=null){i[7].value=x.s;i[7].dataset.m='1'}});
+ loading=false;calc();ddClose();
+}
+function hasContent(d){return d.nm.trim()||d.ad.trim()||d.rows.some(x=>x.n.trim()||x.q||x.r)}
+function flash(t){const s=$('sv');s.textContent=t;clearTimeout(svT);svT=setTimeout(()=>s.textContent='',2500)}
+function saveNow(){
+ if(loading||!curId)return;
+ const d=getData();
+ if(hasContent(d))STORE[curId]={id:curId,t:Date.now(),tot:$('t5').value,d};else delete STORE[curId];
+ try{localStorage.setItem(SK,JSON.stringify(STORE));localStorage.setItem(CK,curId);flash('✔ ऑटो सेव')}catch(e){flash('सेव नहीं हो पाया')}
+}
+function sched(){if(loading)return;clearTimeout(sT);sT=setTimeout(saveNow,500)}
+const _calc=calc;calc=function(){_calc();sched()};
+document.addEventListener('input',sched);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(sT);saveNow()}});
+function nextInv(){const n=Object.values(STORE).map(x=>parseInt(x.d.inv)).filter(x=>!isNaN(x));return n.length?String(Math.max(...n)+1):''}
+function blank(){return {inv:nextInv(),dt:'',nm:'',ad:'',cr:$('cr').value,sr:$('sr').value,gst:$('gst').value,rows:[]}}
+function newInvoice(){
+ clearTimeout(sT);saveNow();
+ curId=newId();setData(blank());
+ try{localStorage.setItem(CK,curId)}catch(e){}
+ window.scrollTo(0,0);flash('नया बिल शुरू');
+}
+let spCopy=false;
+function openSp(){spCopy=false;$('spt').textContent='सेव किए हुए बिल';clearTimeout(sT);saveNow();$('sps').value='';renderSp();$('sp').style.display='block'}
+function openCopy(){clearTimeout(sT);saveNow();spCopy=true;$('spt').textContent='📋 किस बिल से कॉपी करें? (बिल चुनें)';$('sps').value='';renderSp();$('sp').style.display='block'}
+function copyInv(id){
+ if(!STORE[id])return;
+ clearTimeout(sT);saveNow();
+ const d=JSON.parse(JSON.stringify(STORE[id].d));
+ d.inv=nextInv();
+ curId=newId();setData(d);
+ try{localStorage.setItem(CK,curId)}catch(e){}
+ closeSp();window.scrollTo(0,0);flash('✔ बिल कॉपी होकर नया बिल बना (बिल नं. '+d.inv+')');
+}
+function closeSp(){$('sp').style.display='none';spCopy=false}
+function renderSp(){
+ const q=$('sps').value.trim().toLowerCase(),l=$('spl');l.innerHTML='';
+ const arr=Object.values(STORE).sort((a,b)=>b.t-a.t).filter(x=>!q||((x.d.nm||'')+' '+(x.d.inv||'')).toLowerCase().includes(q));
+ if(!arr.length){const e=document.createElement('div');e.style.padding='14px';e.textContent='कोई सेव किया हुआ बिल नहीं मिला';l.appendChild(e);return}
+ arr.forEach(x=>{
+  const r=document.createElement('div');r.className='spi'+(x.id===curId?' cur':'');
+  const inf=document.createElement('div');inf.className='in';
+  const b=document.createElement('b');b.textContent=x.d.nm||'बिना नाम';
+  const sm=document.createElement('small');sm.textContent='बिल नं. '+(x.d.inv||'-')+(x.d.dt?' · '+x.d.dt:'')+(x.tot?' · कुल '+x.tot:'');
+  inf.append(b,sm);inf.onclick=()=>spCopy?copyInv(x.id):openInv(x.id);
+  const o=document.createElement('button');o.textContent=spCopy?'📋 कॉपी':'खोलें';o.onclick=()=>spCopy?copyInv(x.id):openInv(x.id);
+   const cp=document.createElement('button');cp.textContent='📋 कॉपी';cp.title='इस बिल का सारा डेटा लेकर नया बिल बनाएँ';cp.onclick=()=>copyInv(x.id);
+  const d=document.createElement('button');d.className='del';d.textContent='🗑';
+  d.onclick=()=>{if(d.dataset.s){delInv(x.id)}else{d.dataset.s='1';d.textContent='पक्का?';setTimeout(()=>{d.dataset.s='';d.textContent='🗑'},3000)}};
+  if(spCopy)r.append(inf,o);else r.append(inf,o,cp,d);l.appendChild(r);
+ });
+}
+function openInv(id){
+ if(!STORE[id])return;
+ clearTimeout(sT);saveNow();
+ curId=id;setData(STORE[id].d);
+ try{localStorage.setItem(CK,curId)}catch(e){}
+ closeSp();window.scrollTo(0,0);flash('बिल खुल गया');
+}
+function delInv(id){
+ delete STORE[id];
+ try{localStorage.setItem(SK,JSON.stringify(STORE))}catch(e){}
+ if(id===curId){curId=newId();setData(blank())}
+ renderSp();
+}
+function pdfName(){
+ const n=($('nm').value||'').trim().replace(/[^\w\u0900-\u097F]+/g,'_').replace(/^_+|_+$/g,''),v=($('inv').value||'').trim().replace(/[^\w]+/g,'');
+ return (n||'Bill')+(v?'_'+v:'')+'.pdf';
+}
+try{curId=localStorage.getItem(CK)}catch(e){curId=null}
+if(curId&&STORE[curId])setData(STORE[curId].d);
+else{curId=curId||newId();const b=blank();setData(b)}
+
+/* ---- हिंदी ऑटो टाइपिंग: English लिखें → स्पेस दबाते ही हिंदी ---- */
+let HI=false,LC=null;
+const HD=('copy=कॉपी copies=कॉपियाँ notebook=नोटबुक note=नोट book=बुक books=बुक्स pen=पेन pens=पेन pencil=पेंसिल rubber=रबर eraser=इरेज़र sharpner=शार्पनर sharpener=शार्पनर chalk=चॉक duster=डस्टर slate=स्लेट map=मैप chart=चार्ट globe=ग्लोब register=रजिस्टर file=फाइल folder=फोल्डर stapler=स्टेपलर stepler=स्टेपलर steplar=स्टेपलर staplar=स्टेपलर stapeler=स्टेपलर staple=स्टेपल steple=स्टेपल pin=पिन gum=गोंद tape=टेप calculator=कैलकुलेटर computer=कंप्यूटर laptop=लैपटॉप printer=प्रिंटर cartridge=कार्ट्रिज toner=टोनर projector=प्रोजेक्टर tv=टीवी inverter=इन्वर्टर battery=बैटरी fan=पंखा pankha=पंखा bulb=बल्ब tubelight=ट्यूबलाइट chair=कुर्सी kursi=कुर्सी table=टेबल mez=मेज़ desk=डेस्क bench=बेंच almirah=आलमारी alamari=आलमारी board=बोर्ड blackboard=ब्लैकबोर्ड whiteboard=व्हाइटबोर्ड greenboard=ग्रीनबोर्ड dari=दरी chatai=चटाई jhadu=झाड़ू phenyl=फिनाइल handwash=हैंडवाश soap=साबुन sabun=साबुन bucket=बाल्टी balti=बाल्टी mug=मग dustbin=डस्टबिन cement=सीमेंट sand=बालू balu=बालू gitti=गिट्टी eent=ईंट brick=ईंट saria=सरिया sariya=सरिया paint=पेंट distemper=डिस्टेंपर putty=पुट्टी primer=प्राइमर brush=ब्रश roller=रोलर tiles=टाइल्स tile=टाइल pipe=पाइप nal=नल tap=नल wire=वायर taar=तार switch=स्विच lock=लॉक tala=ताला keel=कील nail=कील screw=स्क्रू hardware=हार्डवेयर bag=बैग dress=ड्रेस shoe=जूता shoes=जूते juta=जूता rice=राइस chawal=चावल wheat=गेहूँ gehu=गेहूँ atta=आटा dal=दाल sabji=सब्जी sabzi=सब्जी namak=नमक salt=नमक tel=तेल oil=ऑयल masala=मसाला gas=गैस cylinder=सिलेंडर steel=स्टील flex=फ्लेक्स banner=बैनर photocopy=फोटोकॉपी printing=प्रिंटिंग paper=पेपर ink=इंक marker=मार्कर sketch=स्केच scale=स्केल patti=पटरी geometry=ज्यामिति box=बॉक्स color=कलर colour=कलर crayon=क्रेयॉन exercise=एक्सरसाइज graph=ग्राफ lab=लैब textbook=टेक्स्टबुक kitab=किताब sugar=शक्कर chini=चीनी milk=मिल्क doodh=दूध biscuit=बिस्कुट cloth=क्लॉथ kapda=कपड़ा glue=ग्लू khel=खेल sports=स्पोर्ट्स service=सर्विस repair=रिपेयर '+
+'ram=राम shyam=श्याम sita=सीता geeta=गीता gita=गीता ganesh=गणेश mohan=मोहन kumar=कुमार kumari=कुमारी singh=सिंह prasad=प्रसाद yadav=यादव sharma=शर्मा verma=वर्मा gupta=गुप्ता mahto=महतो paswan=पासवान mandal=मंडल ravi=रवि hari=हरि raj=राज raja=राजा rajesh=राजेश suresh=सुरेश ramesh=रमेश mukesh=मुकेश dinesh=दिनेश mahesh=महेश anil=अनिल sunil=सुनील vijay=विजय ajay=अजय sanjay=संजय amit=अमित rahul=राहुल pradeep=प्रदीप deepak=दीपक manoj=मनोज santosh=संतोष bhola=भोला lal=लाल devi=देवी shri=श्री sri=श्री smt=श्रीमती '+
+'kurtha=कुर्था arwal=अरवल bihar=बिहार jehanabad=जहानाबाद patna=पटना gaya=गया vidyalaya=विद्यालय school=स्कूल college=कॉलेज high=हाई middle=मिडिल primary=प्राइमरी upgraded=अपग्रेडेड govt=गवर्नमेंट government=गवर्नमेंट rajkiya=राजकीय madhya=मध्य uchch=उच्च gaon=गाँव gram=ग्राम post=पोस्ट thana=थाना block=ब्लॉक district=डिस्ट्रिक्ट jila=जिला road=रोड ward=वार्ड bazar=बाजार market=मार्केट nagar=नगर pur=पुर ganj=गंज '+
+'hindi=हिंदी english=अंग्रेज़ी ka=का ki=की ke=के ko=को se=से me=में mein=में aur=और ya=या par=पर ek=एक do=दो teen=तीन char=चार panch=पाँच '+
+'ballpen=बॉलपेन ballpoint=बॉलपॉइंट gelpen=जेलपेन refill=रिफिल pensil=पेंसिल pencile=पेंसिल pencils=पेंसिल sharpnar=शार्पनर rubbar=रबर erasar=इरेज़र ruler=रूलर compass=कंपास divider=डिवाइडर protractor=प्रोट्रैक्टर setsquare=सेटस्क्वायर notbook=नोटबुक notebuk=नोटबुक copi=कॉपी kopi=कॉपी kapi=कॉपी registar=रजिस्टर rejister=रजिस्टर diary=डायरी dairy=डायरी calendar=कैलेंडर '+
+'envelope=लिफाफा lifafa=लिफाफा stamp=स्टांप pad=पैड sheet=शीट cardboard=कार्डबोर्ड card=कार्ड clip=क्लिप clips=क्लिप paperclip=पेपरक्लिप punch=पंच cutter=कटर scissor=कैंची scissors=कैंची kainchi=कैंची fevicol=फेविकोल feviquick=फेविक्विक sellotape=सेलोटेप cello=सेलो highlighter=हाइलाइटर whitener=व्हाइटनर correction=करेक्शन fluid=फ्लूइड sketchpen=स्केचपेन watercolour=वाटरकलर '+
+'watercolor=वाटरकलर palette=पैलेट crayons=क्रेयॉन pastel=पेस्टल pencilbox=पेंसिलबॉक्स schoolbag=स्कूलबैग bottle=बोतल botal=बोतल tiffin=टिफिन lunchbox=लंचबॉक्स umbrella=छाता chhata=छाता chata=छाता raincoat=रेनकोट uniform=यूनिफॉर्म tie=टाई belt=बेल्ट socks=मोजा moja=मोजा sweater=स्वेटर cap=टोपी topi=टोपी rope=रस्सी rassi=रस्सी ghanti=घंटी '+
+'bell=घंटी whistle=सीटी siti=सीटी ball=बॉल football=फुटबॉल cricket=क्रिकेट bat=बैट badminton=बैडमिंटन racket=रैकेट carrom=कैरम chess=शतरंज skipping=स्किपिंग net=नेट carpet=कार्पेट led=एलईडी light=लाइट lamp=लैंप holder=होल्डर plug=प्लग socket=सॉकेट extension=एक्सटेंशन mcb=एमसीबी meter=मीटर bijli=बिजली cooler=कूलर '+
+'ac=एसी heater=हीटर geyser=गीजर motor=मोटर pump=पंप tanki=टंकी tank=टंकी water=वाटर pani=पानी filter=फिल्टर ro=आरओ speaker=स्पीकर mic=माइक mike=माइक amplifier=एम्प्लीफायर camera=कैमरा cctv=सीसीटीवी mobile=मोबाइल charger=चार्जर cable=केबल pendrive=पेनड्राइव mouse=माउस keyboard=कीबोर्ड monitor=मॉनिटर ups=यूपीएस '+
+'router=राउटर tablet=टैबलेट smart=स्मार्ट clock=घड़ी ghadi=घड़ी watch=घड़ी sofa=सोफा bed=बेड palang=पलंग gadda=गद्दा mattress=मैट्रेस takiya=तकिया pillow=तकिया chadar=चादर curtain=पर्दा parda=पर्दा mat=मैट stool=स्टूल rack=रैक shelf=शेल्फ locker=लॉकर almari=आलमारी tijori=तिजोरी trunk=ट्रंक peti=पेटी '+
+'stand=स्टैंड podium=पोडियम dais=डायस bolt=बोल्ट nut=नट washer=वाशर hinge=कब्जा kabja=कब्जा kundi=कुंडी latch=कुंडी handle=हैंडल drill=ड्रिल hammer=हथौड़ा hathoda=हथौड़ा plier=प्लास pliers=प्लास plas=प्लास spanner=स्पैनर screwdriver=स्क्रूड्राइवर saw=आरी aari=आरी rod=रॉड angle=एंगल channel=चैनल tin=टिन '+
+'tinshed=टिनशेड asbestos=एस्बेस्टस wood=लकड़ी lakdi=लकड़ी plywood=प्लाईवुड ply=प्लाई sunmica=सनमाइका glass=ग्लास gilas=गिलास kanch=काँच sheesha=शीशा mirror=शीशा door=दरवाजा darwaza=दरवाजा darwaja=दरवाजा window=खिड़की khidki=खिड़की gate=गेट grill=ग्रिल jali=जाली toilet=टॉयलेट commode=कमोड basin=बेसिन wash=वॉश pvc=पीवीसी '+
+'bend=बेंड elbow=एल्बो valve=वाल्व coupling=कपलिंग union=यूनियन bricks=ईंट morang=मोरंग moram=मोरंग chips=चिप्स stone=पत्थर patthar=पत्थर marble=मार्बल granite=ग्रेनाइट varnish=वार्निश enamel=इनेमल thinner=थिनर turpentine=तारपीन tarpin=तारपीन lime=चूना chuna=चूना white=सफेद safed=सफेद red=लाल green=हरा hara=हरा '+
+'blue=नीला neela=नीला yellow=पीला peela=पीला black=काला kala=काला pink=गुलाबी orange=नारंगी brown=भूरा grey=ग्रे gray=ग्रे moong=मूंग masoor=मसूर arhar=अरहर chana=चना rajma=राजमा besan=बेसन maida=मैदा suji=सूजी poha=पोहा jeera=जीरा haldi=हल्दी mirch=मिर्च dhaniya=धनिया adrak=अदरक '+
+'lahsun=लहसुन pyaz=प्याज aalu=आलू alu=आलू aloo=आलू tamatar=टमाटर tomato=टमाटर onion=प्याज potato=आलू ghee=घी ghi=घी makhan=मक्खन butter=बटर paneer=पनीर dahi=दही chai=चाय tea=चाय coffee=कॉफी gud=गुड़ jaggery=गुड़ mithai=मिठाई namkeen=नमकीन bread=ब्रेड egg=अंडा anda=अंडा '+
+'fruit=फल phal=फल kela=केला seb=सेब apple=सेब aam=आम mango=आम aata=आटा mustard=सरसों sarson=सरसों refined=रिफाइंड soyabean=सोयाबीन surf=सर्फ detergent=डिटर्जेंट shampoo=शैम्पू toothpaste=टूथपेस्ट harpic=हार्पिक colin=कोलिन dettol=डेटॉल sanitizer=सैनिटाइजर mask=मास्क gloves=दस्ताने dastana=दस्ताना towel=तौलिया tauliya=तौलिया '+
+'napkin=नैपकिन tissue=टिशू matchbox=माचिस machis=माचिस candle=मोमबत्ती mombatti=मोमबत्ती agarbatti=अगरबत्ती dhoop=धूप kapoor=कपूर diya=दीया puja=पूजा plate=प्लेट thali=थाली katori=कटोरी chammach=चम्मच spoon=चम्मच cooker=कुकर kadhai=कड़ाही karahi=कड़ाही tawa=तवा patila=पतीला bartan=बर्तन jug=जग jar=जार dabba=डिब्बा '+
+'dibba=डिब्बा container=कंटेनर thermos=थर्मस flask=फ्लास्क kettle=केतली ketli=केतली stove=स्टोव chulha=चूल्हा lighter=लाइटर mixer=मिक्सर grinder=ग्राइंडर iron=आयरन press=प्रेस shirt=शर्ट pant=पैंट pants=पैंट jeans=जींस kurta=कुर्ता pajama=पजामा saree=साड़ी sari=साड़ी dupatta=दुपट्टा jacket=जैकेट coat=कोट blazer=ब्लेज़र '+
+'sandal=सैंडल chappal=चप्पल slipper=स्लीपर gamchha=गमछा dhoti=धोती lungi=लुंगी vest=बनियान baniyan=बनियान principal=प्रिंसिपल teacher=टीचर shikshak=शिक्षक student=स्टूडेंट chhatra=छात्र class=क्लास room=रूम office=ऑफिस karyalay=कार्यालय library=लाइब्रेरी pustakalaya=पुस्तकालय hostel=हॉस्टल canteen=कैंटीन ground=ग्राउंड maidan=मैदान samiti=समिति committee=कमेटी '+
+'panchayat=पंचायत mukhiya=मुखिया sarpanch=सरपंच prakhand=प्रखंड anchal=अंचल tola=टोला mohalla=मोहल्ला colony=कॉलोनी chowk=चौक mandir=मंदिर masjid=मस्जिद gali=गली hai=है hain=हैं ho=हो tha=था thi=थी ne=ने tak=तक wala=वाला wali=वाली vala=वाला vali=वाली wale=वाले kuch=कुछ '+
+'sab=सब sabhi=सभी koi=कोई yeh=यह ye=ये yah=यह woh=वह wo=वो vah=वह jo=जो kya=क्या kaun=कौन kab=कब kahan=कहाँ kaise=कैसे kyon=क्यों kyu=क्यों nahi=नहीं nahin=नहीं haan=हाँ bhi=भी ab=अब abhi=अभी phir=फिर fir=फिर '+
+'bahut=बहुत thoda=थोड़ा jyada=ज्यादा kam=कम naya=नया nayi=नई purana=पुराना bada=बड़ा badi=बड़ी bade=बड़े chhota=छोटा chota=छोटा choti=छोटी chhoti=छोटी lamba=लंबा lambi=लंबी mota=मोटा moti=मोटी patla=पतला patli=पतली achha=अच्छा accha=अच्छा acha=अच्छा sasta=सस्ता mehnga=महँगा '+
+'mahanga=महँगा full=फुल half=हाफ size=साइज number=नंबर piece=पीस pcs=पीस pc=पीस dozen=दर्जन darjan=दर्जन packet=पैकेट pack=पैक set=सेट pair=जोड़ी jodi=जोड़ी litre=लीटर liter=लीटर kilo=किलो quintal=क्विंटल bori=बोरी roll=रोल bundle=बंडल rim=रिम ream=रिम can=कैन '+
+'gallon=गैलन carton=कार्टन karton=कार्टन new=न्यू old=ओल्ड big=बिग small=स्मॉल medium=मीडियम large=लार्ज extra=एक्स्ट्रा mini=मिनी super=सुपर plus=प्लस pro=प्रो max=मैक्स premium=प्रीमियम branded=ब्रांडेड brand=ब्रांड company=कंपनी local=लोकल plastic=प्लास्टिक aluminium=एल्युमिनियम copper=कॉपर brass=पीतल pital=पीतल '+
+'cotton=कॉटन nylon=नायलॉन leather=लेदर digital=डिजिटल electric=इलेक्ट्रिक electronic=इलेक्ट्रॉनिक solar=सोलर manual=मैनुअल automatic=ऑटोमैटिक wireless=वायरलेस bluetooth=ब्लूटूथ usb=यूएसबी hdmi=एचडीएमआई inch=इंच foot=फुट feet=फीट arun=अरुण ashok=अशोक ashish=आशीष alok=आलोक anand=आनंद anup=अनूप anuj=अनुज arvind=अरविंद avinash=अविनाश '+
+'bablu=बबलू bhim=भीम bhushan=भूषण brijesh=बृजेश chandan=चंदन chandra=चंद्र chandrika=चंद्रिका chhotu=छोटू dilip=दिलीप dharmendra=धर्मेंद्र durgesh=दुर्गेश ghanshyam=घनश्याम gopal=गोपाल govind=गोविंद gulshan=गुलशन harish=हरीश himanshu=हिमांशु jitendra=जितेंद्र kailash=कैलाश kamlesh=कमलेश krishna=कृष्ण kishor=किशोर lalan=ललन lalu=लालू lakshman=लक्ष्मण '+
+'madan=मदन manish=मनीष mithilesh=मिथिलेश naresh=नरेश nitish=नीतीश niraj=नीरज om=ओम pankaj=पंकज prakash=प्रकाश pramod=प्रमोद prem=प्रेम rajendra=राजेंद्र rakesh=राकेश ranjan=रंजन ranjit=रंजीत ritesh=रितेश roshan=रोशन sachin=सचिन sanjeev=संजीव shankar=शंकर shiv=शिव shivam=शिवम shubham=शुभम sudhir=सुधीर sumit=सुमित '+
+'surendra=सुरेंद्र tarun=तरुण umesh=उमेश vikas=विकास vikash=विकास vinod=विनोद vishal=विशाल vishnu=विष्णु yogesh=योगेश priya=प्रिया pooja=पूजा neha=नेहा rani=रानी rekha=रेखा sunita=सुनीता anita=अनीता kavita=कविता savita=सविता sangeeta=संगीता seema=सीमा meena=मीना mamta=ममता laxmi=लक्ष्मी lakshmi=लक्ष्मी saraswati=सरस्वती '+
+'parvati=पार्वती radha=राधा sushila=सुशीला shanti=शांति ranjana=रंजना poonam=पूनम rinku=रिंकू pinku=पिंकू sonu=सोनू monu=मोनू golu=गोलू raju=राजू guddu=गुड्डू pappu=पप्पू bittu=बिट्टू munna=मुन्ना chanda=चंदा thakur=ठाकुर pandey=पांडेय pandit=पंडित mishra=मिश्रा tiwari=तिवारी dubey=दुबे jha=झा choudhary=चौधरी '+
+'chaudhary=चौधरी chaudhry=चौधरी roy=राय rai=राय kushwaha=कुशवाहा sinha=सिन्हा srivastava=श्रीवास्तव jaiswal=जायसवाल agrawal=अग्रवाल sah=साह shah=शाह ansari=अंसारी khan=खान alam=आलम ahmad=अहमद ali=अली hussain=हुसैन md=मो. mohammad=मोहम्मद mohd=मो. bind=बिंद das=दास rajak=रजक ravidas=रविदास manjhi=मांझी '+
+'majhi=माझी chauhan=चौहान bhagat=भगत bharti=भारती aurangabad=औरंगाबाद nalanda=नालंदा nawada=नवादा sasaram=सासाराम rohtas=रोहतास bhojpur=भोजपुर buxar=बक्सर ara=आरा siwan=सीवान chhapra=छपरा muzaffarpur=मुजफ्फरपुर darbhanga=दरभंगा bhagalpur=भागलपुर purnia=पूर्णिया katihar=कटिहार sheikhpura=शेखपुरा lakhisarai=लखीसराय jamui=जमुई kaimur=कैमूर delhi=दिल्ली kolkata=कोलकाता '+
+'mumbai=मुंबई ranchi=रांची jharkhand=झारखंड india=इंडिया bharat=भारत bank=बैंक sbi=एसबीआई atm=एटीएम cash=कैश cheque=चेक check=चेक upi=यूपीआई bill=बिल invoice=इनवॉइस receipt=रसीद rasid=रसीद amount=राशि rupee=रुपये rupaye=रुपये total=कुल kul=कुल gst=जीएसटी tax=टैक्स discount=डिस्काउंट chhut=छूट '+
+'rate=रेट matra=मात्रा name=नाम naam=नाम pata=पता address=पता date=दिनांक dinank=दिनांक phone=फोन seal=मुहर muhar=मुहर excercise=एक्सरसाइज exersize=एक्सरसाइज practical=प्रैक्टिकल pustak=पुस्तक kitaab=किताब pustika=पुस्तिका abhyas=अभ्यास abhyaas=अभ्यास colours=कलर्स colors=कलर्स khadiya=खड़िया khariya=खड़िया naksha=नक्शा nakasha=नक्शा jyamiti=ज्यामिति inkpad=इंकपैड xerox=ज़ेरॉक्स photostat=फोटोस्टेट lamination=लेमिनेशन laminate=लैमिनेट binding=बाइंडिंग spiral=स्पाइरल clipboard=क्लिपबोर्ड slip=स्लिप voucher=वाउचर ledger=लेजर cashbook=कैशबुक attendance=अटेंडेंस hajiri=हाज़िरी haziri=हाज़िरी certificate=सर्टिफिकेट marksheet=मार्कशीट admit=एडमिट stamppad=स्टैंपपैड gluestick=ग्लूस्टिक stabilizer=स्टेबलाइजर stabiliser=स्टेबलाइजर adapter=एडॉप्टर adaptor=एडॉप्टर regulator=रेगुलेटर capacitor=कैपेसिटर exhaust=एग्जॉस्ट panel=पैनल solarpanel=सोलरपैनल invertor=इन्वर्टर bulbs=बल्ब lights=लाइट्स fans=पंखे chairs=कुर्सियाँ tables=टेबल benches=बेंच desks=डेस्क boards=बोर्ड mats=मैट dustbins=डस्टबिन buckets=बाल्टियाँ mugs=मग broom=झाड़ू jharu=झाड़ू jhaadu=झाड़ू jhadoo=झाड़ू jharoo=झाड़ू mop=पोछा pocha=पोछा wiper=वाइपर hand=हैंड liquid=लिक्विड bleaching=ब्लीचिंग powder=पाउडर naphthalene=नैफ्थलीन lizol=लाइज़ोल lysol=लाइज़ोल acid=एसिड soaps=साबुन washing=वाशिंग dust=डस्ट kankar=कंकड़ ballast=बैलास्ट concrete=कंक्रीट bar=बार bars=बार mesh=मेश shuttering=शटरिंग centering=सेंट्रिंग bamboo=बाँस bans=बाँस balli=बल्ली plank=तख्ता takhta=तख्ता tarpaulin=तिरपाल tirpal=तिरपाल polythene=पॉलिथीन cpvc=सीपीवीसी upvc=यूपीवीसी tmt=टीएमटी opc=ओपीसी ppc=पीपीसी hacksaw=हैकसॉ chisel=छेनी chheni=छेनी chenni=छेनी trowel=कन्नी kanni=कन्नी '+
+'karni=कन्नी fawda=फावड़ा phawda=फावड़ा kudal=कुदाल gainti=गैंती tasla=तसला ghamela=घमेला thread=धागा dhaga=धागा sutli=सुतली sutali=सुतली jute=जूट chain=चेन padlock=पैडलॉक chabi=चाबी hook=हुक ring=रिंग measuring=मेजरिंग measure=मेजर level=लेवल gauge=गेज sandpaper=सैंडपेपर emery=एमरी polish=पॉलिश wax=वैक्स spray=स्प्रे waterproof=वाटरप्रूफ waterproofing=वाटरप्रूफिंग chemical=केमिकल fevistick=फेविस्टिक adhesive=एडहेसिव araldite=अरालडाइट silicon=सिलिकॉन silicone=सिलिकॉन sealant=सीलेंट cot=खाट khat=खाट charpai=चारपाई tablecloth=मेजपोश mejposh=मेजपोश cupboard=कपबोर्ड wardrobe=वार्डरोब tipai=तिपाई bookshelf=बुकशेल्फ revolving=रिवॉल्विंग visitor=विजिटर mdm=एमडीएम bhojan=भोजन khana=खाना lota=लोटा tumbler=टम्बलर degchi=देगची dekchi=देगची dekcha=देगचा bhagona=भगोना bhagauna=भगोना karchhul=कड़छुल karchi=कड़छी palta=पलटा chhalni=छलनी chalni=छलनी belan=बेलन chakla=चकला chimta=चिमटा sansi=संड़ासी soyabin=सोयाबीन soya=सोया nutrella=न्यूट्रेला zeera=जीरा kalimirch=कालीमिर्च laung=लौंग elaichi=इलायची dalchini=दालचीनी tejpatta=तेजपत्ता hing=हींग ajwain=अजवाइन methi=मेथी saunf=सौंफ amchur=अमचूर turmeric=हल्दी chilli=मिर्च chili=मिर्च mirchi=मिर्च cheeni=चीनी shakkar=शक्कर mishri=मिश्री honey=शहद shahad=शहद sattu=सत्तू chura=चूड़ा chuda=चूड़ा murmura=मुरमुरा lai=लाई makai=मक्का makka=मक्का bajra=बाजरा jau=जौ ragi=रागी basmati=बासमती usna=उसना arwa=अरवा moongfali=मूंगफली badam=बादाम kaju=काजू kishmish=किशमिश pista=पिस्ता nariyal=नारियल coconut=नारियल khopra=खोपरा biscuits=बिस्कुट biskut=बिस्कुट namkin=नमकीन '+
+'bhujia=भुजिया noodles=नूडल्स maggi=मैगी sauce=सॉस ketchup=केचप pickle=अचार achar=अचार papad=पापड़ dudh=दूध cheese=चीज़ cream=क्रीम horlicks=हॉर्लिक्स bournvita=बॉर्नविटा complan=कॉम्प्लान oats=ओट्स cornflakes=कॉर्नफ्लेक्स jam=जैम juice=जूस drink=ड्रिंक frooti=फ्रूटी maaza=माज़ा sprite=स्प्राइट gobhi=गोभी phoolgobhi=फूलगोभी bandgobhi=बंदगोभी baingan=बैंगन bhindi=भिंडी lauki=लौकी kaddu=कद्दू karela=करेला tinda=टिंडा parwal=परवल turai=तोरई mooli=मूली gajar=गाजर chukandar=चुकंदर palak=पालक sag=साग saag=साग matar=मटर shimla=शिमला nimbu=नींबू lemon=नींबू kheera=खीरा cucumber=खीरा ginger=अदरक garlic=लहसुन santra=संतरा angur=अंगूर grapes=अंगूर papita=पपीता papaya=पपीता amrud=अमरूद guava=अमरूद anar=अनार tarbooz=तरबूज kharbuja=खरबूजा pineapple=अनानास ananas=अनानास banana=केला shirting=शर्टिंग suiting=सूटिंग kapra=कपड़ा fabric=फैब्रिक gamcha=गमछा chunni=चुन्नी salwar=सलवार suit=सूट frock=फ्रॉक skirt=स्कर्ट shorts=शॉर्ट्स trouser=ट्राउज़र trousers=ट्राउज़र blouse=ब्लाउज petticoat=पेटीकोट ribbon=रिबन badge=बैज idcard=आईडीकार्ड lanyard=लैनयार्ड boot=बूट boots=बूट hawai=हवाई tracksuit=ट्रैकसूट tshirt=टीशर्ट ganji=गंजी jangiya=जांघिया rumal=रूमाल handkerchief=रूमाल muffler=मफलर mafler=मफलर shawl=शॉल blanket=कंबल kambal=कंबल razai=रजाई quilt=रजाई bedsheet=बेडशीट volleyball=वॉलीबॉल basketball=बास्केटबॉल kabaddi=कबड्डी kokho=खो-खो hockey=हॉकी stick=स्टिक wicket=विकेट stumps=स्टंप्स stump=स्टंप helmet=हेलमेट javelin=जैवलिन discus=डिस्कस shotput=शॉटपुट hurdle=हर्डल cone=कोन flag=झंडा jhanda=झंडा jhandi=झंडी '+
+'tiranga=तिरंगा pole=पोल game=गेम games=गेम्स yoga=योग dumbbell=डंबल trophy=ट्रॉफी medal=मेडल shield=शील्ड cup=कप smartclass=स्मार्टक्लास tab=टैब earphone=ईयरफोन headphone=हेडफोन sim=सिम memory=मेमोरी sdcard=एसडीकार्ड harddisk=हार्डडिस्क disk=डिस्क refilling=रिफिलिंग scanner=स्कैनर photocopier=फोटोकॉपियर machine=मशीन mashin=मशीन software=सॉफ्टवेयर antivirus=एंटीवायरस windows=विंडोज tally=टैली internet=इंटरनेट wifi=वाईफाई broadband=ब्रॉडबैंड dongle=डोंगल recharge=रिचार्ज cpu=सीपीयू lcd=एलसीडी dvd=डीवीडी cd=सीडी pdf=पीडीएफ repairing=रिपेयरिंग maintenance=मेंटेनेंस installation=इंस्टालेशन fitting=फिटिंग labour=लेबर labor=लेबर majdoor=मजदूर mistri=मिस्त्री mason=मिस्त्री carpenter=बढ़ई barhai=बढ़ई electrician=इलेक्ट्रीशियन plumber=प्लंबर painter=पेंटर welding=वेल्डिंग welder=वेल्डर transport=ट्रांसपोर्ट transportation=ट्रांसपोर्टेशन freight=भाड़ा bhada=भाड़ा loading=लोडिंग unloading=अनलोडिंग packing=पैकिंग delivery=डिलीवरी charge=चार्ज charges=चार्जेज़ other=अन्य misc=विविध miscellaneous=विविध vividh=विविध anya=अन्य work=वर्क kaam=काम karya=कार्य nirman=निर्माण marammat=मरम्मत marmat=मरम्मत rangai=रंगाई putai=पुताई plaster=प्लास्टर pulstar=प्लास्टर flooring=फ्लोरिंग floor=फर्श farsh=फर्श chhat=छत deewar=दीवार diwar=दीवार wall=वॉल boundary=बाउंड्री pillar=पिलर beam=बीम slab=स्लैब foundation=फाउंडेशन bhawan=भवन building=बिल्डिंग kamra=कमरा baramda=बरामदा varanda=बरामदा shauchalay=शौचालय sauchalay=शौचालय urinal=यूरिनल latrine=लैट्रिन handpump=हैंडपंप chapakal=चापाकल borewell=बोरवेल boring=बोरिंग '+
+'submersible=सबमर्सिबल kuan=कुआँ metre=मीटर kilogram=किलोग्राम kilometer=किलोमीटर nag=नग nos=नग pkt=पैकेट gaj=गज gross=ग्रॉस bora=बोरा bandal=बंडल pouch=पाउच sachet=सैशे tube=ट्यूब strip=स्ट्रिप drum=ड्रम barrel=बैरल tanker=टैंकर trip=ट्रिप trolley=ट्रॉली tractor=ट्रैक्टर truck=ट्रक tempo=टेम्पो pickup=पिकअप rickshaw=रिक्शा thela=ठेला abhishek=अभिषेक abhay=अभय aditya=आदित्य ajit=अजीत akhilesh=अखिलेश akash=आकाश akhtar=अख्तर amar=अमर amarjeet=अमरजीत amresh=अमरेश anirudh=अनिरुद्ध ankit=अंकित ankur=अंकुर anurag=अनुराग arjun=अर्जुन arbind=अरबिंद aryan=आर्यन ashwani=अश्वनी atul=अतुल awadhesh=अवधेश ayush=आयुष babu=बाबू baban=बबन baidyanath=बैद्यनाथ balram=बलराम bhagwan=भगवान bhagwat=भागवत bijay=बिजय binod=बिनोद birendra=वीरेंद्र bishnu=बिष्णु braj=ब्रज brajesh=ब्रजेश chitranjan=चित्तरंजन dayanand=दयानंद devendra=देवेंद्र dev=देव dhananjay=धनंजय dhiraj=धीरज dwarika=द्वारिका faiz=फैज़ firoz=फिरोज़ gajendra=गजेंद्र gautam=गौतम girish=गिरीश gulab=गुलाब gyan=ज्ञान gyanendra=ज्ञानेंद्र hemant=हेमंत hira=हीरा jagdish=जगदीश jai=जय jay=जय jaiprakash=जयप्रकाश janardan=जनार्दन kamal=कमल kanhaiya=कन्हैया kapil=कपिल kashi=काशी kaushal=कौशल keshav=केशव kundan=कुंदन kuldeep=कुलदीप lalit=ललित lakhan=लखन mahendra=महेंद्र mahavir=महावीर mangal=मंगल mantu=मंटू mithun=मिथुन mritunjay=मृत्युंजय murari=मुरारी nagendra=नागेंद्र nand=नंद nandan=नंदन narayan=नारायण narendra=नरेंद्र navin=नवीन naveen=नवीन nikhil=निखिल nirmal=निर्मल nitin=नितिन omprakash=ओमप्रकाश parmeshwar=परमेश्वर pawan=पवन piyush=पीयूष pintu=पिंटू '+
+'prabhat=प्रभात pratap=प्रताप pravin=प्रवीण praveen=प्रवीण raghav=राघव raghunath=रघुनाथ rajan=राजन rajiv=राजीव rajeev=राजीव rajkumar=राजकुमार rajnish=रजनीश ramjee=रामजी ramashish=रामाशीष ramnath=रामनाथ ramu=रामू ranjeet=रंजीत ratan=रतन ravindra=रवींद्र rohit=रोहित rohan=रोहन sagar=सागर sandeep=संदीप satish=सतीश satyam=सत्यम saurabh=सौरभ shashi=शशि shatrughan=शत्रुघ्न shekhar=शेखर siddharth=सिद्धार्थ subodh=सुबोध sudarshan=सुदर्शन sudhanshu=सुधांशु sujit=सुजीत sunny=सनी surya=सूर्य sushil=सुशील swami=स्वामी tej=तेज trilok=त्रिलोक tulsi=तुलसी tushar=तुषार uday=उदय upendra=उपेंद्र uttam=उत्तम vaibhav=वैभव vijendra=विजेंद्र vikram=विक्रम vimal=विमल vinay=विनय vipin=विपिन virendra=वीरेंद्र yashwant=यशवंत yuvraj=युवराज aarti=आरती arti=आरती anjali=अंजलि anju=अंजू archana=अर्चना asha=आशा babita=बबीता bindu=बिंदु deepa=दीपा deepika=दीपिका durga=दुर्गा gudiya=गुड़िया indira=इंदिरा jyoti=ज्योति kajal=काजल kiran=किरण komal=कोमल kumkum=कुमकुम lata=लता lalita=ललिता madhu=मधु mala=माला manju=मंजू mohini=मोहिनी nandini=नंदिनी nirmala=निर्मला nisha=निशा pinky=पिंकी pushpa=पुष्पा rachna=रचना rajni=रजनी renu=रेणु reena=रीना rita=रीता ruby=रूबी rubi=रूबी sadhna=साधना sarita=सरिता shobha=शोभा shweta=श्वेता sneha=स्नेहा sonam=सोनम sudha=सुधा sumitra=सुमित्रा suman=सुमन sushma=सुषमा swati=स्वाति tara=तारा usha=उषा uma=उमा urmila=उर्मिला vandana=वंदना varsha=वर्षा vidya=विद्या vimla=विमला yamuna=यमुना babli=बबली ganga=गंगा gauri=गौरी kamla=कमला kanchan=कंचन kaushalya=कौशल्या kusum=कुसुम malti=मालती meera=मीरा '+
+'mira=मीरा parveen=परवीन shabnam=शबनम shabana=शबाना sabina=सबीना abdul=अब्दुल abdullah=अब्दुल्ला afzal=अफज़ल aftab=आफताब akbar=अकबर aslam=असलम azad=आज़ाद azhar=अज़हर farooq=फारूक imran=इमरान irfan=इरफान ismail=इस्माइल jamal=जमाल javed=जावेद karim=करीम naushad=नौशाद nasim=नसीम rahman=रहमान rashid=राशिद rizwan=रिज़वान saleem=सलीम salim=सलीम shamim=शमीम shakeel=शकील sultan=सुल्तान tariq=तारिक wasim=वसीम yusuf=यूसुफ़ zakir=ज़ाकिर shaikh=शेख sheikh=शेख qureshi=कुरैशी siddiqui=सिद्दीकी mansoori=मंसूरी hasan=हसन ahmed=अहमद mohammed=मोहम्मद muhammad=मुहम्मद mohamad=मोहम्मद bibi=बीबी begum=बेगम khatoon=खातून rajvanshi=राजवंशी keshri=केशरी kesari=केसरी gond=गोंड nonia=नोनिया kurmi=कुर्मी koiri=कोइरी gope=गोप ahir=अहीर dhanuk=धानुक teli=तेली tanti=तांती kalwar=कलवार kahar=कहार lohar=लोहार sonar=सोनार kumhar=कुम्हार nai=नाई bhumihar=भूमिहार rajput=राजपूत kayastha=कायस्थ baniya=बनिया marwari=मारवाड़ी sahu=साहू deo=देव dutta=दत्ता dwivedi=द्विवेदी trivedi=त्रिवेदी chaturvedi=चतुर्वेदी pathak=पाठक ojha=ओझा upadhyay=उपाध्याय upadhyaya=उपाध्याय shukla=शुक्ला pande=पांडे dixit=दीक्षित tripathi=त्रिपाठी chaubey=चौबे sinh=सिंह mondal=मंडल choudhury=चौधरी chaudhari=चौधरी chowdhary=चौधरी rawani=रावानी rajwar=राजवार bhuiyan=भुइयाँ musahar=मुसहर hajam=हज़ाम dhobi=धोबी mallah=मल्लाह nishad=निषाद sahani=सहनी sahni=सहनी varma=वर्मा sarma=शर्मा agarwal=अग्रवाल aggarwal=अग्रवाल bansal=बंसल goyal=गोयल jain=जैन mehta=मेहता patel=पटेल khanna=खन्ना malhotra=मल्होत्रा arora=अरोड़ा saxena=सक्सेना mathur=माथुर bhatt=भट्ट '+
+'joshi=जोशी rawat=रावत kashyap=कश्यप bhardwaj=भारद्वाज garg=गर्ग mittal=मित्तल kinjar=किंजर sonbhadra=सोनभद्र banshi=बंसी vanshi=वंशी surajpur=सूरजपुर karpi=करपी kaler=कलेर mehandia=मेहंदिया mehndiya=मेहंदिया dhanarua=धनरुआ makhdumpur=मखदुमपुर ghosi=घोसी hulasganj=हुलासगंज kako=काको modanganj=मोदनगंज ratni=रतनी faridpur=फरीदपुर paliganj=पालीगंज masaurhi=मसौढ़ी fatuha=फतुहा bakhtiyarpur=बख्तियारपुर barh=बाढ़ bihta=बिहटा danapur=दानापुर khagaul=खगौल rajgir=राजगीर biharsharif=बिहारशरीफ sharif=शरीफ hilsa=हिलसा islampur=इस्लामपुर warisaliganj=वारिसलीगंज rajauli=रजौली barbigha=बरबीघा munger=मुंगेर begusarai=बेगूसराय samastipur=समस्तीपुर vaishali=वैशाली hajipur=हाजीपुर sitamarhi=सीतामढ़ी madhubani=मधुबनी saharsa=सहरसा supaul=सुपौल araria=अररिया kishanganj=किशनगंज gopalganj=गोपालगंज motihari=मोतिहारी bettiah=बेतिया saran=सारण banka=बांका khagaria=खगड़िया madhepura=मधेपुरा bhabua=भभुआ dehri=डेहरी tehta=टेहटा parsa=परसा bigha=बीघा bigaha=बिगहा bigah=बिगहा chak=चक khurd=खुर्द kalan=कलाँ buzurg=बुजुर्ग bujurg=बुजुर्ग diara=दियारा dih=डीह pokhar=पोखर basti=बस्ती garh=गढ़ kot=कोट kothi=कोठी haveli=हवेली sarai=सराय mau=मऊ pura=पुरा bari=बाड़ी vihar=विहार path=पथ marg=मार्ग lane=लेन street=स्ट्रीट chauraha=चौराहा tiraha=तिराहा station=स्टेशन railway=रेलवे bus=बस adda=अड्डा hat=हाट haat=हाट mandi=मंडी area=एरिया sector=सेक्टर plot=प्लॉट flat=फ्लैट house=हाउस ghar=घर makan=मकान holding=होल्डिंग opposite=ऑपोजिट bagal=बगल samne=सामने nikat=निकट dakshin=दक्षिण uttar=उत्तर purab=पूरब purv=पूर्व paschim=पश्चिम '+
+'pachhim=पश्चिम north=नॉर्थ south=साउथ east=ईस्ट west=वेस्ट central=सेंट्रल city=सिटी town=टाउन shahar=शहर pincode=पिनकोड state=स्टेट vidyalay=विद्यालय vidyalya=विद्यालय mahavidyalaya=महाविद्यालय uchcha=उच्च madhyamik=माध्यमिक prathmik=प्राथमिक adarsh=आदर्श model=मॉडल kasturba=कस्तूरबा gandhi=गांधी nehru=नेहरू ambedkar=अंबेडकर subhash=सुभाष bose=बोस tagore=टैगोर jayprakash=जयप्रकाश lohia=लोहिया karpuri=कर्पूरी sardar=सरदार shastri=शास्त्री vivekanand=विवेकानंद vivekananda=विवेकानंद shishu=शिशु public=पब्लिक convent=कॉन्वेंट academy=एकेडमी institute=इंस्टीट्यूट centre=सेंटर center=सेंटर coaching=कोचिंग trust=ट्रस्ट enterprises=एंटरप्राइजेज enterprise=एंटरप्राइज traders=ट्रेडर्स trading=ट्रेडिंग store=स्टोर stores=स्टोर्स bhandar=भंडार bhandaar=भंडार kendra=केंद्र udyog=उद्योग industries=इंडस्ट्रीज agency=एजेंसी agencies=एजेंसीज suppliers=सप्लायर्स supplier=सप्लायर supply=सप्लाई sales=सेल्स corporation=कॉरपोरेशन pvt=प्राइवेट ltd=लिमिटेड private=प्राइवेट limited=लिमिटेड sons=संस brothers=ब्रदर्स bros=ब्रदर्स general=जनरल kirana=किराना stationery=स्टेशनरी stationary=स्टेशनरी depot=डिपो mart=मार्ट bazaar=बाजार emporium=एम्पोरियम electricals=इलेक्ट्रिकल्स electrical=इलेक्ट्रिकल electronics=इलेक्ट्रॉनिक्स furniture=फर्नीचर furnitures=फर्नीचर sanitary=सेनेटरी paints=पेंट्स materials=मटेरियल material=मटेरियल goods=गुड्स items=आइटम item=आइटम article=आर्टिकल equipment=इक्विपमेंट equipments=इक्विपमेंट्स tools=टूल्स tool=टूल kit=किट science=साइंस maths=मैथ्स math=मैथ mathematics=गणित ganit=गणित '+
+'vigyan=विज्ञान geography=भूगोल history=इतिहास sanskrit=संस्कृत urdu=उर्दू drawing=ड्रॉइंग craft=क्राफ्ट music=म्यूजिक sangeet=संगीत harmonium=हारमोनियम tabla=तबला dholak=ढोलक dhol=ढोल manjira=मंजीरा instrument=इंस्ट्रूमेंट instruments=इंस्ट्रूमेंट्स microscope=माइक्रोस्कोप telescope=टेलिस्कोप beaker=बीकर burette=ब्यूरेट pipette=पिपेट skeleton=कंकाल specimen=स्पेसिमेन poster=पोस्टर sunboard=सनबोर्ड vinyl=विनाइल sticker=स्टिकर stickers=स्टिकर signboard=साइनबोर्ड nameplate=नेमप्लेट hoarding=होर्डिंग frame=फ्रेम photo=फोटो photoframe=फोटोफ्रेम painting=पेंटिंग murti=मूर्ति statue=स्टैच्यू evam=एवं tatha=तथा liye=लिए hetu=हेतु dwara=द्वारा dvara=द्वारा kharid=खरीद kharidi=खरीदी khareed=खरीद kraya=क्रय bikri=बिक्री vikray=विक्रय bhugtan=भुगतान payment=पेमेंट paid=पेड due=ड्यू baki=बाकी baaki=बाकी udhar=उधार udhaar=उधार advance=एडवांस jama=जमा nam=नाम sampurn=संपूर्ण sampoorn=संपूर्ण purn=पूर्ण shesh=शेष balance=बैलेंस roundoff=राउंडऑफ yog=योग pratishat=प्रतिशत percent=प्रतिशत dar=दर mulya=मूल्य kimat=कीमत keemat=कीमत daam=दाम dam=दाम price=प्राइस mrp=एमआरपी unit=यूनिट quantity=क्वांटिटी chhah=छह chhe=छह saat=सात aath=आठ nau=नौ gyarah=ग्यारह barah=बारह terah=तेरह chaudah=चौदह pandrah=पंद्रह solah=सोलह bees=बीस pachas=पचास hazar=हज़ार hazaar=हज़ार lakh=लाख crore=करोड़ pehla=पहला dusra=दूसरा teesra=तीसरा adha=आधा dedh=डेढ़ dhai=ढाई sawa=सवा mera=मेरा hamara=हमारा aapka=आपका apna=अपना liyen=लिए kisi=किसी').split(/\s+/).reduce((o,p)=>{const k=p.indexOf('=');if(k>0)o[p.slice(0,k)]=p.slice(k+1);return o},{});
+const H_CONS=[['ksh','क्ष'],['chh','छ'],['sh','श'],['ch','च'],['kh','ख'],['gh','घ'],['jh','झ'],['th','थ'],['dh','ध'],['ph','फ'],['bh','भ'],['gy','ज्ञ']];
+const H_VOW=[['aa','आ','ा'],['ee','ई','ी'],['ii','ई','ी'],['oo','ऊ','ू'],['uu','ऊ','ू'],['ai','ऐ','ै'],['au','औ','ौ'],['a','अ',''],['i','इ','ि'],['u','उ','ु'],['e','ए','े'],['o','ओ','ो']];
+const H_ONE={k:'क',g:'ग',j:'ज',t:'त',d:'द',n:'न',p:'प',f:'फ़',b:'ब',m:'म',y:'य',r:'र',l:'ल',v:'व',w:'व',s:'स',h:'ह',q:'क',z:'ज़',x:'क्स'};
+function hiWord(w){
+ if(/\d/.test(w)||w===w.toUpperCase())return w;
+ const lw=w.toLowerCase();
+ if(HD[lw])return HD[lw];
+ const n=lw.length;let out='',pend=false,prevV=false,i=0;
+ const cons=c=>{if(pend)out+='्';out+=c;pend=true;prevV=false};
+ const vow=(ind,mat)=>{out+=pend?mat:ind;pend=false;prevV=true};
+ while(i<n){
+  if(i>0&&(w[i]==='T'||w[i]==='D')){const h=lw[i+1]==='h';cons(w[i]==='T'?(h?'ठ':'ट'):(h?'ढ':'ड'));i+=h?2:1;continue}
+  let m=null;
+  for(const x of H_CONS){if(lw.startsWith(x[0],i)){m=x;break}}
+  if(m){cons(m[1]);i+=m[0].length;continue}
+  for(const x of H_VOW){if(lw.startsWith(x[0],i)){m=x;break}}
+  if(m){vow(m[1],m[2]);i+=m[0].length;continue}
+  const c=lw[i],nx=lw[i+1]||'';
+  if(prevV&&((c==='n'&&nx&&!/[aeiouyhn]/.test(nx))||(c==='m'&&/[pb]/.test(nx)))){out+='ं';pend=false;i++;continue}
+  if(c==='y'&&i===n-1&&pend){out+='ी';pend=false;prevV=true;i++;continue}
+  if(c==='c'){cons(/[eiy]/.test(nx)?'स':'क');i++;continue}
+  if(H_ONE[c]){cons(H_ONE[c]);i++;continue}
+  out+=w[i];pend=false;prevV=false;i++;
+ }
+ return out;
+}
+function hiText(s,hold){return s.replace(/[A-Za-z0-9]+/g,w=>w===hold?w:hiWord(w))}
+let _hq='',_hv='';
+function hiHit(name,q){
+ if(!HI)return false;
+ if(q!==_hq){_hq=q;_hv=hiText(q)}
+ return _hv!==q&&name.toLowerCase().includes(_hv);
+}
+function hiEl(e){return !!e&&e.tagName==='INPUT'&&(e.id==='nm'||e.id==='ad'||e.id==='qn'||e.id==='ddn'||(e.parentNode&&e.parentNode.tagName==='TD'&&e.parentNode.cellIndex===1&&!!e.closest('#tb')))}
+const HDEL=/[\s,.;:!?()\/\-]/;
+function hiRun(el,e){
+ if(LC&&LC.el!==el)LC=null;
+ if(!HI||!hiEl(el)||(e&&String(e.inputType||'').indexOf('delete')===0))return;
+ const pos=el.selectionStart,v=el.value;
+ if(pos==null||pos<1||!HDEL.test(v[pos-1]))return;
+ const m=/[A-Za-z0-9]+$/.exec(v.slice(0,pos-1));
+ if(!m)return;
+ const w=m[0];
+ if(el._hold===w){el._hold=null;return}
+ const h=hiWord(w);
+ if(h===w)return;
+ el.value=v.slice(0,m.index)+h+v.slice(pos-1);
+ const np=m.index+h.length+1;
+ try{el.setSelectionRange(np,np)}catch(x){}
+ LC={el,orig:w,conv:h,pos:np};
+  if(typeof GG!=='undefined'&&GG)gUp(el,w,h,m.index);
+ if(!e){try{calc()}catch(x){}try{sched()}catch(x){}}
+}
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(LC&&LC.el!==el)LC=null;
+ if(e.isComposing||e.inputType==='insertCompositionText'){setTimeout(()=>{if(!el._cmp)hiRun(el,null)},40);return}
+ hiRun(el,e);
+},true);
+document.addEventListener('compositionstart',e=>{e.target._cmp=true},true);
+document.addEventListener('compositionend',e=>{const el=e.target;el._cmp=false;setTimeout(()=>hiRun(el,null),0)},true);
+/* स्पेस के बाद तुरंत Backspace दबाने पर वापस English शब्द आ जाता है */
+document.addEventListener('beforeinput',e=>{
+ const el=e.target;
+ if(!LC||LC.el!==el||e.inputType!=='deleteContentBackward')return;
+ if(el.selectionStart!==LC.pos||el.selectionEnd!==LC.pos)return;
+ const st=LC.pos-1-LC.conv.length;
+ if(st<0||el.value.slice(st,LC.pos-1)!==LC.conv)return;
+ e.preventDefault();
+ const np=st+LC.orig.length;
+ el.value=el.value.slice(0,st)+LC.orig+el.value.slice(LC.pos);
+ try{el.setSelectionRange(np,np)}catch(x){}
+ el._hold=LC.orig;LC=null;
+ el.dispatchEvent(new Event('input',{bubbles:true}));
+},true);
+/* फील्ड छोड़ते समय बचा हुआ English शब्द भी हिंदी हो जाए */
+document.addEventListener('focusout',e=>{
+ const el=e.target;
+ if(!HI||!hiEl(el))return;
+ const v=el.value,nv=hiText(v,el._hold);
+ el._hold=null;
+ if(nv===v)return;
+ el.value=nv;LC=null;
+ try{calc()}catch(x){}
+ if(el.id==='qn'){try{qaName()}catch(x){}}
+ try{sched()}catch(x){}
+},true);
+function setLng(v){
+ HI=v==='hi';LC=null;
+ try{localStorage.setItem('sk_lng',v)}catch(e){}
+ const m=$('msg'),t=HI?'हिंदी ऑटो चालू: English में लिखते ही साथ-साथ हिंदी बनती जाएगी (जैसे ramesh → रमेश)। (ं/लंबी मात्रा के लिए aa, ee, oo लिखें; वापस English के लिए Backspace दबाएँ)':'सामान्य (English) टाइपिंग चालू';
+ m.textContent=t;setTimeout(()=>{if(m.textContent===t)m.textContent=''},9000);
+}
+try{if(localStorage.getItem('sk_lng2')!=='1'){localStorage.setItem('sk_lng2','1');localStorage.setItem('sk_lng','hi')}if(localStorage.getItem('sk_lng')!=='en'){HI=true;$('lng').value='hi'}}catch(e){HI=true;$('lng').value='hi'}
+
+
+/* ---- हिंदी शब्द सुधारें: गलत शब्द चुनकर ठीक करें, आगे भी वही याद रहे ---- */
+let HDU={};try{HDU=JSON.parse(localStorage.getItem('sk_hidict')||'{}')}catch(e){}
+const CONVLOG={};
+{const _hw=hiWord;hiWord=function(w){
+ const lw=w.toLowerCase();
+ if(!/\d/.test(w)&&w!==w.toUpperCase()&&HDU[lw]){CONVLOG[HDU[lw]]=lw;return HDU[lw]}
+ const r=_hw(w);if(r!==w)CONVLOG[r]=lw;return r}}
+const isDev=c=>!!c&&c>='\u0900'&&c<='\u097F';
+const EQV=[['त','ट'],['थ','ठ'],['द','ड'],['ध','ढ'],['न','ण'],['स','श','ष'],['ज','ज़'],['फ','फ़'],['क','क़'],['ि','ी'],['ु','ू'],['े','ै'],['ो','ौ','ॉ'],['ा','ॉ'],['ं','ँ'],['इ','ई'],['उ','ऊ'],['अ','आ'],['ए','ऐ'],['ओ','औ'],['ग','ग़'],['श','ष']];
+function hiVariants(w){
+ const set=new Set(),add=x=>{if(x&&x!==w)set.add(x)},ch=[...w];
+ ch.forEach((c,i)=>{EQV.forEach(g=>{if(g.includes(c))g.forEach(d=>{if(d!==c)add(ch.slice(0,i).join('')+d+ch.slice(i+1).join(''))})})});
+ const MT=/[\u093E-\u094C\u0902\u0901]/;
+ ch.forEach((c,i)=>{
+  if(c==='ं'||c==='ा'||c==='ी'||c==='े'){add(ch.slice(0,i).join('')+ch.slice(i+1).join(''))}
+  if(/[\u0915-\u0939]/.test(c)&&!(ch[i+1]&&(MT.test(ch[i+1])||ch[i+1]==='्'))){
+   add(ch.slice(0,i+1).join('')+'ा'+ch.slice(i+1).join(''));
+   add(ch.slice(0,i+1).join('')+'ं'+ch.slice(i+1).join(''));
+  }
+ });
+ return [...set].slice(0,18);
+}
+const hp=document.createElement('div');hp.id='hp';
+hp.style.cssText='position:fixed;z-index:200;display:none;width:min(320px,94vw);max-height:60vh;overflow-y:auto;background:#fffbe6;color:#000;border:2px solid #000;box-shadow:0 4px 12px rgba(0,0,0,.4);padding:8px;font-size:16px';
+document.body.appendChild(hp);
+const hpst=document.createElement('style');hpst.textContent='@media print{#hp{display:none!important}}#hp .hv{display:inline-block;margin:3px;padding:7px 11px;border:1.5px solid #000;border-radius:6px;background:#fff;cursor:pointer;font-size:18px}#hp input[type=text]{font:inherit;font-size:17px;width:100%;padding:6px;border:1.5px solid #000;background:#fff;color:#000;margin:6px 0}#hp button.go{font:inherit;font-size:16px;font-weight:700;padding:7px 14px;background:#0b3a4a;color:#fff;border:0;border-radius:6px}#hp button.cl{font:inherit;font-size:15px;padding:7px 12px;border:1px solid #555;border-radius:6px;background:#fff;color:#000;margin-left:6px}';document.head.appendChild(hpst);
+let lastEl=null;
+function hpClose(){hp.style.display='none'}
+document.addEventListener('focusin',e=>{if(hiEl(e.target))lastEl=e.target},true);
+document.addEventListener('pointerdown',e=>{if(hp.style.display==='none')return;if(hp.contains(e.target)||(e.target.closest&&e.target.closest('[data-hpbtn]')))return;hpClose()});
+function hiFixOpen(el){
+ el=(el&&el.tagName==='INPUT')?el:lastEl;
+ const say=t=>{const m=$('msg');m.textContent=t;setTimeout(()=>{if(m.textContent===t)m.textContent=''},6000)};
+ if(!el||!document.body.contains(el)){say('पहले नाम / पता / सामान वाले खाने में जाकर सुधारने वाले हिंदी शब्द पर कर्सर रखें, फिर "✏️ शब्द सुधारें" दबाएँ।');return}
+ const v=el.value;let pos=el.selectionStart;if(pos==null)pos=v.length;
+ let a=pos,b=pos;
+ while(a>0&&isDev(v[a-1]))a--;
+ while(b<v.length&&isDev(v[b]))b++;
+ if(a===b){say('कर्सर किसी हिंदी शब्द पर रखें (शब्द के आखिर में या बीच में), फिर दोबारा दबाएँ।');return}
+ const w=v.slice(a,b),eng=CONVLOG[w]||'';
+ ddClose();udClose();
+ hp.innerHTML='';
+ const h=document.createElement('div');h.innerHTML='<b>सुधारें:</b> '+w+(eng?' <small>('+eng+')</small>':'');hp.appendChild(h);
+ const box=document.createElement('div');
+ const apply=nw=>{
+  nw=nw.trim();if(!nw||nw===w){hpClose();return}
+  el.value=v.slice(0,a)+nw+v.slice(b);
+  if(learn.checked&&eng){HDU[eng]=nw;CONVLOG[nw]=eng;try{localStorage.setItem('sk_hidict',JSON.stringify(HDU))}catch(e){}}
+  hpClose();
+  try{calc()}catch(x){}
+  if(el.id==='qn'){try{qaName()}catch(x){}}
+  try{sched()}catch(x){}
+  say('सुधार हो गया'+(learn.checked&&eng?' — आगे "'+eng+'" = "'+nw+'" ही लिखा जाएगा':''));
+ };
+ const learn=document.createElement('input');learn.type='checkbox';learn.checked=true;
+ hiVariants(w).forEach(x=>{const s=document.createElement('span');s.className='hv';s.textContent=x;s.onclick=()=>apply(x);box.appendChild(s)});
+ hp.appendChild(box);
+  if(eng)gSug(eng,box,apply,w);
+ const t=document.createElement('input');t.type='text';t.value=w;t.setAttribute('autocomplete','off');t.onkeydown=e=>{if(e.key==='Enter')apply(t.value)};
+ const lbl=document.createElement('div');lbl.style.cssText='font-size:14px;margin-top:4px';lbl.textContent='या खुद सही शब्द लिखें:';
+ hp.append(lbl,t);
+ if(eng){const l=document.createElement('label');l.style.cssText='display:block;font-size:14px;margin:2px 0 6px';l.append(learn,' आगे भी "'+eng+'" के लिए यही शब्द लिखें');hp.appendChild(l)}
+ const ok=document.createElement('button');ok.className='go';ok.textContent='ठीक है';ok.onclick=()=>apply(t.value);
+ const cl=document.createElement('button');cl.className='cl';cl.textContent='बंद';cl.onclick=hpClose;
+ hp.append(ok,cl);
+ const r=el.getBoundingClientRect();
+ hp.style.display='block';
+ const W=hp.offsetWidth,H=hp.offsetHeight;
+ hp.style.left=Math.max(4,Math.min(r.left,innerWidth-W-4))+'px';
+ hp.style.top=Math.max(4,Math.min(r.bottom+4,innerHeight-H-4))+'px';
+}
+document.addEventListener('dblclick',e=>{if(hiEl(e.target))setTimeout(()=>hiFixOpen(e.target),0)});
+
+/* ---- हिंदी बनते ही "गलत? सुधारें" चिप + मेरे सुधार की सूची ---- */
+const hc=document.createElement('div');hc.id='hchip';
+hc.style.cssText='position:fixed;z-index:190;display:none;background:#0b3a4a;color:#fff;border-radius:16px;padding:6px 12px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer;max-width:92vw';
+document.body.appendChild(hc);
+const hcst=document.createElement('style');hcst.textContent='@media print{#hchip{display:none!important}}';document.head.appendChild(hcst);
+let hcT=null;
+function hcHide(){hc.style.display='none';clearTimeout(hcT)}
+function hcShow(el,L){
+ hc.innerHTML='';
+ hc.append(L.conv+'  ✏️ गलत? सुधारें');
+ hc.onmousedown=e=>e.preventDefault();
+ hc.onclick=()=>{
+  hcHide();
+  const p=L.pos-1;
+  try{el.focus();el.setSelectionRange(p,p)}catch(x){}
+  hiFixOpen(el);
+ };
+ const r=el.getBoundingClientRect();
+ hc.style.display='block';
+ const W=hc.offsetWidth,H=hc.offsetHeight;
+ hc.style.left=Math.max(4,Math.min(r.left,innerWidth-W-4))+'px';
+ let t=r.bottom+4;if(t+H>innerHeight-4)t=Math.max(4,r.top-H-4);
+ hc.style.top=t+'px';
+ clearTimeout(hcT);hcT=setTimeout(hcHide,4500);
+}
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(LC&&LC.el===el&&!LC.shown&&HI&&hiEl(el)){LC.shown=true;hcShow(el,LC)}
+ else if(hc.style.display==='block'&&!(LC&&LC.el===el&&LC.shown))hcHide();
+});
+document.addEventListener('focusout',e=>{if(!hc.matches(':hover'))setTimeout(hcHide,250)},true);
+
+const hd=document.createElement('div');hd.id='hd';
+hd.style.cssText='position:fixed;z-index:210;display:none;left:50%;top:8vh;transform:translateX(-50%);width:min(380px,94vw);max-height:80vh;overflow-y:auto;background:#fffbe6;color:#000;border:2px solid #000;box-shadow:0 4px 14px rgba(0,0,0,.45);padding:10px;font-size:16px';
+document.body.appendChild(hd);
+const hdst=document.createElement('style');hdst.textContent='@media print{#hd{display:none!important}}#hd .hr{display:flex;gap:8px;align-items:center;padding:7px 2px;border-bottom:1px solid #999}#hd .hr span{flex:1}#hd .hr button{font:inherit;font-size:14px;padding:4px 10px;border:0;border-radius:6px;background:#8b1a1a;color:#fff}#hd .hh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#hd .hh button{font:inherit;font-size:15px;padding:5px 12px;border:1px solid #555;border-radius:6px;background:#fff;color:#000}';document.head.appendChild(hdst);
+function hdClose(){hd.style.display='none'}
+function hdOpen(){
+ ddClose();udClose();hpClose();hcHide();
+ hd.innerHTML='';
+ const h=document.createElement('div');h.className='hh';
+ h.innerHTML='<b>📖 मेरे सुधार</b>';
+ const c=document.createElement('button');c.textContent='✕ बंद';c.onclick=hdClose;h.appendChild(c);hd.appendChild(h);
+ const k=Object.keys(HDU);
+ if(!k.length){
+  const e=document.createElement('div');e.style.cssText='font-size:15px;line-height:1.5';
+  e.textContent='अभी कोई सुधार सेव नहीं है। किसी गलत हिंदी शब्द पर डबल-टैप करें (या "✏️ शब्द सुधारें" दबाएँ), सही शब्द चुनें — वह यहाँ जुड़ जाएगा और आगे वही लिखा जाएगा।';
+  hd.appendChild(e);
+ }
+ k.forEach(en=>{
+  const r=document.createElement('div');r.className='hr';
+  const sp=document.createElement('span');sp.textContent=en+'  →  '+HDU[en];
+  const d=document.createElement('button');d.textContent='हटाएँ';
+  d.onclick=()=>{delete HDU[en];try{localStorage.setItem('sk_hidict',JSON.stringify(HDU))}catch(x){}hdOpen()};
+  r.append(sp,d);hd.appendChild(r);
+ });
+ if(k.length){const cp=document.createElement('button');cp.textContent='📋 सूची कॉपी करें';cp.style.cssText='margin-top:10px;font:inherit;font-size:15px;padding:7px 12px;border:1px solid #555;border-radius:6px;background:#fff;color:#000';
+  cp.onclick=()=>{const t=k.map(x=>x+'='+HDU[x]).join(' ');try{navigator.clipboard.writeText(t).then(()=>{cp.textContent='✔ कॉपी हो गई'})}catch(x){cp.textContent='कॉपी नहीं हुई'}};hd.appendChild(cp)}
+ hd.style.display='block';
+}
+document.addEventListener('pointerdown',e=>{if(hd.style.display==='none')return;if(hd.contains(e.target)||(e.target.closest&&e.target.closest('[data-hpbtn]')))return;hdClose()});
+
+/* ---- कई बिल मिलाकर एक बिल (एक ही स्कूल के 2-3 बिल) ---- */
+const SEL=new Set();
+const mgst=document.createElement('style');
+mgst.textContent='#mg{padding:8px 4px 4px;border-top:2px solid #555;background:var(--bar);color:var(--text)}#mg .mr{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}#mg button{font:inherit;font-size:15px;padding:7px 10px;border:1px solid #555;border-radius:6px;background:#fff;color:#000}#mg button.go{flex:1 0 100%;background:#0b3a4a;color:#fff;font-weight:700;font-size:16px}#mg button.go:disabled{opacity:.45}#mg .mt{font-size:13px;min-height:18px}.spi .cb{width:24px;height:24px;flex:0 0 auto}';
+document.head.appendChild(mgst);
+const mg=document.createElement('div');mg.id='mg';
+mg.innerHTML='<div class="mr"><button type="button" id="mga">☑ दिखे हुए सब चुनें</button><button type="button" id="mgc">✖ चुनाव हटाएँ</button></div><button type="button" class="go" id="mgb" disabled>🔗 चुने हुए बिल मिलाकर एक बिल बनाएँ</button><div class="mt" id="mgt"></div>';
+$('spl').after(mg);
+let VIS=[];
+function mgUpd(){
+ mg.style.display=spCopy?'none':'';
+ const n=SEL.size,b=$('mgb');
+ b.disabled=n<2;
+ b.textContent=n<2?'🔗 मिलाने के लिए कम से कम 2 बिल चुनें ☑':'🔗 '+n+' बिल मिलाकर एक बिल बनाएँ';
+ $('mgt').textContent='';mg.dataset.w='';
+}
+renderSp=function(){
+ const q=$('sps').value.trim().toLowerCase(),l=$('spl');l.innerHTML='';
+ Object.keys(STORE).forEach(k=>{});
+ [...SEL].forEach(id=>{if(!STORE[id])SEL.delete(id)});
+ const arr=Object.values(STORE).sort((a,b)=>b.t-a.t).filter(x=>!q||((x.d.nm||'')+' '+(x.d.inv||'')).toLowerCase().includes(q));
+ VIS=arr;
+ mgUpd();
+ if(!arr.length){const e=document.createElement('div');e.style.padding='14px';e.textContent='कोई सेव किया हुआ बिल नहीं मिला';l.appendChild(e);return}
+ arr.forEach(x=>{
+  const r=document.createElement('div');r.className='spi'+(x.id===curId?' cur':'');
+  const cb=document.createElement('input');cb.type='checkbox';cb.className='cb';cb.checked=SEL.has(x.id);
+  cb.onchange=()=>{if(cb.checked)SEL.add(x.id);else SEL.delete(x.id);mgUpd()};
+  const inf=document.createElement('div');inf.className='in';
+  const b=document.createElement('b');b.textContent=x.d.nm||'बिना नाम';
+  const sm=document.createElement('small');sm.textContent='बिल नं. '+(x.d.inv||'-')+(x.d.dt?' · '+x.d.dt:'')+(x.tot?' · कुल '+x.tot:'');
+  inf.append(b,sm);inf.onclick=()=>spCopy?copyInv(x.id):openInv(x.id);
+  const o=document.createElement('button');o.textContent=spCopy?'📋 कॉपी':'खोलें';o.onclick=()=>spCopy?copyInv(x.id):openInv(x.id);
+   const cp=document.createElement('button');cp.textContent='📋 कॉपी';cp.title='इस बिल का सारा डेटा लेकर नया बिल बनाएँ';cp.onclick=()=>copyInv(x.id);
+  const d=document.createElement('button');d.className='del';d.textContent='🗑';
+  d.onclick=()=>{if(d.dataset.s){SEL.delete(x.id);delInv(x.id)}else{d.dataset.s='1';d.textContent='पक्का?';setTimeout(()=>{d.dataset.s='';d.textContent='🗑'},3000)}};
+  if(spCopy)r.append(inf,o);else r.append(cb,inf,o,cp,d);l.appendChild(r);
+ });
+};
+$('mga').onclick=()=>{VIS.forEach(x=>SEL.add(x.id));renderSp()};
+$('mgc').onclick=()=>{SEL.clear();renderSp()};
+$('mgb').onclick=()=>{
+ const L=[...SEL].map(id=>STORE[id]).filter(Boolean);
+ if(L.length<2)return;
+ L.sort((a,b)=>{const x=parseInt(a.d.inv),y=parseInt(b.d.inv);return (isNaN(x)||isNaN(y)||x===y)?a.t-b.t:x-y});
+ const names=new Set(L.map(x=>(x.d.nm||'').trim()));
+ if(names.size>1&&mg.dataset.w!=='1'){mg.dataset.w='1';$('mgt').textContent='⚠ चुने हुए बिलों के नाम अलग-अलग हैं। फिर भी मिलाना है तो दोबारा दबाएँ।';return}
+ clearTimeout(sT);saveNow();
+ const f=L[0].d,last=L[L.length-1].d;
+ const rows=[];
+ L.forEach(x=>x.d.rows.forEach(r=>{if((r.n||'').trim()||r.q||r.r)rows.push(JSON.parse(JSON.stringify(r)))}));
+ const d={inv:nextInv(),dt:last.dt||f.dt||'',nm:f.nm,ad:f.ad,cr:f.cr,sr:f.sr,gst:f.gst,rows};
+ curId=newId();setData(d);
+ try{localStorage.setItem(CK,curId)}catch(e){}
+ const nums=L.map(x=>x.d.inv||'-').join(', ');
+ SEL.clear();closeSp();window.scrollTo(0,0);
+ const m=$('msg'),t='बिल नं. '+nums+' मिलाकर नया बिल बन गया ('+rows.length+' पंक्तियाँ)'+(rows.length>22?' — 22 से ज़्यादा पंक्तियाँ हैं, A4 एक पेज में पूरी न आएँ तो बिल अलग रखें।':'.');
+ m.textContent=t;setTimeout(()=>{if(m.textContent===t)m.textContent=''},12000);
+};
+mgUpd();
+
+/* ---- नीचे नया बिल जोड़ें: एक ही स्क्रीन पर कई बिल (ऊपर-नीचे), PDF/प्रिंट में हर बिल अलग A4 पेज ---- */
+const gst2=document.createElement('style');
+gst2.textContent='.sbox{margin:0 auto 14px;width:fit-content;max-width:100%}.scap{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bar);color:var(--text);padding:6px 8px;margin:0 auto;font-size:15px;border:1px solid #555}.scap button{font:inherit;font-size:14px;padding:4px 10px;border:1px solid #555;border-radius:6px;background:#0b3a4a;color:#fff}.scap button.x{background:#8b1a1a}#stkB .sbox{margin:14px auto 0}#actcap{background:#0b3a4a;color:#fff;text-align:center;padding:6px;font-size:15px;margin:0 auto 6px;max-width:210mm}.snap input,.snap textarea{pointer-events:none}@media print{#stkT,#stkB,#actcap{display:none!important}html.imgprint .pimx{display:block;position:static;width:99%;height:auto;max-height:290mm;object-fit:contain;object-position:top center;margin:0 auto!important;padding:0;page-break-before:always;break-before:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}html.imgprint.multi,html.imgprint.multi body{max-height:none!important;overflow:visible!important}}.pimx{display:none}';
+document.head.appendChild(gst2);
+
+let GM={};try{GM=JSON.parse(localStorage.getItem('sk_grp')||'{}')}catch(e){}
+function saveGM(){try{localStorage.setItem('sk_grp',JSON.stringify(GM))}catch(e){}}
+let SWAP=false;
+{const _sn=saveNow;saveNow=function(){if(SWAP)return;_sn()}}
+function grpIds(){
+ const g=GM[curId]&&GM[curId].g;
+ if(!g)return [curId];
+ return Object.keys(GM).filter(id=>GM[id].g===g&&(id===curId||STORE[id])).sort((a,b)=>GM[a].o-GM[b].o);
+}
+function snapEl(d){
+ const keep=getData();
+ setData(d);
+ const pg=$('page'),cl=pg.cloneNode(true);
+ const src=pg.querySelectorAll('input,textarea'),dst=cl.querySelectorAll('input,textarea');
+ src.forEach((e,i)=>{const x=dst[i];if(!x)return;if(e.tagName==='TEXTAREA')x.textContent=e.value;else x.setAttribute('value',e.value)});
+ setData(keep);
+ cl.querySelectorAll('#dd,#ud').forEach(e=>e.remove());
+ [cl,...cl.querySelectorAll('*')].forEach(e=>{
+  [...e.attributes].forEach(a=>{if(a.name.startsWith('on')||a.name==='id')e.removeAttribute(a.name)});
+  if(e.tagName==='INPUT'||e.tagName==='TEXTAREA'){e.readOnly=true;e.tabIndex=-1}
+ });
+ cl.classList.add('snap');cl.style.zoom=ZF<1?ZF:'';
+ return cl;
+}
+function fitSnaps(){document.querySelectorAll('.snap').forEach(p=>{p.style.zoom=ZF<1?ZF:''})}
+window.addEventListener('resize',()=>setTimeout(fitSnaps,0));
+{const _fs=fitScreen;fitScreen=function(){_fs();fitSnaps()}}
+function snapBox(id){
+ const w=document.createElement('div');w.className='sbox';
+ const d=STORE[id].d;
+ const cap=document.createElement('div');cap.className='scap';
+ const t=document.createElement('b');t.textContent='बिल नं. '+(d.inv||'-')+(d.nm?' · '+d.nm:'');
+ const bs=document.createElement('span');
+ const o=document.createElement('button');o.textContent='✏️ खोलकर बदलें';o.onclick=()=>openInv(id);
+ const x=document.createElement('button');x.className='x';x.textContent='✖ समूह से हटाएँ';x.style.marginLeft='6px';
+ x.onclick=()=>{delete GM[id];saveGM();refreshStack()};
+ bs.append(o,x);cap.append(t,bs);
+ w.append(cap,snapEl(d));
+ return w;
+}
+function refreshStack(){
+ const T=$('stkT'),B=$('stkB'),ac=$('actcap');
+ T.innerHTML='';B.innerHTML='';
+ const ids=grpIds();
+ if(ids.length<2){ac.style.display='none';return}
+ const ci=ids.indexOf(curId);
+ SWAP=true;
+ try{ids.forEach((id,k)=>{if(id===curId)return;(k<ci?T:B).appendChild(snapBox(id))})}
+ finally{SWAP=false}
+ ac.style.display='block';ac.textContent='✎ अभी इसी बिल में लिख रहे हैं — बिल '+(ci+1)+' / '+ids.length;
+ fitSnaps();
+}
+{const _sd=setData;setData=function(d){_sd(d);if(!SWAP)refreshStack()}}
+function addBelow(){
+ const say=t=>{const m=$('msg');m.textContent=t;setTimeout(()=>{if(m.textContent===t)m.textContent=''},7000)};
+ clearTimeout(sT);saveNow();
+ if(!STORE[curId]){say('पहले यह बिल भरें (नाम / सामान लिखें), फिर नीचे नया बिल जोड़ें।');return}
+ if(!GM[curId])GM[curId]={g:newId(),o:Date.now()};
+ const g=GM[curId].g;
+ curId=newId();GM[curId]={g,o:Date.now()+1};saveGM();
+ try{localStorage.setItem(CK,curId)}catch(e){}
+ setData(blank());
+ setTimeout(()=>{try{$('page').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){window.scrollTo(0,document.body.scrollHeight)}},60);
+ say('नीचे नया बिल जुड़ गया। ऊपर के बिल वैसे ही रहेंगे। PDF/प्रिंट में सारे बिल अलग-अलग A4 पेज पर आएँगे।');
+}
+async function capAll(){
+ const ids=grpIds();
+ clearTimeout(sT);saveNow();
+ const keep=getData(),out=[];
+ SWAP=true;
+ try{
+  for(const id of ids){
+   if(id===curId){out.push(await capPage())}
+   else{setData(STORE[id].d);out.push(await capPage());setData(keep)}
+  }
+ }finally{setData(keep);SWAP=false;sched()}
+ return out;
+}
+{
+ const _mp=makePdf;
+ makePdf=async function(fp){
+  const ids=grpIds();
+  if(ids.length<2)return _mp(fp);
+  const b=$('pdfb'),old=b.textContent;b.disabled=true;b.textContent='बन रहा है...';
+  try{
+   const cvs=await capAll();
+   const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+   const w=paperHex()==='#ffffff';
+   cvs.forEach((cv,k)=>{if(k)doc.addPage();doc.setFillColor(w?255:243,w?255:221,w?255:143);doc.rect(0,0,210,297,'F');doc.addImage(cv.toDataURL('image/jpeg',0.95),'JPEG',0,0,210,297)});
+   const first=(STORE[ids[0]]&&STORE[ids[0]].d.nm||'Bills').trim().replace(/[^\w\u0900-\u097F]+/g,'_').replace(/^_+|_+$/g,'');
+   const fn=(first||'Bills')+'_'+ids.length+'_बिल.pdf';
+   if(DL)await DL.save({filename:fn,data:doc.output('blob')});else{const u=URL.createObjectURL(doc.output('blob')),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+   const m=$('msg');m.textContent=ids.length+' बिल का PDF तैयार है (हर बिल अलग A4 पेज)।';setTimeout(()=>m.textContent='',8000);
+  }catch(e){console.error(e);const m=$('msg');m.textContent='PDF नहीं बन पाया: '+(e&&(e.message||e.code)||e);setTimeout(()=>m.textContent='',9000)}
+  fitScreen();b.disabled=false;b.textContent=old;
+ };
+ const _dp=doPrint;
+ doPrint=async function(){
+  const ids=grpIds();
+  if(ids.length<2||typeof html2canvas!=='function')return _dp();
+  const m=$('msg'),say=t=>{m.textContent=t;if(t)setTimeout(()=>{if(m.textContent===t)m.textContent=''},9000)};
+  try{
+   say('प्रिंट तैयार हो रहा है ('+ids.length+' बिल)...');
+   const cvs=await capAll();
+   const img=$('pimg');
+   img.src=cvs[0].toDataURL('image/jpeg',0.95);
+   document.querySelectorAll('.pimx').forEach(e=>e.remove());
+   cvs.slice(1).forEach(cv=>{const i=document.createElement('img');i.className='pimx';i.src=cv.toDataURL('image/jpeg',0.95);document.body.appendChild(i)});
+   if(img.decode)await img.decode().catch(()=>{});
+   await Promise.all([...document.querySelectorAll('.pimx')].map(i=>i.decode?i.decode().catch(()=>{}):0));
+   document.documentElement.classList.add('imgprint','multi');
+   say('');
+   window.print();
+  }catch(e){console.error(e);document.documentElement.classList.remove('imgprint','multi');say('प्रिंट नहीं बन पाया: '+(e&&e.message||e))}
+ };
+ window.addEventListener('afterprint',()=>{document.documentElement.classList.remove('multi');document.querySelectorAll('.pimx').forEach(e=>e.remove())});
+}
+refreshStack();
+</script>
+<script>
+/* ---- बैकअप / रिस्टोर ---- */
+function bkDownload(){
+ try{
+  const d={};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);d[k]=localStorage.getItem(k)}
+  const out={app:'ganesh-bhandar-bill',version:1,date:new Date().toISOString(),data:d};
+  const blob=new Blob([JSON.stringify(out)],{type:'application/json'});
+  const t=new Date(),p=n=>String(n).padStart(2,'0');
+  const name='Bill_Backup_'+t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate())+'_'+p(t.getHours())+p(t.getMinutes())+'.json';
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  let n=0;try{n=Object.keys(JSON.parse(d.gb_invoices||'{}')).length}catch(e){}
+  flash('✔ बैकअप डाउनलोड ('+n+' बिल)');
+ }catch(e){flash('बैकअप नहीं बन पाया')}
+}
+function bkRestore(inp){
+ const f=inp.files&&inp.files[0];inp.value='';
+ if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{
+  try{
+   const o=JSON.parse(r.result);
+   if(!o||o.app!=='ganesh-bhandar-bill'||!o.data)throw 0;
+   const d=o.data;
+   let nb=0;try{nb=Object.keys(JSON.parse(d.gb_invoices||'{}')).length}catch(e){}
+   if(!confirm('बैकअप से '+nb+' बिल और सेटिंग्स वापस लाएँ?\n(मौजूदा बिल बने रहेंगे; एक ही बिल होने पर बैकअप वाला लगेगा)'))return;
+   /* रिस्टोर के दौरान ऑटो-सेव बंद, वरना पेज रीलोड होते समय पुराना डेटा नए डेटा पर चढ़ जाता है */
+   loading=true;clearTimeout(sT);clearTimeout(svT);
+   Object.keys(d).forEach(k=>{
+    if(k==='sk_invoices'){
+     let cur={},inc={};
+     try{cur=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}
+     try{inc=JSON.parse(d[k]||'{}')}catch(e){}
+     localStorage.setItem(k,JSON.stringify(Object.assign({},cur,inc)));
+    }else if(k==='sk_customprods'){
+     let cur=[],inc=[];
+     try{cur=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}
+     try{inc=JSON.parse(d[k]||'[]')}catch(e){}
+     const seen={};const m=[];cur.concat(inc).forEach(x=>{const n=String(x[0]).toLowerCase();if(!seen[n]){seen[n]=1;m.push(x)}});
+     localStorage.setItem(k,JSON.stringify(m));
+    }else localStorage.setItem(k,d[k]);
+   });
+   alert('✔ रिस्टोर हो गया। पेज दोबारा खुलेगा।');
+   location.reload();
+  }catch(e){loading=false;alert('यह सही बैकअप फ़ाइल नहीं है।')}
+ };
+ r.readAsText(f);
+}
+</script>
+<script>
+/* ---- Google हिंदी टाइपिंग (Google Input Tools) ---- */
+var GG=false,GC={};
+function gTr(w){
+ if(GC[w])return Promise.resolve(GC[w]);
+ if(!navigator.onLine)return Promise.resolve([]);
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),3500);
+ const u='https://inputtools.google.com/request?text='+encodeURIComponent(w)+'&itc=hi-t-i0-und&num=6&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
+ return fetch(u,{signal:ac.signal}).then(r=>r.json()).then(d=>{
+  clearTimeout(t);
+  const c=(d&&d[0]==='SUCCESS'&&d[1]&&d[1][0]&&d[1][0][1])||[];
+  if(c.length)GC[w]=c;
+  return c;
+ }).catch(()=>{clearTimeout(t);return []});
+}
+/* लोकल हिंदी बनते ही Google का सही शब्द पीछे से बदल देता है */
+function gUp(el,w,h,st){
+ const lw=w.toLowerCase();
+ if(!/^[A-Za-z]+$/.test(w)||HDU[lw]||HD[lw])return;
+ gTr(lw).then(c=>{
+  const g=c&&c[0];
+  if(!g||g===h||!document.body.contains(el)||el.value.substr(st,h.length)!==h)return;
+  const diff=g.length-h.length,cs=el.selectionStart,ce=el.selectionEnd,a=st+h.length;
+  el.value=el.value.slice(0,st)+g+el.value.slice(a);
+  if(document.activeElement===el&&cs!=null){
+   const adj=q=>q>=a?q+diff:(q>st?st+g.length:q);
+   try{el.setSelectionRange(adj(cs),adj(ce))}catch(x){}
+  }
+  CONVLOG[g]=lw;
+  if(LC&&LC.el===el&&LC.conv===h){LC.conv=g;LC.pos+=diff}
+  try{calc()}catch(x){}
+  if(el.id==='qn'){try{qaName()}catch(x){}}
+  try{sched()}catch(x){}
+ });
+}
+/* "✏️ शब्द सुधारें" में Google के सुझाव (नीले चिप) */
+function gSug(eng,box,apply,cur){
+ gTr(eng.toLowerCase()).then(c=>{
+  if(!c||!c.length||!document.body.contains(box))return;
+  const lab=document.createElement('div');lab.style.cssText='font-size:13px;margin:2px 0';lab.textContent='Google सुझाव:';
+  const wrap=document.createElement('div');
+  c.forEach(x=>{if(x===cur)return;const sp=document.createElement('span');sp.className='hv';sp.style.cssText='border-color:#1a56c4;background:#e8f0ff';sp.textContent=x;sp.onclick=()=>apply(x);wrap.appendChild(sp)});
+  if(wrap.childNodes.length){box.prepend(wrap);box.prepend(lab)}
+ });
+}
+setLng=function(v){
+ if(v!=='g'&&v!=='hi'&&v!=='en')v='g';
+ HI=v!=='en';GG=v==='g';LC=null;
+ try{localStorage.setItem('sk_lng',v)}catch(e){}
+ try{$('lng').value=v}catch(e){}
+ const m=$('msg'),t=v==='g'?'Google हिंदी टाइपिंग चालू (इंटरनेट चाहिए): English में लिखकर स्पेस दबाएँ, Google जैसा सही हिंदी शब्द बनेगा। गलत हो तो शब्द पर डबल-टैप करके Google के और सुझाव चुनें। (वापस English के लिए Backspace)':v==='hi'?'ऑफलाइन हिंदी ऑटो चालू: English में लिखकर स्पेस दबाएँ।':'सामान्य (English) टाइपिंग चालू';
+ m.textContent=t;setTimeout(()=>{if(m.textContent===t)m.textContent=''},9000);
+};
+(function(){
+ let v='g';
+ try{
+  if(localStorage.getItem('sk_lng3')!=='1'){localStorage.setItem('sk_lng3','1');if(localStorage.getItem('sk_lng')!=='en')localStorage.setItem('sk_lng','g')}
+  v=localStorage.getItem('sk_lng')||'g';
+ }catch(e){}
+ setTimeout(()=>setLng(v),300);
+})();
+</script>
+<script>
+/* Enter dabate hi cursor niche wali row ke usi column me jaye */
+(function(){
+ const HEAD=['inv','dt','nm','ad'];
+ function editable(el){return el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA')&&!el.readOnly&&!el.disabled&&el.type!=='button'&&el.type!=='file'&&el.offsetParent!==null}
+ function go(el,sel){
+  if(!el)return;
+  el.focus();
+  if(sel!==false)setTimeout(()=>{try{el.select()}catch(e){}},0);
+ }
+ function cellInput(tr,idx){
+  if(!tr)return null;
+  const td=tr.cells[idx];if(!td)return null;
+  return [...td.querySelectorAll('input,textarea')].find(editable)||null;
+ }
+ document.addEventListener('focusin',e=>{
+  const t=e.target;
+  if(t&&t.tagName==='INPUT'&&(t.closest('#tb')||HEAD.includes(t.id)))t.setAttribute('enterkeyhint','next');
+ });
+ document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'||e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return;
+  const el=e.target;
+  if(!el||(el.tagName!=='INPUT'&&el.tagName!=='TEXTAREA'))return;
+  const td=el.closest('#tb td');
+  if(td){
+   e.preventDefault();
+   const tr=td.parentElement,idx=td.cellIndex,rows=[...tb.rows],r=rows.indexOf(tr);
+   if(e.shiftKey){
+    const prev=cellInput(rows[r-1],idx);
+    if(prev)go(prev);
+    return;
+   }
+   let next=rows[r+1];
+   if(!next){addRow();next=tb.rows[tb.rows.length-1]}
+   let target=cellInput(next,idx);
+   /* us row ka dibba nahi mila to pehla bharne wala dibba */
+   if(!target)target=[...next.querySelectorAll('input,textarea')].find(editable);
+   if(typeof ddClose==='function')ddClose();
+   if(typeof udClose==='function')udClose();
+   go(target);
+   next.scrollIntoView&&target&&target.scrollIntoView({block:'nearest'});
+   return;
+  }
+  const h=HEAD.indexOf(el.id);
+  if(h>-1){
+   e.preventDefault();
+   let nxt=null;
+   for(let k=h+1;k<HEAD.length&&!nxt;k++){const c=document.getElementById(HEAD[k]);if(editable(c))nxt=c}
+   if(!nxt)nxt=cellInput(tb.rows[0],1);
+   go(nxt);
+  }
+ },true);
+})();
+</script>
+<style>
+#dd{display:none!important}
+#catPn{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;padding-top:6vh;font-family:Kokila,"Noto Serif Devanagari","Nirmala UI",serif}
+#catPn .cbox{background:#fffbe6;color:#000;width:min(94vw,520px);max-height:86vh;display:flex;flex-direction:column;border:2px solid #000;border-radius:8px}
+#catPn .ch{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:2px solid #000;font-size:18px;gap:8px}
+#catPn button{font:inherit;font-size:16px;border:1.5px solid #000;background:#fff;color:#000;border-radius:4px;padding:4px 10px}
+#catPn #cMsg{padding:6px 10px;font-size:14px;color:#0a6b1f;font-weight:700;min-height:20px}
+#catPn #cQ{font:inherit;font-size:16px;margin:0 8px 8px;padding:7px 8px;border:1.5px solid #000;background:#fff;color:#000}
+#catPn #cL{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#catPn .cg{background:#000;color:#fff;padding:5px 10px;font-weight:700;position:sticky;top:0}
+#catPn .ci{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-bottom:1px solid #bbb;font-size:17px;line-height:1.25;cursor:pointer}
+#catPn .ci small{white-space:nowrap;font-size:12px;color:#444}
+#catPn .ci.on{background:#d9f2d0}
+#catPn .ci .bd{font-weight:700;color:#0a6b1f;margin-left:4px}
+@media print{#catPn{display:none!important}}
+</style>
+<script>
+/* सामग्री चुनें: श्रेणी -> सूची -> दबाते ही अगली खाली पंक्ति में भर जाए */
+(function(){
+ const RAW=`🎨 पेंट / रंग-रोगन|इमल्शन पेंट (दीवार):18:Ltr|डिस्टेंपर (दीवार):18:Kg|एनामेल पेंट (गेट / ग्रिल):18:Ltr|प्राइमर (सफेद):18:Ltr|वाल पुट्टी:18:Kg|सफेद सीमेंट:18:Kg|चूना / व्हाइट वॉश:18:Kg|तारपीन तेल / थिनर:18:Ltr|सैंड पेपर (रेगमाल):18:Pc|पेंट ब्रश:18:Pc|पेंट रोलर:18:Pc|मास्किंग टेप:18:Roll|ब्लैकबोर्ड पेंट:18:Ltr|वाटरप्रूफिंग कोटिंग:18:Ltr|पोस्टर कलर:18:Box
+🧱 सीमेंट / निर्माण सामग्री|सीमेंट (OPC / PPC):18:Bag|बालू (रेत):5:Cft|गिट्टी (चिप्स):5:Cft|ईंट (लाल / फ्लाई ऐश):5:Nos|सरिया (TMT):18:Kg|बाइंडिंग तार:18:Kg|पत्थर की धूल / मौरंग:5:Cft|टाइल्स (फर्श):18:Box|टाइल एडहेसिव:18:Kg|मार्बल / ग्रेनाइट:18:Sq.ft|चदरा / टीन शेड:18:Sq.ft|आरसीसी रिंग / पाइप:18:Nos|वायर मेश (जाली):18:Kg|लकड़ी (पाटिया / कड़ी):18:Cft|पानी की टंकी (प्लास्टिक):18:Nos
+⚡ बिजली सामान|बिजली तार / केबल:18:Meter|स्विच:18:Pc|सॉकेट / प्लग:18:Pc|MCB / फ्यूज:18:Pc|स्विच बोर्ड / बॉक्स:18:Pc|LED बल्ब:18:Pc|ट्यूबलाइट / LED बैटन:18:Pc|सीलिंग पंखा:18:Nos|टेबल / वॉल फैन:18:Nos|एक्जॉस्ट फैन:18:Nos|इन्वर्टर:18:Nos|बैटरी (इन्वर्टर):18:Nos|स्टेबलाइजर:18:Nos|एक्सटेंशन बोर्ड:18:Pc|होल्डर:18:Pc|इंसुलेशन टेप:18:Roll|कंड्यूट पाइप:18:Meter|सोलर पैनल / लाइट:5:Nos
+🚰 प्लंबिंग / सैनिटरी|पीवीसी पाइप:18:Meter|जीआई पाइप:18:Meter|नल / टोंटी:18:Pc|बॉल वाल्व / गेट वाल्व:18:Pc|पाइप फिटिंग (एल्बो / टी):18:Pc|पानी की टंकी:18:Nos|हैंड पंप / मोटर पंप:18:Nos|वाश बेसिन:18:Nos|टॉयलेट सीट (WC):18:Nos|फ्लश टैंक:18:Nos|सील टेप (PTFE):18:Roll|आरओ / वाटर फिल्टर:18:Nos|वाटर कूलर:18:Nos
+🔩 हार्डवेयर / औजार|ताला:18:Pc|कुंडी / सांकल:18:Pc|बोल्ट / टावर बोल्ट:18:Pc|कब्जा (हिंज):18:Pc|कील:18:Kg|स्क्रू / नट-बोल्ट:18:Kg|हथौड़ा:18:Pc|पाना / प्लास / पेचकस:18:Set|ड्रिल मशीन / बिट:18:Nos|आरी / रंदा:18:Pc|फावड़ा / कुदाल / तसला:18:Pc|सीढ़ी:18:Nos|रस्सी:18:Meter|चेन:18:Meter|गेट / ग्रिल (लोहा):18:Kg|वेल्डिंग रॉड:18:Packet
+✏️ लेखन सामग्री|कॉपी (सिंगल लाइन):0:Nos|कॉपी (डबल लाइन / चौकोर):0:Nos|ड्राइंग बुक:5:Nos|बड़ा रजिस्टर:5:Nos|रसीद बुक / वाउचर बुक:5:Nos|पेंसिल (डिब्बा):0:Box|रबर:0:Pc|शार्पनर (सामान्य):0:Pc|बॉल पेन:18:Box|जेल पेन:18:Pc|स्केच पेन सेट:18:Set|व्हाइटबोर्ड मार्कर:18:Pc|हाइलाइटर:18:Pc|चॉक (सफेद):0:Box|चॉक (रंगीन):0:Box|डस्टर:18:Pc|स्केल (पटरी):18:Pc|ज्यामिति बॉक्स (सेट):5:Box|कलर पेंसिल:0:Box|क्रेयॉन (सेट):0:Box|वाटर कलर:18:Box|ड्राइंग ब्रश:18:Pc|स्याही (बोतल):18:Bottle|स्टांप पैड स्याही:18:Bottle
+📋 ऑफिस / कागज़|A4 पेपर (रिम):18:Ream|चार्ट पेपर (शीट):18:Pc|रंगीन कागज़:18:Packet|कार्बन पेपर:18:Packet|फाइल कवर / फोल्डर:5:Nos|बॉक्स फाइल / रिंग फाइल:5:Nos|क्लिप बोर्ड:18:Pc|स्टैपलर:18:Pc|स्टैपलर पिन:18:Box|पंचिंग मशीन:18:Pc|पेपर क्लिप / यू-पिन:18:Box|गोंद / फेविकोल:18:Bottle|टेप (स्कॉच / ब्राउन):18:Roll|कैंची / कटर:18:Pc|रबर स्टांप / मोहर:18:Pc|स्टांप पैड:18:Pc|कैलकुलेटर (सामान्य):18:Pc|लैमिनेशन पाउच:18:Packet|रबर बैंड:18:Packet|नोटिस बोर्ड / पिन बोर्ड:18:Nos|लिफाफा:5:Packet
+💻 कंप्यूटर / इलेक्ट्रॉनिक|डेस्कटॉप कंप्यूटर:18:Nos|लैपटॉप (नया):18:Nos|प्रिंटर (सामान्य):18:Nos|प्रिंटर कार्ट्रिज / टोनर (नया):18:Nos|स्कैनर:18:Nos|प्रोजेक्टर (सामान्य):18:Nos|LED / स्मार्ट टीवी:18:Nos|पेन ड्राइव / मेमोरी कार्ड:18:Pc|माउस / कीबोर्ड:18:Pc|UPS:18:Nos|हार्ड डिस्क:18:Nos|राउटर / वाई-फाई:18:Nos|सीसीटीवी कैमरा:18:Nos|स्पीकर / माइक / PA सिस्टम:18:Set|टैबलेट:18:Nos|डिजिटल बोर्ड:18:Nos
+🪑 फर्नीचर|कुर्सी (प्लास्टिक / लकड़ी):18:Nos|टेबल / मेज़ (लकड़ी):18:Nos|डेस्क-बेंच (छात्र):18:Set|स्टील अलमारी:18:Nos|रैक / शेल्फ:18:Nos|ब्लैकबोर्ड (लकड़ी / बोर्ड):18:Nos|ग्रीन बोर्ड:18:Nos|व्हाइटबोर्ड (बोर्ड):18:Nos|दरी / टाट-पट्टी:5:Nos|चटाई (मैट):5:Nos|पर्दा:5:Meter|बेंच (स्टाफ / सोफा):18:Nos|डायस / मंच:18:Nos
+🧹 सफाई सामग्री|झाड़ू (घास / सींक):0:Pc|झाड़ू (प्लास्टिक):18:Pc|पोछा / वाइपर:18:Pc|फिनाइल (बोतल):18:Bottle|हैंडवाश (बोतल):18:Bottle|साबुन (टिकिया):5:Pc|सर्फ / डिटर्जेंट:18:Kg|टॉयलेट क्लीनर:18:Bottle|ब्लीचिंग पाउडर:18:Kg|डस्टबिन (कूड़ेदान):18:Nos|बाल्टी (प्लास्टिक):18:Nos|मग (प्लास्टिक):18:Nos|कूड़ा बैग:18:Packet|सेनेटाइजर:18:Bottle|तौलिया / रुमाल:5:Pc
+🍚 मध्याह्न भोजन / रसोई|चावल (MDM):0:Kg|गेहूँ / आटा (MDM):0:Kg|दाल (अरहर / मूंग / चना):0:Kg|आलू / प्याज:0:Kg|हरी सब्जी:0:Kg|नमक (MDM):0:Kg|हल्दी / मिर्च / धनिया (पैक्ड):5:Packet|सरसों तेल / खाद्य तेल:5:Ltr|चीनी / गुड़:5:Kg|अंडा:0:Dozen|केला / मौसमी फल:0:Dozen|दूध:0:Ltr|LPG सिलेंडर (रसोई):5:Nos|थाली / गिलास / कटोरी (सेट):5:Set|कड़ाही / कुकर:5:Nos|गैस चूल्हा / स्टोव:18:Nos|गैस पाइप / रेगुलेटर:18:Nos
+⚽ खेल सामग्री|क्रिकेट बैट / बॉल:5:Set|फुटबॉल:5:Nos|वॉलीबॉल / नेट:5:Nos|बैडमिंटन रैकेट / शटल:5:Set|कैरम बोर्ड / शतरंज:5:Nos|स्किपिंग रस्सी:5:Pc|लूडो / सांप-सीढ़ी:5:Nos|योगा मैट:5:Nos|डम्बल / व्यायाम सामग्री:5:Set|खेल पोशाक / जर्सी:5:Set|मेडल / ट्रॉफी / शील्ड:18:Nos|ढोलक / हारमोनियम:5:Nos
+👕 ड्रेस / बैग / जूते|स्कूल ड्रेस (सेट):5:Set|ड्रेस का कपड़ा:5:Meter|स्वेटर:5:Pc|जूता (स्कूल):5:Pair|मोजा:5:Pair|स्कूल बैग (नया):18:Nos|टाई / बेल्ट / आईकार्ड:18:Set|रेनकोट:18:Pc|कंबल:5:Nos
+🔬 प्रयोगशाला / TLM / शिक्षण सामग्री|प्रयोगशाला उपकरण (बीकर / ट्यूब):18:Set|माइक्रोस्कोप:18:Nos|विज्ञान चार्ट / मॉडल (चार्ट):0:Nos|ग्लोब (शिक्षण):0:Nos|नक्शा / मानचित्र:0:Nos|गणित किट / TLM किट:18:Set|अबेकस / गिनती ब्लॉक:5:Set|कंपास / चाँदा:5:Box|प्राथमिक चिकित्सा बॉक्स:5:Nos
+📚 पुस्तकें / पुस्तकालय|पाठ्यपुस्तक (सेट):0:Set|पुस्तकालय की किताबें:0:Nos|कहानी की किताबें:0:Nos|शब्दकोश / एटलस:0:Nos|अखबार / पत्रिका:0:Nos
+🛠 मरम्मत / अन्य सेवाएँ|मरम्मत कार्य (मिस्त्री / मजदूरी):18:Nos|पुताई / रंगाई (मजदूरी सहित):18:Sq.ft|नामपट्ट / दीवार लेखन:18:Nos|फोटोकॉपी / प्रिंटआउट:18:Nos|फ्लेक्स / बैनर छपाई:18:Sq.ft|कंप्यूटर रिपेयर / AMC:18:Nos|पानी टंकी सफाई:18:Nos|पेस्ट कंट्रोल:18:Nos|ढुलाई / ट्रांसपोर्ट:5:Nos|टेंट / माइक किराया:18:Nos`;
+ const CATS=RAW.trim().split('\n').map(l=>{const p=l.split('|');return{c:p[0],items:p.slice(1).map(x=>{const q=x.split(':');return{n:q[0],g:+q[1],u:q[2]}})}});
+ CATS.forEach(c=>c.items.forEach(it=>{const k=it.n.toLowerCase();if(!(k in PR)){PL.push([it.n,it.g]);PR[k]=it.g}if(!(k in UM))UM[k]=it.u}));
+ const bar=document.querySelector('.bar');
+ const row=document.createElement('div');
+ row.style.cssText='flex:1 0 100%;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;color:var(--text)';
+ row.innerHTML='<b>📦 सामग्री चुनें</b><select id="catSel" style="font:inherit;font-size:16px;padding:5px;border:1.5px solid #555;border-radius:6px;max-width:62vw"></select><button id="catOpen">सूची खोलें</button>';
+ bar.insertBefore(row,bar.firstChild);
+ const sel=row.querySelector('#catSel');
+ sel.innerHTML='<option value="">— श्रेणी चुनें —</option><option value="all">🔍 सभी सामग्री</option>'+CATS.map((c,i)=>'<option value="'+i+'">'+c.c+'</option>').join('');
+ const pn=document.createElement('div');pn.id='catPn';
+ pn.innerHTML='<div class="cbox"><div class="ch"><b id="cT"></b><button id="cX">✕ बंद</button></div><div id="cMsg"></div><input id="cQ" placeholder="🔍 इस सूची में खोजें..." autocomplete="off"><div id="cL"></div></div>';
+ document.body.appendChild(pn);
+ const cL=pn.querySelector('#cL'),cQ=pn.querySelector('#cQ'),cMsg=pn.querySelector('#cMsg'),cT=pn.querySelector('#cT');
+ const added={};let cur='';let total=0;
+ const HELP='किसी भी सामान पर दबाओ — वह अगली खाली पंक्ति में अपने आप भर जाएगा।';
+ function render(){
+  const q=cQ.value.trim().toLowerCase();cL.innerHTML='';
+  const groups=cur==='all'?CATS:[CATS[+cur]];
+  let any=false;
+  groups.forEach(c=>{
+   const its=c.items.filter(it=>!q||it.n.toLowerCase().includes(q));
+   if(!its.length)return;any=true;
+   if(cur==='all'){const h=document.createElement('div');h.className='cg';h.textContent=c.c;cL.appendChild(h)}
+   its.forEach(it=>{
+    const d=document.createElement('div');d.className='ci'+(added[it.n]?' on':'');
+    const a=document.createElement('span');a.textContent=it.n;
+    if(added[it.n]){const b=document.createElement('span');b.className='bd';b.textContent='✓ ×'+added[it.n];a.appendChild(b)}
+    const s=document.createElement('small');s.textContent='GST '+it.g+'% · '+it.u;
+    d.append(a,s);
+    d.onclick=()=>{add(it);render()};
+    cL.appendChild(d);
+   });
+  });
+  if(!any){const e=document.createElement('div');e.className='ci';e.textContent='कोई सामान नहीं मिला।';cL.appendChild(e)}
+ }
+ function add(it){
+  let tr=[...tb.rows].find(r=>!r.querySelector('input').value.trim());
+  if(!tr){addRow();tr=tb.rows[tb.rows.length-1]}
+  const inp=tr.querySelector('input');
+  inp.value=it.n;
+  try{if(typeof ddClose==='function')ddClose()}catch(e){}
+  try{autoUnit(tr.querySelectorAll('input')[1])}catch(e){}
+  calc();
+  added[it.n]=(added[it.n]||0)+1;total++;
+  cMsg.textContent='✓ "'+it.n+'" → पंक्ति '+([...tb.rows].indexOf(tr)+1)+' में जुड़ा  (कुल जुड़े: '+total+')';
+ }
+ function open(){
+  if(sel.value===''){sel.focus();return}
+  cur=sel.value;cT.textContent=cur==='all'?'🔍 सभी सामग्री':CATS[+cur].c;
+  cQ.value='';cMsg.textContent=HELP;render();pn.style.display='flex';
+ }
+ function close(){pn.style.display='none';cMsg.textContent='';if(total){try{calc()}catch(e){}}total=0}
+ sel.addEventListener('change',open);
+ row.querySelector('#catOpen').onclick=open;
+ pn.querySelector('#cX').onclick=close;
+ pn.addEventListener('pointerdown',e=>{if(e.target===pn)close()});
+ cQ.addEventListener('input',render);
+})();
+</script>
+<script>
+/* ---- RTPS जैसी लाइव हिंदी टाइपिंग: English अक्षर दबाते ही साथ-साथ हिंदी बनती जाए ---- */
+(function(){
+ const lv=el=>!!el&&HI&&hiEl(el);
+ function conv(b){try{return hiWord(b)}catch(e){return b}}
+ function put(el,s,buf,c,v){
+  const out=conv(buf);
+  el.value=v.slice(0,s)+out+v.slice(c);
+  const np=s+out.length;
+  try{el.setSelectionRange(np,np)}catch(e){}
+  el._lb={s:s,buf:buf,out:out};
+ }
+ function liveRun(el){
+  const v=el.value,c=el.selectionStart;
+  if(c==null||el.selectionEnd!==c){el._lb=null;return}
+  let st=el._lb,s,buf;
+  if(st&&v.slice(st.s,st.s+st.out.length)===st.out&&c>=st.s+st.out.length){
+   const t=v.slice(st.s+st.out.length,c);
+   if(t==='')return;
+   if(/^[A-Za-z]+$/.test(t)){s=st.s;buf=st.buf+t}
+   else{el._lb=null;st=null}
+  }else if(st){el._lb=null;st=null}
+  if(!st){
+   const m=/[A-Za-z]+$/.exec(v.slice(0,c));
+   if(!m)return;
+   s=c-m[0].length;buf=m[0];
+  }
+  put(el,s,buf,c,v);
+ }
+ document.addEventListener('input',e=>{
+  const el=e.target;
+  if(!lv(el))return;
+  if(e.isComposing||e.inputType==='insertCompositionText'){
+   setTimeout(()=>{const b=el.value;liveRun(el);if(el.value!==b){try{calc()}catch(x){}try{sched()}catch(x){}}},0);
+   return;
+  }
+  if(e.inputType&&e.inputType!=='insertText'&&e.inputType!=='insertReplacementText'){el._lb=null;return}
+  liveRun(el);
+ },true);
+ document.addEventListener('beforeinput',e=>{
+  const el=e.target;
+  if(e.inputType!=='deleteContentBackward'||!el||!el._lb||!lv(el))return;
+  const st=el._lb,c=el.selectionStart,v=el.value;
+  if(el.selectionEnd!==c||c!==st.s+st.out.length||v.slice(st.s,c)!==st.out)return;
+  e.preventDefault();
+  const buf=st.buf.slice(0,-1);
+  if(!buf){el.value=v.slice(0,st.s)+v.slice(c);try{el.setSelectionRange(st.s,st.s)}catch(x){}el._lb=null}
+  else put(el,st.s,buf,c,v);
+  el.dispatchEvent(new Event('input',{bubbles:true}));
+ },true);
+ document.addEventListener('focusin',e=>{const el=e.target;if(lv(el)){el.setAttribute('autocapitalize','none');el.setAttribute('autocorrect','off');el.setAttribute('spellcheck','false')}});
+ document.addEventListener('focusout',e=>{if(e.target)e.target._lb=null},true);
+ const _he=hiEl;
+ hiEl=function(e){return _he(e)||(!!e&&e.tagName==='INPUT'&&e.id==='cQ')};
+})();
+</script>
+<style>
+tbody td{vertical-align:middle}
+td textarea.nmta{width:100%;border:0;background:transparent;font:inherit;font-size:17px;line-height:1.35;padding:4px 3px;height:32px;min-height:32px;resize:none;overflow:hidden;outline:0;display:block;text-align:center;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+</style>
+<script>
+/* Product naam: bada text, lamba ho to chhota na ho, niche wali line me wrap ho */
+(function(){
+ const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+ function grow(t){t.style.height='auto';t.style.height=Math.max(26,t.scrollHeight)+'px'}
+ function upRow(tr){
+  const td=tr.cells[1];if(!td)return;
+  const inp=td.querySelector('input');
+  if(!inp||td.querySelector('textarea'))return;
+  inp.dataset.mirror='1';inp.style.display='none';
+  const ta=document.createElement('textarea');
+  ta.className='nmta';ta.rows=1;
+  ta.setAttribute('autocomplete','off');ta.setAttribute('spellcheck','false');
+  ta.value=d.get.call(inp);
+  Object.defineProperty(inp,'value',{configurable:true,
+   get(){return d.get.call(inp)},
+   set(v){d.set.call(inp,v);if(ta.value!==v){ta.value=v}grow(ta)}});
+  ta.addEventListener('input',()=>{d.set.call(inp,ta.value);grow(ta);inp.dispatchEvent(new Event('input',{bubbles:true}))});
+  ta.addEventListener('focusout',()=>{if(d.get.call(inp)!==ta.value){d.set.call(inp,ta.value);grow(ta);inp.dispatchEvent(new Event('input',{bubbles:true}))}});
+  td.appendChild(ta);
+  grow(ta);
+ }
+ const _add=addRow;
+ addRow=function(){_add.apply(this,arguments);upRow(tb.rows[tb.rows.length-1])};
+ [...tb.rows].forEach(upRow);
+ const _h=hiEl;
+ hiEl=function(e){
+  if(e&&e.dataset&&e.dataset.mirror==='1')return false;
+  if(e&&e.classList&&e.classList.contains('nmta'))return true;
+  return _h(e);
+ };
+ window.addEventListener('resize',()=>{tb.querySelectorAll('textarea.nmta').forEach(grow)});
+ if(document.fonts)document.fonts.ready.then(()=>{tb.querySelectorAll('textarea.nmta').forEach(grow)});
+})();
+</script>
+<style>
+/* bada text */
+td textarea.nmta,body.cap td textarea.nmta{font-size:22px;font-weight:700;line-height:1.25}
+</style>
+<style>
+/* A4 fit */
+td textarea.nmta{min-height:26px;height:26px;padding:1px 3px}
+body.cap td textarea.nmta{font-size:19px;line-height:1.15;min-height:24px}
+@media print{td textarea.nmta{font-size:19px;line-height:1.15;min-height:24px}}
+</style>
+<script>
+/* A4 me fit: jagah kam ho to neeche ki khali rows print me hata do */
+(function(){
+ const pg=document.getElementById('page');
+ const empty=tr=>[...tr.querySelectorAll('input,textarea')].every(e=>!e.value.trim());
+ function restore(){tb.querySelectorAll('textarea.nmta').forEach(t=>{if(t.style.fontSize){t.style.fontSize='';t.style.removeProperty('min-height');t.style.height='auto';t.style.height=Math.max(26,t.scrollHeight)+'px'}});[...tb.rows].forEach(tr=>tr.style.display='');window.FORCE=0;fitAll()}
+ function a4Fit(){
+  restore();if(window.unstretch)unstretch();const z=pg.style.zoom;document.body.classList.add('cap');pg.style.zoom='';
+  const rows=[...tb.rows];
+  for(let k=rows.length-1;k>=0&&pg.scrollHeight>pg.clientHeight+1;k--){if(empty(rows[k]))rows[k].style.display='none'}
+  /* bhari rows bhi na samayein to sirf print ke liye table ke akshar chhote */
+  let f=parseInt(document.getElementById('fsv').textContent)||18;
+  while(pg.scrollHeight>pg.clientHeight+1&&f>8){window.FORCE=--f;fitAll()}
+  /* ab bhi na samaye to product naam ke akshar bhi chhote, taki neeche kuch na kate */
+    for(let n=18;n>=9&&pg.scrollHeight>pg.clientHeight+1;n--)tb.querySelectorAll('textarea.nmta').forEach(t=>{t.style.fontSize=n+'px';t.style.setProperty('min-height','0','important');t.style.height='auto';t.style.height=t.scrollHeight+'px'});
+    if(pg.scrollHeight>pg.clientHeight+1)document.getElementById('msg').textContent='⚠️ ek A4 page me itni rows nahi aa rahi, bill do hisson me banayein';
+  if(window.fitText)fitText();if(window.stretchTable)stretchTable();
+    document.body.classList.remove('cap');pg.style.zoom=z;
+ }
+ const _cap=capPage;
+ capPage=async function(){calc();a4Fit();try{return await _cap()}finally{restore()}};
+ window.addEventListener('beforeprint',a4Fit);window.addEventListener('afterprint',restore);
+})();
+</script>
+<script>
+window.growNames=()=>tb.querySelectorAll('textarea.nmta').forEach(t=>{const f=window.FORCE;if(f){t.style.setProperty('min-height','0','important')}else t.style.removeProperty('min-height');t.style.height='auto';t.style.height=Math.max(f?0:26,t.scrollHeight)+'px'});
+document.querySelector('.page').addEventListener('input',e=>{if(e.target.closest('.row'))fitAll()});
+calc();if(document.fonts)document.fonts.ready.then(()=>calc());
+</script>
+<style>
+h1#ttl{overflow:visible}
+.lb{white-space:normal;line-height:1.1}
+#dd .ddi b,#catPn .ci small,.row b{overflow-wrap:anywhere}
+</style>
+<script>
+/* Koi text na kate: jo box me na aaye uske akshar utne chhote ho jate hain */
+(function(){
+ const pg=document.getElementById('page');
+ function one(e){
+  if(e.style.display==='none'||!e.clientWidth)return;
+  if(e.dataset.fs===undefined)e.dataset.fs=e.style.fontSize;
+  e.style.fontSize=e.dataset.fs;
+  if(!e.value)return;
+  let s=parseFloat(getComputedStyle(e).fontSize);
+  while(s>5&&e.scrollWidth>e.clientWidth){s-=.5;e.style.fontSize=s+'px'}
+ }
+ const all=()=>pg.querySelectorAll('input').forEach(one);
+ window.fitText=all;
+ const _calc=calc;calc=function(){const r=_calc.apply(this,arguments);all();return r};
+ pg.addEventListener('input',()=>requestAnimationFrame(all));
+ pg.addEventListener('focusout',()=>requestAnimationFrame(all));
+ const _cap=capPage;capPage=async function(){return await _cap.apply(this,arguments)};
+ window.addEventListener('resize',all);window.addEventListener('load',all);
+ window.addEventListener('beforeprint',all);window.addEventListener('afterprint',all);
+ if(document.fonts)document.fonts.ready.then(all);
+ all();
+})();
+</script>
+<style>
+/* Sr.No. saaf aur poora */
+#page thead th:first-child{font-size:13px!important;font-weight:700;overflow:visible}
+#page tbody td.sn{font-size:17px;font-weight:700;padding:0 1px;white-space:nowrap}
+</style>
+<style>
+/* heading line: sab kuch beech me */
+#page thead th{vertical-align:middle!important;text-align:center!important}
+</style>
+<style>
+.page .row input,.page tbody td,.page tbody input,.page tbody textarea{font-weight:700!important}
+.page tbody.fill td{padding:0}
+</style>
+<script>
+/* table page ke neeche tak lambi rahe, taki neeche wala hissa upar na aaye */
+(function(){
+ const pg=document.getElementById('page'),fb=document.createElement('tbody');
+ fb.className='fill';fb.innerHTML='<tr>'+'<td></td>'.repeat(8)+'</tr>';tb.after(fb);
+ const td=fb.rows[0].cells[0];
+ function stretch(){
+  td.style.height='0px';fb.style.display='none';
+  const last=pg.querySelector(':scope > .sig');
+  const spare=pg.clientHeight-parseFloat(getComputedStyle(pg).paddingBottom)-(last.offsetTop+last.offsetHeight)-6;
+  if(spare>2){fb.style.display='';td.style.height=Math.floor(spare)+'px'}
+ }
+ window.stretchTable=stretch;
+ window.unstretch=()=>{fb.style.display='none'};
+ const _c=calc;calc=function(){fb.style.display='none';const r=_c.apply(this,arguments);stretch();return r};
+ pg.addEventListener('input',()=>requestAnimationFrame(stretch));
+ window.addEventListener('load',stretch);window.addEventListener('afterprint',stretch);
+ if(document.fonts)document.fonts.ready.then(()=>calc());
+ calc();
+})();
+</script>
+<style>
+/* upar aur kinare margin */
+.page,body.cap .page{padding:9mm 8mm 7mm!important}
+.page::after{top:7mm!important;left:5mm!important;right:5mm!important;bottom:5mm!important}
+@media print{.page{padding:9mm 8mm 7mm!important}}
+</style>
+<script>
+/* ---- Google Hindi Input जैसी टाइपिंग: हर अक्षर पर Google का सही शब्द + सुझाव पट्टी ---- */
+(function(){
+ const GCX={};
+ const uniq=a=>{const s=new Set(),o=[];a.forEach(x=>{if(x&&!s.has(x)){s.add(x);o.push(x)}});return o};
+ function ctxWords(el,st){
+  const toks=el.value.slice(0,st).trim().split(/\s+/).filter(Boolean).slice(-2);
+  const out=[];
+  for(let i=toks.length-1;i>=0;i--){
+   const t=toks[i],e=CONVLOG[t]||(/^[A-Za-z]+$/.test(t)?t.toLowerCase():null);
+   if(!e)break;out.unshift(e);
+  }
+  return out;
+ }
+ function phraseTr(text,n){
+  if(GCX[text])return Promise.resolve(GCX[text]);
+  if(!navigator.onLine)return Promise.resolve([]);
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),3500);
+  const u='https://inputtools.google.com/request?text='+encodeURIComponent(text)+'&itc=hi-t-i0-und&num=8&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage';
+  return fetch(u,{signal:ac.signal}).then(r=>r.json()).then(d=>{
+   clearTimeout(t);
+   const c=(d&&d[0]==='SUCCESS'&&d[1]&&d[1][0]&&d[1][0][1])||[];
+   const r=c.map(x=>x.trim().split(/\s+/)).filter(p=>p.length===n).map(p=>p[p.length-1]);
+   if(r.length)GCX[text]=r;
+   return r;
+  }).catch(()=>{clearTimeout(t);return []});
+ }
+ function ctxTr(lw,ctx){return ctx.length?phraseTr(ctx.concat(lw).join(' '),ctx.length+1):Promise.resolve([])}
+
+ const gs=document.createElement('div');gs.id='gs';
+ gs.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:500;display:none;gap:6px;overflow-x:auto;white-space:nowrap;background:#fff;color:#000;border-top:2px solid #000;padding:6px 8px;box-shadow:0 -2px 8px rgba(0,0,0,.3);-webkit-overflow-scrolling:touch';
+ document.body.appendChild(gs);
+ const st0=document.createElement('style');
+ st0.textContent='@media print{#gs{display:none!important}}#gs .c{flex:0 0 auto;display:inline-block;margin-right:6px;padding:7px 14px;border:1.5px solid #555;border-radius:18px;background:#f4f4f4;font-size:20px;font-family:Kokila,"Noto Serif Devanagari","Nirmala UI",serif;cursor:pointer}#gs .c.g{border-color:#1a56c4;background:#e8f0ff}#gs .c.on{background:#d9f2d0;border-color:#0a6b1f;font-weight:700}#gs .c.e{background:#fff;border-style:dashed;font-family:Arial,sans-serif;font-size:17px}';
+ document.head.appendChild(st0);
+ let S=null,T=null;
+ function place(){
+  const vv=window.visualViewport;
+  gs.style.bottom=vv?Math.max(0,window.innerHeight-(vv.height+vv.offsetTop))+'px':'0';
+ }
+ if(window.visualViewport){visualViewport.addEventListener('resize',place);visualViewport.addEventListener('scroll',place)}
+ function hide(){gs.style.display='none';S=null}
+ function valid(){return !!S&&S.el.value.substr(S.st,S.cur.length)===S.cur}
+ function draw(){
+  if(!S)return;
+  if(!valid()){hide();return}
+  const items=[];
+  S.g.forEach(x=>items.push([x,'g']));
+  items.push([S.base,'']);
+  S.loc.forEach(x=>items.push([x,'']));
+  items.push([S.orig,'e']);
+  const seen=new Set();gs.innerHTML='';
+  items.forEach(([x,k])=>{
+   if(!x||seen.has(x))return;seen.add(x);
+   const b=document.createElement('span');b.className='c '+k+(x===S.cur?' on':'');b.textContent=x;
+   b.addEventListener('pointerdown',e=>e.preventDefault());
+   b.addEventListener('click',()=>pick(x));
+   gs.appendChild(b);
+  });
+  place();gs.style.display='flex';gs.scrollLeft=0;
+ }
+ /* शब्द की जगह x रखो, कर्सर ठीक रखो */
+ function swap(x){
+  const {el,st,cur}=S;
+  const diff=x.length-cur.length,cs=el.selectionStart,ce=el.selectionEnd,a=st+cur.length;
+  el.value=el.value.slice(0,st)+x+el.value.slice(a);
+  if(document.activeElement===el&&cs!=null){
+   const adj=q=>q>=a?q+diff:(q>st?st+x.length:q);
+   try{el.setSelectionRange(adj(cs),adj(ce))}catch(e){}
+  }
+  const b=el._lb;
+  if(b&&b.s===st&&b.out===cur)b.out=x;
+  if(LC&&LC.el===el&&LC.conv===cur){LC.conv=x;LC.pos+=diff}
+  S.cur=x;
+  try{calc()}catch(e){}
+  try{sched()}catch(e){}
+ }
+ function pick(x){
+  if(!valid()){hide();return}
+  swap(x);
+  if(x!==S.orig){
+   try{HDU[S.lw]=x;localStorage.setItem('sk_hidict',JSON.stringify(HDU))}catch(e){}
+   CONVLOG[x]=S.lw;
+  }
+  draw();
+ }
+ function mk(el,st,cur,orig){
+  const same=S&&S.el===el&&S.orig===orig;
+  let loc=[];try{loc=hiVariants(cur).slice(0,10)}catch(e){}
+  S={el:el,st:st,cur:cur,orig:orig,lw:orig.toLowerCase(),base:cur,g:same?S.g:[],loc:loc};
+ }
+ function refine(el,buf,s){
+  const lw=buf.toLowerCase();
+  if(!/^[A-Za-z]+$/.test(buf)||HDU[lw]||HD[lw])return;
+  const ctx=ctxWords(el,s);
+  Promise.all([ctxTr(lw,ctx),gTr(lw)]).then(([cc,wc])=>{
+   if(!S||S.el!==el||S.st!==s||S.orig!==buf||!valid())return;
+   const list=uniq(cc.concat(wc||[]));
+   if(!list.length)return;
+   S.g=list;
+   if(list[0]!==S.cur){swap(list[0]);CONVLOG[list[0]]=lw}
+   draw();
+  });
+ }
+ function handle(el){
+  const b=el._lb;
+  if(b&&el.value.substr(b.s,b.out.length)===b.out){
+   mk(el,b.s,b.out,b.buf);
+   draw();
+   clearTimeout(T);
+   if(typeof GG!=='undefined'&&GG){const buf=b.buf,s=b.s;T=setTimeout(()=>refine(el,buf,s),120)}
+  }else if(S&&S.el===el&&!valid()){hide()}
+ }
+ document.addEventListener('input',e=>{
+  const el=e.target;
+  if(!el||!HI||!hiEl(el))return;
+  if(e.isComposing||e.inputType==='insertCompositionText'){setTimeout(()=>handle(el),70);return}
+  handle(el);
+ });
+ /* बिना live वाले रास्ते (स्पेस पर बना शब्द) के लिए */
+ gUp=function(el,w,h,st){
+  const lw=w.toLowerCase();
+  if(!/^[A-Za-z]+$/.test(w)||HDU[lw]||HD[lw])return;
+  const ctx=ctxWords(el,st);
+  Promise.all([ctxTr(lw,ctx),gTr(lw)]).then(([cc,wc])=>{
+   const list=uniq(cc.concat(wc||[]));
+   if(!list.length||!document.body.contains(el)||el.value.substr(st,h.length)!==h)return;
+   if(!(S&&S.el===el&&S.st===st&&S.orig===w))mk(el,st,h,w);
+   S.g=list;
+   if(list[0]!==S.cur){swap(list[0]);CONVLOG[list[0]]=lw}
+   draw();
+  });
+ };
+ const _hr=hiRun;
+ hiRun=function(el,e){
+  const b=LC;
+  _hr(el,e);
+  if(HI&&LC&&LC!==b&&LC.el===el){mk(el,LC.pos-1-LC.conv.length,LC.conv,LC.orig);draw()}
+ };
+ document.addEventListener('focusout',()=>{setTimeout(()=>{if(S&&document.activeElement!==S.el)hide()},250)},true);
+})();
+</script>
+<script>(function(){try{if(localStorage.getItem('sk_no38'))return;localStorage.setItem('sk_no38','1')}catch(e){return}const e=document.getElementById('inv');if(e.value==='38'||e.value==='1'){e.value='';sched()}})();</script>
+<script>
+(function(){
+const T=document.getElementById('tb');
+function ens(){[...T.rows].forEach(r=>{const c=r.cells[1];if(c&&!c.querySelector('.hsn')){const d=document.createElement('div');d.className='hsn';d.contentEditable='true';d.oninput=()=>sched();c.appendChild(d)}})}
+const _c=calc;calc=function(){ens();_c.apply(this,arguments);ens()};
+const _g=getData;getData=function(){const d=_g();d.h=[...T.rows].map(r=>(r.querySelector('.hsn')||{}).textContent||'');return d};
+const _s=setData;setData=function(d){_s(d);ens();[...T.rows].forEach((r,n)=>{const e=r.querySelector('.hsn');if(e)e.textContent=(d.h||[])[n]||''})};
+ens();
+try{const d=STORE[curId]&&STORE[curId].d;if(d)setData(d)}catch(e){console.error(e)}
+})();
+</script>
+<style>
+/* Name / HSN wali line table ke neeche tak */
+.page tbody.fill td:nth-child(2)::after{content:"";position:absolute;top:0;bottom:0;right:0;width:28%;box-sizing:border-box;border-left:1.5px solid #000}
+.page .bottom{position:relative}
+.page .bottom::before{content:"";position:absolute;top:0;bottom:0;left:var(--split,62%);border-left:1.5px solid #000}
+/* Declaration poora dikhe */
+.page>.sig{white-space:normal}
+</style>
+<script>
+(function(){
+ const set=()=>{const c=[...tb.closest('table').querySelectorAll('col')].slice(0,5).reduce((a,e)=>a+parseFloat(e.style.width),0);document.getElementById('page').style.setProperty('--split',c+'%')};
+ const _f=fitAll;fitAll=function(){_f.apply(this,arguments);set()};
+ calc();
+})();
+</script>
+<style>
+/* Neeche wale khali box me Signature */
+.page .bottom{position:relative}
+.page .bottom::after{content:"Signature";position:absolute;left:0;width:var(--split,62%);text-align:center;bottom:4px;font-size:15px;font-weight:700;font-style:italic;color:#000}
+</style>
+<script>
+(function(){
+function fix(){
+const box=document.querySelector('.page .bottom'),f=box&&box.querySelector('.for'),g=document.querySelector('.page>.sig'),t=g&&g.firstElementChild;
+const lb=[...document.querySelectorAll('.page td,.page th,.page div')].filter(e=>e.textContent.trim()==='Total Amount after Tax').pop();
+if(f&&lb){const c=lb.closest('td')||lb,a=box.getBoundingClientRect(),r=c.getBoundingClientRect();if(a.width&&r.width)f.style.width=((a.right-r.left)/a.width*100)+'%'}
+if(t){let z=11;g.style.fontSize=z+'px';while(z>7&&t.getBoundingClientRect().width>g.getBoundingClientRect().width-6){z-=0.25;g.style.fontSize=z+'px'}}
+}
+const _c=calc;calc=function(){_c.apply(this,arguments);fix()};
+addEventListener('load',()=>setTimeout(fix,300));addEventListener('resize',fix);addEventListener('beforeprint',fix);
+if(document.fonts)document.fonts.ready.then(fix);fix();
+})();
+</script>
+<script>
+(function(){
+function wrap(){document.querySelectorAll('#tb .hsn').forEach(d=>{const c=d.parentElement;if(c.dataset.h){c.style.height='';delete c.dataset.h}
+if(d.textContent&&d.scrollHeight>d.clientHeight+1){c.style.height=d.scrollHeight+'px';c.dataset.h=1}})}
+const _c=calc;calc=function(){_c.apply(this,arguments);wrap()};
+const _s=setData;setData=function(x){_s.apply(this,arguments);wrap()};
+document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('hsn'))wrap()});
+addEventListener('load',()=>setTimeout(wrap,400));addEventListener('resize',wrap);addEventListener('beforeprint',wrap);
+})();
+</script>
+</body>
+</html>
