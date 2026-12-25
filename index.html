@@ -738,7 +738,7 @@ async function svgCap(){
   else if(e.tagName==='SELECT'){[...d.options].forEach((o,k)=>{if(k===e.selectedIndex)o.setAttribute('selected','selected');else o.removeAttribute('selected')})}
   else d.setAttribute('value',e.value)});
  cl.style.zoom='1';
- const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/body\.cap\s+/g,'')+'\nth,td{border-width:1px!important}.tot span{border-right-width:1px!important;border-bottom-width:1px!important}.tot input{border-bottom-width:1px!important}.foot,.bottom{border-width:1px!important}.page::after{border-width:1.5px!important}';
+ const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/html\s+body(\.cap)?\s+(?=[#.])/g,'').replace(/body\.cap\s+/g,'')+'\nth,td{border-width:1px!important}.tot span{border-right-width:1px!important;border-bottom-width:1px!important}.tot input{border-bottom-width:1px!important}.foot,.bottom{border-width:1px!important}.page::after{border-width:1.5px!important}\n#page{height:296mm!important;min-height:0!important}';
  const ns='http://www.w3.org/1999/xhtml',P=paperHex();
  const st=document.createElementNS(ns,'style');st.textContent=css;
  const box=document.createElementNS(ns,'div');
@@ -2041,5 +2041,28 @@ addEventListener('load',()=>setTimeout(wrap,400));addEventListener('resize',wrap
 <script>(function(){function fitN(){const c=document.createElement('canvas').getContext('2d');tb.querySelectorAll('textarea.nmta').forEach(t=>{if(!t.value||!t.clientWidth)return;let z=15;const fam=getComputedStyle(t).fontFamily;c.font='700 '+z+'px '+fam;while(z>9&&c.measureText(t.value).width>t.clientWidth-8){z-=.5;c.font='700 '+z+'px '+fam}t.style.setProperty('font-size',z+'px','important')})}
 function back(){tb.querySelectorAll('textarea.nmta').forEach(t=>t.style.removeProperty('font-size'));fitAll()}
 window.addEventListener('beforeprint',fitN);window.addEventListener('afterprint',back);const _c=capPage;capPage=async function(){const o=html2canvas;window.html2canvas=function(el,opt){el.querySelectorAll('textarea.nmta').forEach(t=>{const n=t.value.length;if(n>16)t.style.setProperty('font-size',Math.max(9,15*16/n)+'px','important')});return o(el,opt)};try{return await _c()}finally{window.html2canvas=o}}})();</script>
+<style id="nocut">
+/* neeche cut na ho: page thoda chhota rakho, niche safe margin */
+html body.cap #page{height:296mm!important;min-height:0!important}
+@media print{
+ html,body,.wrap{height:auto!important}
+ html body #page{height:296mm!important;min-height:0!important}
+ html.imgprint #pimg,html.imgprint .pimx{max-height:290mm!important}
+}
+</style>
+<script>
+/* sabse aakhir me check: abhi bhi lamba ho to table ka khali hissa ghatao */
+window.addEventListener('beforeprint',()=>{
+ const pg=document.getElementById('page'),td=pg.querySelector('tbody.fill td');
+ if(!td)return;
+ document.body.classList.add('cap');
+ const h=parseFloat(td.style.height)||0;
+ if(h)td.style.height=Math.max(0,h-8)+'px';
+ const sig=pg.querySelector(':scope > .sig');
+ const over=sig.offsetTop+sig.offsetHeight+parseFloat(getComputedStyle(pg).paddingBottom)-pg.clientHeight;
+ if(over>0)td.style.height=Math.max(0,(parseFloat(td.style.height)||0)-over-4)+'px';
+ document.body.classList.remove('cap');
+});
+</script>
 </body>
 </html>
