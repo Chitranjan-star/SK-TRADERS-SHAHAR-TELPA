@@ -157,7 +157,7 @@ h1#ttl{overflow:visible}
 .lb{white-space:normal;line-height:1.1}
 #dd .ddi b,#catPn .ci small,.row b{overflow-wrap:anywhere}
 </style>
-<style>.page .hsn{font-size:13px;text-size-adjust:100%;-webkit-text-size-adjust:100%}</style><style>.page .ph span{vertical-align:middle}.page .ph span+span{line-height:17px;font-size:12px;white-space:normal;box-sizing:border-box}</style><style>.page .mid{margin-top:0;text-align:center}.page .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.page .top>div:last-child{text-align:right}</style><style id="gap">.page th,.page td{padding-left:6px!important;padding-right:6px!important;box-sizing:border-box}.page th,.page tfoot td,.page table table td{padding-top:2px!important;padding-bottom:3px!important}.page td input,.page td textarea{box-sizing:border-box;padding:2px 2px 3px!important;line-height:1.35}.page .row input,.page .row textarea{padding:0 4px 3px!important;line-height:1.35}</style></head>
+<style>.page .hsn{font-size:13px;text-size-adjust:100%;-webkit-text-size-adjust:100%}</style><style>.page .ph span{vertical-align:middle}.page .ph span+span{line-height:17px;font-size:12px;white-space:normal;box-sizing:border-box}</style><style>.page .mid{margin-top:0;text-align:center}.page .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.page .top>div:last-child{text-align:right}</style><style id="gap">.page th,.page td{padding-left:6px!important;padding-right:6px!important;box-sizing:border-box}.page th,.page tfoot td,.page table table td{padding-top:2px!important;padding-bottom:3px!important}.page td input,.page td textarea{box-sizing:border-box;padding:2px 2px 3px!important;line-height:1.35}.page .row input,.page .row textarea{padding:0 4px 3px!important;line-height:1.35}</style><style>.page #inv{font-family:"Courier Prime","Courier New",Courier,monospace;font-size:25px;font-weight:700;letter-spacing:4px;color:#000;-webkit-text-stroke:1.2px #000;max-width:45mm}</style></head>
 <body>
 <img id="pimg" alt="">
 <div class="bar">
@@ -857,7 +857,7 @@ function sched(){if(loading)return;clearTimeout(sT);sT=setTimeout(saveNow,500)}
 const _calc=calc;calc=function(){_calc();sched()};
 document.addEventListener('input',sched);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(sT);saveNow()}});
-function nextInv(){const n=Object.values(STORE).map(x=>parseInt(x.d.inv)).filter(x=>!isNaN(x));return n.length?String(Math.max(...n)+1):''}
+function nextInv(){const n=Object.values(STORE).map(x=>parseInt(x.d.inv)).filter(x=>!isNaN(x));return String((n.length?Math.max(...n):0)+1).padStart(3,'0')}
 function blank(){return {inv:nextInv(),dt:'',nm:'',ad:'',cr:$('cr').value,sr:$('sr').value,gst:$('gst').value,rows:[]}}
 function newInvoice(){
  clearTimeout(sT);saveNow();
@@ -1982,7 +1982,7 @@ h1#ttl{overflow:visible}
  document.addEventListener('focusout',()=>{setTimeout(()=>{if(S&&document.activeElement!==S.el)hide()},250)},true);
 })();
 </script>
-<script>(function(){try{if(localStorage.getItem('sk_no38'))return;localStorage.setItem('sk_no38','1')}catch(e){return}const e=document.getElementById('inv');if(e.value==='38'||e.value==='1'){e.value='';sched()}})();</script>
+<script>(function(){const e=document.getElementById('inv');if(/^0\d{3}$/.test(e.value)){e.value=e.value.slice(1);sched()}if(!e.value.trim()){e.value=nextInv();sched()}})();</script>
 <script>
 (function(){
 const T=document.getElementById('tb');
