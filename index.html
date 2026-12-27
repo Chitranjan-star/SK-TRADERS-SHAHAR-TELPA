@@ -157,7 +157,7 @@ h1#ttl{overflow:visible}
 .lb{white-space:normal;line-height:1.1}
 #dd .ddi b,#catPn .ci small,.row b{overflow-wrap:anywhere}
 </style>
-<style>.page .hsn{font-size:13px;text-size-adjust:100%;-webkit-text-size-adjust:100%}</style><style>.page .ph span{vertical-align:middle}.page .ph span+span{line-height:17px;font-size:12px;white-space:normal;box-sizing:border-box}</style><style>.page .mid{margin-top:0;text-align:center}.page .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.page .top>div:last-child{text-align:right}</style><style id="gap">.page th,.page td{padding-left:6px!important;padding-right:6px!important;box-sizing:border-box}.page th,.page tfoot td,.page table table td{padding-top:2px!important;padding-bottom:3px!important}.page td input,.page td textarea{box-sizing:border-box;padding:2px 2px 3px!important;line-height:1.35}.page .row input,.page .row textarea{padding:0 4px 3px!important;line-height:1.35}</style><style>.page #inv{font-family:"Courier Prime","Courier New",Courier,monospace;font-size:19px;font-weight:400;letter-spacing:3px;color:#000;-webkit-text-stroke:0;max-width:45mm}</style><style>.page .bottom .for,.page .bottom .for .fr{text-align:center!important;align-items:center!important}.page .bottom .for .fr{display:block;align-self:stretch;margin-left:0!important;margin-right:0!important}</style></head>
+<style>.page .hsn{font-size:13px;text-size-adjust:100%;-webkit-text-size-adjust:100%}</style><style>.page .ph span{vertical-align:middle}.page .ph span+span{line-height:17px;font-size:12px;white-space:normal;box-sizing:border-box}</style><style>.page .mid{margin-top:0;text-align:center}.page .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.page .top>div:last-child{text-align:right}</style><style id="gap">.page th,.page td{padding-left:6px!important;padding-right:6px!important;box-sizing:border-box}.page th,.page tfoot td,.page table table td{padding-top:2px!important;padding-bottom:3px!important}.page td input,.page td textarea{box-sizing:border-box;padding:2px 2px 3px!important;line-height:1.35}.page .row input,.page .row textarea{padding:0 4px 3px!important;line-height:1.35}</style><style>.page #inv{font-family:"Courier Prime","Courier New",Courier,monospace;font-size:19px;font-weight:400;letter-spacing:3px;color:#000;-webkit-text-stroke:0;max-width:45mm}</style><style>.page tfoot .lb{white-space:normal!important;font-size:12px!important;letter-spacing:-.2px;overflow:visible}.page .sig,.page .sig span{white-space:nowrap!important;font-size:10.5px!important;letter-spacing:-.1px}.page .bottom .for,.page .bottom .for .fr{text-align:center!important;align-items:center!important}.page .bottom .for .fr{display:block;align-self:stretch;margin-left:0!important;margin-right:0!important}</style></head>
 <body>
 <img id="pimg" alt="">
 <div class="bar">
@@ -738,7 +738,7 @@ async function svgCap(){
   else if(e.tagName==='SELECT'){[...d.options].forEach((o,k)=>{if(k===e.selectedIndex)o.setAttribute('selected','selected');else o.removeAttribute('selected')})}
   else d.setAttribute('value',e.value)});
  cl.style.zoom='1';
- const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/html\s+body(\.cap)?\s+(?=[#.])/g,'').replace(/body\.cap\s+/g,'')+'\nth,td{border-width:1px!important}.tot span{border-right-width:1px!important;border-bottom-width:1px!important}.tot input{border-bottom-width:1px!important}.foot,.bottom{border-width:1px!important}.page::after{border-width:1.5px!important}\n#page{height:296mm!important;min-height:0!important}';
+ const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/body\.cap\s+/g,'')+'\nth,td{border-width:1px!important}.tot span{border-right-width:1px!important;border-bottom-width:1px!important}.tot input{border-bottom-width:1px!important}.foot,.bottom{border-width:1px!important}.page::after{border-width:1.5px!important}';
  const ns='http://www.w3.org/1999/xhtml',P=paperHex();
  const st=document.createElementNS(ns,'style');st.textContent=css;
  const box=document.createElementNS(ns,'div');
@@ -749,16 +749,18 @@ async function svgCap(){
  document.body.appendChild(fr);
  let xml;
  try{
-  const d=fr.contentDocument;d.open();d.write('<!DOCTYPE html><html><head><style>.page .bottom .for,.page .bottom .for .fr{text-align:center!important;align-items:center!important}.page .bottom .for .fr{display:block;align-self:stretch;margin-left:0!important;margin-right:0!important}</style></head><body style="margin:0"></body></html>');d.close();
+  const d=fr.contentDocument;d.open();d.write('<!DOCTYPE html><html><head><style>.page tfoot .lb{white-space:normal!important;font-size:12px!important;letter-spacing:-.2px;overflow:visible}.page .sig,.page .sig span{white-space:nowrap!important;font-size:10.5px!important;letter-spacing:-.1px}.page .bottom .for,.page .bottom .for .fr{text-align:center!important;align-items:center!important}.page .bottom .for .fr{display:block;align-self:stretch;margin-left:0!important;margin-right:0!important}</style></head><body style="margin:0"></body></html>');d.close();
   const b=d.importNode(box,true);d.body.appendChild(b);
   if(d.fonts)await d.fonts.ready;
   const p=b.querySelector('.page'),rows=[...p.querySelector('#tb').rows],fb=p.querySelector('tbody.fill'),sig=p.querySelector('.sig');
   const full=r=>[...r.querySelectorAll('input,textarea')].some(e=>(e.getAttribute('value')||(e.tagName==='TEXTAREA'?e.textContent:'')).trim());
   let last=-1;rows.forEach((r,i)=>{if(full(r))last=i});
-  rows.forEach((r,i)=>r.style.display=i<=last+5?'':'none');
+  const nR=Math.max(25,last+1),rh=Math.max(12,Math.min(21,Math.floor(475/nR)));
+  rows.forEach((r,i)=>{r.style.display=i<nR?'':'none';[...r.cells].forEach(c=>c.style.setProperty('height',rh+'px','important'));r.querySelectorAll('input,textarea,div,td').forEach(e=>{e.style.setProperty('height',rh+'px','important');e.style.setProperty('min-height','0','important');e.style.setProperty('line-height',rh+'px','important');e.style.setProperty('font-size',Math.min(14,Math.floor(rh/1.5*2)/2)+'px','important');e.style.setProperty('padding-top','0','important');e.style.setProperty('padding-bottom','0','important')})});
   const spare=()=>p.clientHeight-parseFloat(d.defaultView.getComputedStyle(p).paddingBottom)-(sig.offsetTop+sig.offsetHeight)-4;
   if(fb)fb.style.display='none';
-  for(let i=Math.min(last+5,rows.length-1);i>last&&spare()<0;i--)rows[i].style.display='none';
+  
+  if(window.fitTxt)window.fitTxt(p);
   if(fb){const td=fb.rows[0].cells[0];td.style.height='0px';fb.style.display='';const n=spare();if(n>0)td.style.height=Math.floor(n)+'px';else fb.style.display='none'}
   xml=new XMLSerializer().serializeToString(b);
  }finally{fr.remove()}
@@ -1562,7 +1564,9 @@ setLng=function(v){
 <script>
 /* सामग्री चुनें: श्रेणी -> सूची -> दबाते ही अगली खाली पंक्ति में भर जाए */
 (function(){
- const RAW=`🎨 पेंट / रंग-रोगन|इमल्शन पेंट (दीवार):18:Ltr|डिस्टेंपर (दीवार):18:Kg|एनामेल पेंट (गेट / ग्रिल):18:Ltr|प्राइमर (सफेद):18:Ltr|वाल पुट्टी:18:Kg|सफेद सीमेंट:18:Kg|चूना / व्हाइट वॉश:18:Kg|तारपीन तेल / थिनर:18:Ltr|सैंड पेपर (रेगमाल):18:Pc|पेंट ब्रश:18:Pc|पेंट रोलर:18:Pc|मास्किंग टेप:18:Roll|ब्लैकबोर्ड पेंट:18:Ltr|वाटरप्रूफिंग कोटिंग:18:Ltr|पोस्टर कलर:18:Box
+ const RAW=`🛒 S.K TRADERS सामान|FILE:5:Pc|CHALK:0:Box|LOCK:18:Pc|A4 PAPER:18:Ream|CASH BOOK:5:Pc|REGISTER:5:Pc|XEROX:18:Pc|TABLE CLOCK:18:Pc|HANDLE OF HANDPUMP:18:Pc|PLATE OF HAND PUMP:18:Pc|NUT AND BOLT:18:Kg|SURF:18:Packet|LIFEBUOY SOAP:5:Pc|HANDWASH:18:Bottle|TIRANGA FLAG:0:Pc|ROPE:18:Meter|STAMP INK PAD:18:Pc|WHITENER:18:Pc|STAPLER:18:Pc|CALCULATOR:18:Pc|MARKER:18:Pc|COLOUR PAPER:18:Packet|CHART PAPER:18:Pc|JUG STEEL:5:Pc|BANDAGE:5:Pc|COTTON:5:Packet|HANDI PLAST:5:Box|ORS:5:Packet|NOTEBOOK:0:Pc|PEN:18:Pc|JHARU:0:Pc|GLUE:18:Bottle
+🏫 विद्यालय के अन्य सामान|स्कूल घंटी:18:Pc|दीवार घड़ी:18:Pc|आईना (शीशा):18:Pc|स्टील गिलास:5:Pc|पानी का ड्रम:18:Pc|टॉर्च:18:Pc|नेल कटर:18:Pc|कंघी:5:Pc|थर्मामीटर:5:Pc|डेटॉल / एंटीसेप्टिक:18:Bottle|उपस्थिति पंजी:5:Pc|नामांकन पंजी:5:Pc|स्टॉक पंजी:5:Pc|ऑलपिन / थम्ब पिन:18:Box|सेलो टेप:18:Roll|सुतली:5:Kg|मोमबत्ती / माचिस:5:Packet|अगरबत्ती:5:Packet|फूल माला:0:Pc|गुब्बारा / सजावट सामग्री:18:Packet
+🎨 पेंट / रंग-रोगन|इमल्शन पेंट (दीवार):18:Ltr|डिस्टेंपर (दीवार):18:Kg|एनामेल पेंट (गेट / ग्रिल):18:Ltr|प्राइमर (सफेद):18:Ltr|वाल पुट्टी:18:Kg|सफेद सीमेंट:18:Kg|चूना / व्हाइट वॉश:18:Kg|तारपीन तेल / थिनर:18:Ltr|सैंड पेपर (रेगमाल):18:Pc|पेंट ब्रश:18:Pc|पेंट रोलर:18:Pc|मास्किंग टेप:18:Roll|ब्लैकबोर्ड पेंट:18:Ltr|वाटरप्रूफिंग कोटिंग:18:Ltr|पोस्टर कलर:18:Box
 🧱 सीमेंट / निर्माण सामग्री|सीमेंट (OPC / PPC):18:Bag|बालू (रेत):5:Cft|गिट्टी (चिप्स):5:Cft|ईंट (लाल / फ्लाई ऐश):5:Nos|सरिया (TMT):18:Kg|बाइंडिंग तार:18:Kg|पत्थर की धूल / मौरंग:5:Cft|टाइल्स (फर्श):18:Box|टाइल एडहेसिव:18:Kg|मार्बल / ग्रेनाइट:18:Sq.ft|चदरा / टीन शेड:18:Sq.ft|आरसीसी रिंग / पाइप:18:Nos|वायर मेश (जाली):18:Kg|लकड़ी (पाटिया / कड़ी):18:Cft|पानी की टंकी (प्लास्टिक):18:Nos
 ⚡ बिजली सामान|बिजली तार / केबल:18:Meter|स्विच:18:Pc|सॉकेट / प्लग:18:Pc|MCB / फ्यूज:18:Pc|स्विच बोर्ड / बॉक्स:18:Pc|LED बल्ब:18:Pc|ट्यूबलाइट / LED बैटन:18:Pc|सीलिंग पंखा:18:Nos|टेबल / वॉल फैन:18:Nos|एक्जॉस्ट फैन:18:Nos|इन्वर्टर:18:Nos|बैटरी (इन्वर्टर):18:Nos|स्टेबलाइजर:18:Nos|एक्सटेंशन बोर्ड:18:Pc|होल्डर:18:Pc|इंसुलेशन टेप:18:Roll|कंड्यूट पाइप:18:Meter|सोलर पैनल / लाइट:5:Nos
 🚰 प्लंबिंग / सैनिटरी|पीवीसी पाइप:18:Meter|जीआई पाइप:18:Meter|नल / टोंटी:18:Pc|बॉल वाल्व / गेट वाल्व:18:Pc|पाइप फिटिंग (एल्बो / टी):18:Pc|पानी की टंकी:18:Nos|हैंड पंप / मोटर पंप:18:Nos|वाश बेसिन:18:Nos|टॉयलेट सीट (WC):18:Nos|फ्लश टैंक:18:Nos|सील टेप (PTFE):18:Roll|आरओ / वाटर फिल्टर:18:Nos|वाटर कूलर:18:Nos
@@ -1751,7 +1755,7 @@ body.cap td textarea.nmta{font-size:19px;line-height:1.15;min-height:24px}
  function a4Fit(){
   restore();if(window.unstretch)unstretch();const z=pg.style.zoom;document.body.classList.add('cap');pg.style.zoom='';
   const rows=[...tb.rows];
-  for(let k=rows.length-1;k>=0&&pg.scrollHeight>pg.clientHeight+1;k--){if(empty(rows[k]))rows[k].style.display='none'}
+  for(let k=rows.length-1;k>=0&&pg.scrollHeight>pg.clientHeight+1;k--){if(k>=25&&empty(rows[k]))rows[k].style.display='none'}
   /* bhari rows bhi na samayein to sirf print ke liye table ke akshar chhote */
   let f=parseInt(document.getElementById('fsv').textContent)||18;
   while(pg.scrollHeight>pg.clientHeight+1&&f>8){window.FORCE=--f;fitAll()}
@@ -2037,32 +2041,57 @@ document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.
 addEventListener('load',()=>setTimeout(wrap,400));addEventListener('resize',wrap);addEventListener('beforeprint',wrap);
 })();
 </script>
-<style id="bigprint">@media print{html body #page #tb td,html body #page #tb td textarea,html body #page #tb td input,html body #page #tb td div{font-size:15px!important;font-weight:700!important;line-height:17px!important}html body #page #tb td{height:auto!important;padding-top:0!important;padding-bottom:0!important}html body #page #tb td textarea,html body #page #tb td input{height:17px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}html body #page thead th{font-size:13px!important}html body #page tfoot td,html body #page tfoot .lb{font-size:13px!important;height:21px!important;padding-top:0!important;padding-bottom:0!important;line-height:1.2!important;white-space:nowrap}html body #page tfoot input{font-size:15px!important;height:20px!important;padding-top:0!important;padding-bottom:0!important}html body #page .bank,html body #page .bank *,html body #page table td u,html body #page table td b{font-size:14px!important}html body #page #ttl{font-size:54px!important;line-height:1.1!important}html body #page .row input,html body #page .row textarea,html body #page .row label,html body #page .row b,html body #page .row span{font-size:16px!important}html body #page .bottom .for,html body #page .bottom .for *{font-size:15px!important}html body #page .bottom .fr+.fr{margin-top:28px!important}html body #page .bottom,html body #page .bottom .for{min-height:0!important;height:auto!important}html body #page .sig,html body #page .sig *{font-size:12px!important}}html body.cap #page #tb td,html body.cap #page #tb td textarea,html body.cap #page #tb td input,html body.cap #page #tb td div{font-size:15px!important;font-weight:700!important;line-height:17px!important}html body.cap #page #tb td{height:auto!important;padding-top:0!important;padding-bottom:0!important}html body.cap #page #tb td textarea,html body.cap #page #tb td input{height:17px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}html body.cap #page thead th{font-size:13px!important}html body.cap #page tfoot td,html body.cap #page tfoot .lb{font-size:13px!important;height:21px!important;padding-top:0!important;padding-bottom:0!important;line-height:1.2!important;white-space:nowrap}html body.cap #page tfoot input{font-size:15px!important;height:20px!important;padding-top:0!important;padding-bottom:0!important}html body.cap #page .bank,html body.cap #page .bank *,html body.cap #page table td u,html body.cap #page table td b{font-size:14px!important}html body.cap #page #ttl{font-size:54px!important;line-height:1.1!important}html body.cap #page .row input,html body.cap #page .row textarea,html body.cap #page .row label,html body.cap #page .row b,html body.cap #page .row span{font-size:16px!important}html body.cap #page .bottom .for,html body.cap #page .bottom .for *{font-size:15px!important}html body.cap #page .bottom .fr+.fr{margin-top:28px!important}html body.cap #page .bottom,html body.cap #page .bottom .for{min-height:0!important;height:auto!important}html body.cap #page .sig,html body.cap #page .sig *{font-size:12px!important}</style>
-<script>(function(){function fitN(){const c=document.createElement('canvas').getContext('2d');tb.querySelectorAll('textarea.nmta').forEach(t=>{if(!t.value||!t.clientWidth)return;let z=15;const fam=getComputedStyle(t).fontFamily;c.font='700 '+z+'px '+fam;while(z>9&&c.measureText(t.value).width>t.clientWidth-8){z-=.5;c.font='700 '+z+'px '+fam}t.style.setProperty('font-size',z+'px','important')})}
+<style id="bigprint">@media print{html body #page #tb td,html body #page #tb td textarea,html body #page #tb td input,html body #page #tb td div{font-size:var(--rf,15px)!important;font-weight:700!important;line-height:var(--rh,17px)!important}html body #page #tb td{height:auto!important;padding-top:0!important;padding-bottom:0!important}html body #page #tb td textarea,html body #page #tb td input{height:var(--rh,17px)!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}html body #page thead th{font-size:13px!important}html body #page tfoot td,html body #page tfoot .lb{font-size:13px!important;height:21px!important;padding-top:0!important;padding-bottom:0!important;line-height:1.2!important;white-space:nowrap}html body #page tfoot input{font-size:15px!important;height:20px!important;padding-top:0!important;padding-bottom:0!important}html body #page .bank,html body #page .bank *,html body #page table td u,html body #page table td b{font-size:14px!important}html body #page #ttl{font-size:54px!important;line-height:1.1!important}html body #page .row input,html body #page .row textarea,html body #page .row label,html body #page .row b,html body #page .row span{font-size:16px!important}html body #page .bottom .for,html body #page .bottom .for *{font-size:15px!important}html body #page .bottom .fr+.fr{margin-top:28px!important}html body #page .bottom,html body #page .bottom .for{min-height:0!important;height:auto!important}html body #page .sig,html body #page .sig *{font-size:12px!important}}html body.cap #page #tb td,html body.cap #page #tb td textarea,html body.cap #page #tb td input,html body.cap #page #tb td div{font-size:var(--rf,15px)!important;font-weight:700!important;line-height:var(--rh,17px)!important}html body.cap #page #tb td{height:auto!important;padding-top:0!important;padding-bottom:0!important}html body.cap #page #tb td textarea,html body.cap #page #tb td input{height:var(--rh,17px)!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}html body.cap #page thead th{font-size:13px!important}html body.cap #page tfoot td,html body.cap #page tfoot .lb{font-size:13px!important;height:21px!important;padding-top:0!important;padding-bottom:0!important;line-height:1.2!important;white-space:nowrap}html body.cap #page tfoot input{font-size:15px!important;height:20px!important;padding-top:0!important;padding-bottom:0!important}html body.cap #page .bank,html body.cap #page .bank *,html body.cap #page table td u,html body.cap #page table td b{font-size:14px!important}html body.cap #page #ttl{font-size:54px!important;line-height:1.1!important}html body.cap #page .row input,html body.cap #page .row textarea,html body.cap #page .row label,html body.cap #page .row b,html body.cap #page .row span{font-size:16px!important}html body.cap #page .bottom .for,html body.cap #page .bottom .for *{font-size:15px!important}html body.cap #page .bottom .fr+.fr{margin-top:28px!important}html body.cap #page .bottom,html body.cap #page .bottom .for{min-height:0!important;height:auto!important}html body.cap #page .sig,html body.cap #page .sig *{font-size:12px!important}@media screen{html body:not(.cap) #page #tb td,html body:not(.cap) #page #tb td textarea,html body:not(.cap) #page #tb td input,html body:not(.cap) #page #tb td div{font-size:var(--rf,15px)!important;font-weight:700!important;line-height:var(--rh,17px)!important}html body:not(.cap) #page #tb td{height:auto!important;padding-top:0!important;padding-bottom:0!important}html body:not(.cap) #page #tb td textarea,html body:not(.cap) #page #tb td input{height:var(--rh,17px)!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}html body:not(.cap) #page thead th{font-size:13px!important}html body:not(.cap) #page tfoot td,html body:not(.cap) #page tfoot .lb{font-size:13px!important;height:21px!important;padding-top:0!important;padding-bottom:0!important;line-height:1.2!important;white-space:nowrap}html body:not(.cap) #page tfoot input{font-size:15px!important;height:20px!important;padding-top:0!important;padding-bottom:0!important}html body:not(.cap) #page .bank,html body:not(.cap) #page .bank *,html body:not(.cap) #page table td u,html body:not(.cap) #page table td b{font-size:14px!important}html body:not(.cap) #page #ttl{font-size:54px!important;line-height:1.1!important}html body:not(.cap) #page .row input,html body:not(.cap) #page .row textarea,html body:not(.cap) #page .row label,html body:not(.cap) #page .row b,html body:not(.cap) #page .row span{font-size:16px!important}html body:not(.cap) #page .bottom .for,html body:not(.cap) #page .bottom .for *{font-size:15px!important}html body:not(.cap) #page .bottom .fr+.fr{margin-top:28px!important}html body:not(.cap) #page .bottom,html body:not(.cap) #page .bottom .for{min-height:0!important;height:auto!important}html body:not(.cap) #page .sig,html body:not(.cap) #page .sig *{font-size:12px!important}html body:not(.cap) #page{height:auto!important;min-height:0!important}}</style>
+<script>(function(){window.fitN=fitN;function fitN(){const c=document.createElement('canvas').getContext('2d');tb.querySelectorAll('textarea.nmta').forEach(t=>{if(!t.value||!t.clientWidth)return;let z=parseFloat(t.closest('.page').style.getPropertyValue('--rf'))||15;const fam=getComputedStyle(t).fontFamily;c.font='700 '+z+'px '+fam;while(z>9&&c.measureText(t.value).width>t.clientWidth-8){z-=.5;c.font='700 '+z+'px '+fam}t.style.setProperty('font-size',z+'px','important')})}
 function back(){tb.querySelectorAll('textarea.nmta').forEach(t=>t.style.removeProperty('font-size'));fitAll()}
 window.addEventListener('beforeprint',fitN);window.addEventListener('afterprint',back);const _c=capPage;capPage=async function(){const o=html2canvas;window.html2canvas=function(el,opt){el.querySelectorAll('textarea.nmta').forEach(t=>{const n=t.value.length;if(n>16)t.style.setProperty('font-size',Math.max(9,15*16/n)+'px','important')});return o(el,opt)};try{return await _c()}finally{window.html2canvas=o}}})();</script>
-<style id="nocut">
-/* neeche cut na ho: page thoda chhota rakho, niche safe margin */
-html body.cap #page{height:296mm!important;min-height:0!important}
-@media print{
- html,body,.wrap{height:auto!important}
- html body #page{height:296mm!important;min-height:0!important}
- html.imgprint #pimg,html.imgprint .pimx{max-height:290mm!important}
-}
-</style>
+<script>(function(){function fitRows(pg){let f=15;const set=()=>{pg.style.setProperty('--rf',f+'px');pg.style.setProperty('--rh',Math.round(f*1.55)+'px')};set();pg.querySelectorAll('textarea.nmta').forEach(t=>t.style.removeProperty('font-size'));const over=()=>{const e=pg.querySelector('.sig');return pg.scrollHeight>pg.clientHeight+1||(e&&e.getBoundingClientRect().bottom>pg.getBoundingClientRect().bottom+1)};while(over()&&f>7){f-=.5;set()}pg.querySelectorAll('.lb').forEach(e=>e.style.setProperty('font-size','12px','important'));if(pg.id==='page')window.fitN()}
+const page=()=>document.getElementById('page');
+window.addEventListener('beforeprint',()=>fitRows(page()));window.addEventListener('afterprint',()=>{page().style.removeProperty('--rf');page().style.removeProperty('--rh')});
+const _c=capPage;capPage=async function(){const o=window.html2canvas;window.html2canvas=function(el,opt){fitRows(el);if(window.fitTxt)window.fitTxt(el);return o(el,opt)};try{return await _c()}finally{window.html2canvas=o}}})();</script>
+<style>@media print{html body #page #tb td.sn{font-size:var(--rf,15px)!important;line-height:var(--rh,17px)!important}}html body.cap #page #tb td.sn{font-size:var(--rf,15px)!important;line-height:var(--rh,17px)!important}</style>
 <script>
-/* sabse aakhir me check: abhi bhi lamba ho to table ka khali hissa ghatao */
-window.addEventListener('beforeprint',()=>{
- const pg=document.getElementById('page'),td=pg.querySelector('tbody.fill td');
- if(!td)return;
- document.body.classList.add('cap');
- const h=parseFloat(td.style.height)||0;
- if(h)td.style.height=Math.max(0,h-8)+'px';
- const sig=pg.querySelector(':scope > .sig');
- const over=sig.offsetTop+sig.offsetHeight+parseFloat(getComputedStyle(pg).paddingBottom)-pg.clientHeight;
- if(over>0)td.style.height=Math.max(0,(parseFloat(td.style.height)||0)-over-4)+'px';
- document.body.classList.remove('cap');
-});
+/* एक बिल में नाम/पता बदलो तो उसी समूह के सारे (ऊपर-नीचे) बिलों में अपने आप वही नाम-पता */
+(function(){
+ let T=null;
+ function syncNow(){
+  if(loading||SWAP)return;
+  const ids=grpIds();
+  if(ids.length<2)return;
+  const nm=$('nm').value,ad=$('ad').value;
+  let ch=false;
+  ids.forEach(k=>{
+   if(k===curId||!STORE[k])return;
+   const d=STORE[k].d;
+   if(d.nm!==nm||d.ad!==ad){d.nm=nm;d.ad=ad;STORE[k].t=Date.now();ch=true}
+  });
+  if(!ch)return;
+  try{localStorage.setItem(SK,JSON.stringify(STORE))}catch(e){}
+  const a=document.activeElement;
+  let s0=null,e0=null;
+  if(a&&(a.id==='nm'||a.id==='ad')){s0=a.selectionStart;e0=a.selectionEnd}
+  refreshStack();
+  if(a&&s0!=null){
+   try{if(document.activeElement!==a)a.focus();a.setSelectionRange(s0,e0)}catch(x){}
+  }
+  flash('✔ नाम-पता सारे '+ids.length+' बिलों में एक जैसा');
+ }
+ function later(){clearTimeout(T);T=setTimeout(syncNow,900)}
+ const _s=sched;
+ sched=function(){_s();later()};
+ document.addEventListener('input',e=>{const t=e.target;if(t&&(t.id==='nm'||t.id==='ad'))later()});
+ document.addEventListener('focusout',e=>{const t=e.target;if(t&&(t.id==='nm'||t.id==='ad')){clearTimeout(T);setTimeout(syncNow,80)}},true);
+})();
 </script>
+<style>html body #page tfoot .lb{white-space:normal!important;font-size:12px!important;letter-spacing:-.2px}html body #page .sig,html body #page .sig span{white-space:nowrap!important;font-size:10.5px!important;letter-spacing:-.1px}</style>
+<script>(function(){function min25(){while(tb.rows.length<25)addRow()}
+const _f=fitAll;fitAll=function(){min25();return _f.apply(this,arguments)};
+const _c=capPage;capPage=function(){min25();return _c.apply(this,arguments)};
+window.fitTxt=fitTxt;function fitTxt(root){const pg=root&&root.querySelector?root:document.getElementById('page');pg.querySelectorAll('tfoot .lb,.sig span').forEach(e=>{const box=e.closest('td')||e.closest('.sig'),d=e.ownerDocument,w=()=>{const r=d.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width};let z=e.closest('td')?12:10.5;e.style.setProperty('overflow','visible','important');e.style.setProperty('font-size',z+'px','important');while(box.clientWidth&&w()>box.getBoundingClientRect().width-14&&z>7){z-=.5;e.style.setProperty('font-size',z+'px','important')}})}
+window.addEventListener('beforeprint',()=>{min25();setTimeout(fitTxt,0)});window.addEventListener('afterprint',()=>fitAll());min25();fitAll()})();</script>
+<style id="mobgap">@media screen{html body:not(.cap) #page #tb td{height:34px!important;padding-top:3px!important;padding-bottom:3px!important;overflow:visible!important;vertical-align:middle!important}html body:not(.cap) #page #tb td textarea,html body:not(.cap) #page #tb td input,html body:not(.cap) #page #tb td div{font-size:15px!important;line-height:28px!important;height:28px!important;padding-top:0!important;padding-bottom:0!important}html body:not(.cap) #page #tb td.sn{font-size:15px!important;line-height:28px!important}}</style>
+<script>(function(){const b=document.querySelector('#page tfoot td.bank');if(!b)return;b.colSpan-=1;
+document.querySelectorAll('#page tfoot td.lb').forEach(t=>{if(t.closest('tr').rowIndex>=b.closest('tr').rowIndex){t.colSpan+=1;t.style.setProperty('overflow-wrap','anywhere')}})})();</script>
+<style>#page th.ph{position:relative}#page th.ph span+span{border-left:0!important}#page th.ph::after{content:"";position:absolute;top:0;bottom:0;right:0;width:calc(28% + 1px);box-sizing:border-box;border-left:1.5px solid #000;pointer-events:none}.page th.ph{position:relative}.page th.ph span+span{border-left:0!important}.page th.ph::after{content:"";position:absolute;top:0;bottom:0;right:0;width:calc(28% + 1px);box-sizing:border-box;border-left:1.5px solid #000}</style>
 </body>
 </html>
