@@ -763,7 +763,7 @@ async function svgCap(){
   p.querySelectorAll('tfoot input.ti').forEach(e=>{let z=15;e.style.setProperty('font-size',z+'px','important');while(e.clientWidth&&e.scrollWidth>e.clientWidth&&z>10){z-=.5;e.style.setProperty('font-size',z+'px','important')}});
   if(fb){const td=fb.rows[0].cells[0];td.style.height='0px';fb.style.display='';const n=spare();if(n>0)td.style.height=Math.floor(n)+'px';else fb.style.display='none'}
   if(window.signPlace)window.signPlace(p);
-  {const x=d.createElement('style');x.textContent='.page{display:flex!important;flex-direction:column!important;height:297mm!important;box-sizing:border-box!important}.page>*{flex-shrink:0}.page>.bottom{flex:1 0 auto!important}.page>.bottom>.for{flex:1 0 auto!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}';b.appendChild(x);p.querySelector('.bottom').style.removeProperty('height')}
+  {const x=d.createElement('style');x.textContent='.page{display:flex!important;flex-direction:column!important;height:297mm!important;box-sizing:border-box!important}.page>*{flex-shrink:0}.page>table{flex:1 0 auto!important}.page>.bottom{flex:0 0 auto!important;height:22mm!important}.page>.bottom>.for{flex:1 0 auto!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}';b.appendChild(x);}
   xml=new XMLSerializer().serializeToString(b);
  }finally{fr.remove()}
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject x="0" y="0" width="'+W+'" height="'+H+'">'+xml+'</foreignObject></svg>';
@@ -2113,6 +2113,7 @@ window.addEventListener('beforeprint',fitNum);window.addEventListener('afterprin
 
 <style id="nodecl">html body #page>.sig{visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}</style>
 
+<style id="chhotabox">@media print{html body #page{display:flex!important;flex-direction:column!important}html body #page>*{flex-shrink:0}html body #page>table{flex:1 0 auto!important}html body #page>.bottom{flex:0 0 auto!important;height:22mm!important}}html body.cap #page{display:flex!important;flex-direction:column!important}html body.cap #page>*{flex-shrink:0}html body.cap #page>table{flex:1 0 auto!important}</style>
 <script id="signbox">(function(){
 function place(root){
  const pg=root.matches&&root.matches('.page')?root:root.querySelector('.page'); if(!pg)return;
@@ -2121,13 +2122,13 @@ function place(root){
  if(!f||!lb)return;
  const set=(e,k,v)=>e.style.setProperty(k,v,'important');
  box.style.removeProperty('height');
- const a=box.getBoundingClientRect(),r=lb.getBoundingClientRect(),p=pg.getBoundingClientRect();
+ const a=box.getBoundingClientRect(),r=lb.getBoundingClientRect();
  if(!a.width)return;
  const s=a.width/box.offsetWidth||1;
  set(f,'width',((a.right-r.left)/s)+'px');set(f,'flex','1 0 auto');set(f,'align-self','flex-end');
  set(f,'border-left','1.5px solid #000');
- const extra=(p.bottom-a.bottom)/s-parseFloat(getComputedStyle(pg).paddingBottom);
- if(extra>1)set(box,'height',(box.offsetHeight+extra-1)+'px');
+ /* neeche wale box ki fixed unchai */
+ set(box,'flex','0 0 auto');set(box,'height','22mm');
 }
 window.signPlace=place;
 const run=()=>place(document.getElementById('page'));
