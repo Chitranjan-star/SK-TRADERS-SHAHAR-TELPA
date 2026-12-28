@@ -203,7 +203,7 @@ h1#ttl{overflow:visible}
  <div class="row"><b>Address:-</b><input id="ad"></div>
 
  <table>
-  <colgroup><col style="width:7%"><col style="width:14%"><col style="width:9%"><col style="width:10%"><col style="width:13%"><col style="width:14%"><col style="width:14%"><col style="width:19%"></colgroup>
+  <colgroup><col style="width:6%"><col style="width:28%"><col style="width:8%"><col style="width:9%"><col style="width:11%"><col style="width:12%"><col style="width:12%"><col style="width:14%"></colgroup>
   <thead><tr>
    <th style="white-space:nowrap;font-size:12.5px;padding:2px 0;vertical-align:middle">Sr.No.</th><th class="ph"><span>Name of Product</span><span>HSN<br>CODE</span></th><th>Qty.</th><th>Rate</th>
    <th>Amount</th>
@@ -499,11 +499,11 @@ function fitAll(){
     need[5]=Math.max(need[5],sp[5][0]+sp[5][1]);need[6]=Math.max(need[6],sp[6][0]+sp[6][1]);
     [4,5,6,7].forEach((c,k)=>need[c]=Math.max(need[c],wid(foot[k],z)));
     ['t1','t2','t3','t4','t5'].forEach(id=>need[7]=Math.max(need[7],wid(document.getElementById(id),z)));
-    need[1]=W*.16;
+    need[1]=W*.28;
     if(need.reduce((x,y)=>x+y,0)<=W||z<=8)break;
   }
   /* column ki chaudai 18 size par hi tay ho, A- dabane se na ghate-badhe */
-  if(z===want&&z<18){need=[W*.07,W*.16,W*.06,W*.08,W*.1,W*.11,W*.11,W*.12];
+  if(z===want&&z<18){need=[W*.07,W*.28,W*.06,W*.08,W*.1,W*.11,W*.11,W*.12];
     rows.forEach(tr=>[...tr.cells].forEach((td,k)=>{if(k<2)return;need[k]=Math.max(need[k],[...td.querySelectorAll('input')].reduce((a,e)=>a+wid(e,18),0))}));
     [4,5,6,7].forEach((c,k)=>need[c]=Math.max(need[c],wid(foot[k],18)));
     ['t1','t2','t3','t4','t5'].forEach(id=>need[7]=Math.max(need[7],wid(document.getElementById(id),18)));}
@@ -2108,6 +2108,10 @@ window.addEventListener('beforeprint',fitNum);window.addEventListener('afterprin
 <style id="numpad">html body #page #tb td{padding-left:1px!important;padding-right:1px!important}html body #page #tb td input{padding-left:0!important;padding-right:0!important}</style>
 <style id="onefor">.page .bottom>.for,html body #page .bottom>.for{width:100%!important;flex:1 1 100%!important;border-left:0!important}</style>
 <style id="onebox">.page .bottom::before,html body #page .bottom::before{content:none!important;border:0!important}.page .bottom::after,html body #page .bottom::after{content:none!important}.page tfoot td:not(.lb):not(.bank),html body #page tfoot td:not(.lb):not(.bank){padding-left:1px!important;padding-right:1px!important}.page tfoot input.ti,html body #page tfoot input.ti{padding-left:0!important;padding-right:0!important}</style>
+<style>html body #page #tb td textarea.nmta{white-space:pre-wrap!important;overflow-wrap:anywhere!important;line-height:1.25!important;overflow:hidden!important}html body #page #tb td:nth-child(2){height:auto!important}</style>
+<script>/* naam wrap: box text ke hisaab se uncha */(function(){function g(){document.querySelectorAll('#tb textarea.nmta').forEach(function(t){if(!t.clientWidth)return;
+t.style.setProperty('min-height','0','important');t.style.setProperty('height','0px','important');t.style.setProperty('height',Math.max(26,t.scrollHeight)+'px','important')})}
+document.addEventListener('input',function(){setTimeout(g,0)});addEventListener('resize',g);addEventListener('beforeprint',g);setInterval(g,300)})();</script>
 </body>
 </html>
 
