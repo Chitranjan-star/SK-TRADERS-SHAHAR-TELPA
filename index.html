@@ -224,7 +224,6 @@ h1#ttl{overflow:visible}
   
   <div class="for"><span class="fr">For- S.K TRADERS</span><span class="fr" style="margin-top:42px"><i><b>Authorised Signature</b></i></span></div>
  </div>
- <div class="sig"><span>Declaration- We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.</span></div>
 </div>
 <div id="stkB"></div>
 </div>
@@ -756,12 +755,15 @@ async function svgCap(){
   const full=r=>[...r.querySelectorAll('input,textarea')].some(e=>(e.getAttribute('value')||(e.tagName==='TEXTAREA'?e.textContent:'')).trim());
   let last=-1;rows.forEach((r,i)=>{if(full(r))last=i});
   const nR=Math.max(25,last+1),rh=Math.max(12,Math.min(21,Math.floor(475/nR)));
-  rows.forEach((r,i)=>{r.style.display=i<nR?'':'none';[...r.cells].forEach(c=>c.style.setProperty('height',rh+'px','important'));r.querySelectorAll('input,textarea,div,td').forEach(e=>{e.style.setProperty('height',rh+'px','important');e.style.setProperty('min-height','0','important');e.style.setProperty('line-height',rh+'px','important');e.style.setProperty('font-size',Math.min(14,Math.floor(rh/1.5*2)/2)+'px','important');e.style.setProperty('padding-top','0','important');e.style.setProperty('padding-bottom','0','important')})});
-  const spare=()=>p.clientHeight-parseFloat(d.defaultView.getComputedStyle(p).paddingBottom)-(sig.offsetTop+sig.offsetHeight)-4;
+  rows.forEach((r,i)=>{r.style.display=i<nR?'':'none';[...r.cells].forEach(c=>c.style.setProperty('height',rh+'px','important'));r.querySelectorAll('input,textarea,div,td').forEach(e=>{e.style.setProperty('height',rh+'px','important');e.style.setProperty('min-height','0','important');e.style.setProperty('line-height',rh+'px','important');e.style.setProperty('font-size',(e.matches('.sp2 input:first-child')?Math.max(12,Math.min(14,rh-3)):Math.min(14,Math.floor(rh/1.5*2)/2))+'px','important');e.style.setProperty('padding-top','0','important');e.style.setProperty('padding-bottom','0','important')})});
+  const spare=()=>p.clientHeight-parseFloat(d.defaultView.getComputedStyle(p).paddingBottom)-((e=>e.offsetTop+e.offsetHeight)(sig||p.querySelector('.bottom')))-4;
   if(fb)fb.style.display='none';
   
   if(window.fitTxt)window.fitTxt(p);
+  p.querySelectorAll('tfoot input.ti').forEach(e=>{let z=15;e.style.setProperty('font-size',z+'px','important');while(e.clientWidth&&e.scrollWidth>e.clientWidth&&z>10){z-=.5;e.style.setProperty('font-size',z+'px','important')}});
   if(fb){const td=fb.rows[0].cells[0];td.style.height='0px';fb.style.display='';const n=spare();if(n>0)td.style.height=Math.floor(n)+'px';else fb.style.display='none'}
+  if(window.signPlace)window.signPlace(p);
+  {const x=d.createElement('style');x.textContent='.page{display:flex!important;flex-direction:column!important;height:297mm!important;box-sizing:border-box!important}.page>*{flex-shrink:0}.page>.bottom{flex:1 0 auto!important}.page>.bottom>.for{flex:1 0 auto!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}';b.appendChild(x);p.querySelector('.bottom').style.removeProperty('height')}
   xml=new XMLSerializer().serializeToString(b);
  }finally{fr.remove()}
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject x="0" y="0" width="'+W+'" height="'+H+'">'+xml+'</foreignObject></svg>';
@@ -1825,7 +1827,7 @@ h1#ttl{overflow:visible}
  const td=fb.rows[0].cells[0];
  function stretch(){
   td.style.height='0px';fb.style.display='none';
-  const last=pg.querySelector(':scope > .sig');
+  const last=pg.querySelector(':scope > .sig')||pg.querySelector(':scope > .bottom');
   const spare=pg.clientHeight-parseFloat(getComputedStyle(pg).paddingBottom)-(last.offsetTop+last.offsetHeight)-6;
   if(spare>2){fb.style.display='';td.style.height=Math.floor(spare)+'px'}
  }
@@ -2093,5 +2095,44 @@ window.addEventListener('beforeprint',()=>{min25();setTimeout(fitTxt,0)});window
 <script>(function(){const b=document.querySelector('#page tfoot td.bank');if(!b)return;b.colSpan-=1;
 document.querySelectorAll('#page tfoot td.lb').forEach(t=>{if(t.closest('tr').rowIndex>=b.closest('tr').rowIndex){t.colSpan+=1;t.style.setProperty('overflow-wrap','anywhere')}})})();</script>
 <style>#page th.ph{position:relative}#page th.ph span+span{border-left:0!important}#page th.ph::after{content:"";position:absolute;top:0;bottom:0;right:0;width:calc(28% + 1px);box-sizing:border-box;border-left:1.5px solid #000;pointer-events:none}.page th.ph{position:relative}.page th.ph span+span{border-left:0!important}.page th.ph::after{content:"";position:absolute;top:0;bottom:0;right:0;width:calc(28% + 1px);box-sizing:border-box;border-left:1.5px solid #000}</style>
+<style id="gstbig">.page .split.sp2 input:first-child{flex:0 0 5ch!important;width:5ch!important;min-width:0!important;padding-left:0!important;padding-right:0!important;text-align:center!important;letter-spacing:-.3px}.page .split.sp2 input:last-child{flex:1 1 0!important;width:auto!important;min-width:0!important;padding-left:1px!important;padding-right:0!important}html body #page #tb .split.sp2 input:first-child{flex:0 0 5ch!important;width:5ch!important;min-width:0!important;padding-left:0!important;padding-right:0!important;text-align:center!important;letter-spacing:-.3px}html body #page #tb .split.sp2 input:last-child{flex:1 1 0!important;width:auto!important;min-width:0!important;padding-left:1px!important;padding-right:0!important}@media screen{html body:not(.cap) #page #tb td .split.sp2 input:first-child{font-size:17px!important}}@media print{html body #page #tb td .split.sp2 input:first-child{font-size:max(13px,var(--rf,15px))!important}}</style>
+<script>(function(){let q=0;
+function fitNum(){q=0;const a=[...document.querySelectorAll('#tb td input,#page tfoot input.ti')].filter(e=>e.value&&!e.matches('.sp2 input:first-child'));
+a.forEach(e=>e.style.removeProperty('font-size'));
+a.forEach(e=>{if(!e.clientWidth||e.scrollWidth<=e.clientWidth)return;let z=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&z>9){z-=.5;e.style.setProperty('font-size',z+'px','important')}})}
+function later(){clearTimeout(q);q=setTimeout(fitNum,350)}
+const _c=calc;calc=function(){const r=_c.apply(this,arguments);later();return r};
+const _f=fitAll;fitAll=function(){const r=_f.apply(this,arguments);later();return r};
+['input','focusout'].forEach(t=>document.getElementById('page').addEventListener(t,later));
+window.addEventListener('beforeprint',fitNum);window.addEventListener('afterprint',later);window.addEventListener('resize',later);window.addEventListener('load',later);later()})();</script>
+<style id="numpad">html body #page #tb td{padding-left:1px!important;padding-right:1px!important}html body #page #tb td input{padding-left:0!important;padding-right:0!important}</style>
+<style id="onefor">.page .bottom>.for,html body #page .bottom>.for{width:100%!important;flex:1 1 100%!important;border-left:0!important}</style>
+<style id="onebox">.page .bottom::before,html body #page .bottom::before{content:none!important;border:0!important}.page .bottom::after,html body #page .bottom::after{content:none!important}.page tfoot td:not(.lb):not(.bank),html body #page tfoot td:not(.lb):not(.bank){padding-left:1px!important;padding-right:1px!important}.page tfoot input.ti,html body #page tfoot input.ti{padding-left:0!important;padding-right:0!important}</style>
 </body>
 </html>
+
+<style id="nodecl">html body #page>.sig{visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}</style>
+
+<script id="signbox">(function(){
+function place(root){
+ const pg=root.matches&&root.matches('.page')?root:root.querySelector('.page'); if(!pg)return;
+ const box=pg.querySelector('.bottom'),f=box&&box.querySelector('.for');
+ const lb=[...pg.querySelectorAll('tfoot td')].filter(e=>e.textContent.trim()==='Total Amount after Tax').pop();
+ if(!f||!lb)return;
+ const set=(e,k,v)=>e.style.setProperty(k,v,'important');
+ box.style.removeProperty('height');
+ const a=box.getBoundingClientRect(),r=lb.getBoundingClientRect(),p=pg.getBoundingClientRect();
+ if(!a.width)return;
+ const s=a.width/box.offsetWidth||1;
+ set(f,'width',((a.right-r.left)/s)+'px');set(f,'flex','1 0 auto');set(f,'align-self','flex-end');
+ set(f,'border-left','1.5px solid #000');
+ const extra=(p.bottom-a.bottom)/s-parseFloat(getComputedStyle(pg).paddingBottom);
+ if(extra>1)set(box,'height',(box.offsetHeight+extra-1)+'px');
+}
+window.signPlace=place;
+const run=()=>place(document.getElementById('page'));
+addEventListener('load',()=>setTimeout(run,800));addEventListener('resize',run);
+addEventListener('beforeprint',run);
+const _k=calc;calc=function(){_k.apply(this,arguments);run()};
+const _c=capPage;capPage=async function(){const o=window.html2canvas;window.html2canvas=function(el,opt){place(el);return o(el,opt)};try{return await _c.apply(this,arguments)}finally{window.html2canvas=o;run()}};
+})();</script>
